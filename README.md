@@ -177,6 +177,12 @@ python -m grounded_planner.web
 
 Demo adımları ve sunum için önerilen sıra: [docs/demo.md](docs/demo.md).
 
+Arayüzün harita tuvali (uygulamanın kendi çizim koduyla, gerçek sunucu durumundan üretildi):
+
+| Kapı kapanınca yeni rota | Koridorda araba ve bir kişi | Eski harita: kesikli kutu robotun sandığı yer |
+|---|---|---|
+| ![](assets/web/map_blocked_route.png) | ![](assets/web/map_corridor_cart.png) | ![](assets/web/map_stale_map.png) |
+
 **Komut satırı:**
 
 ```bash

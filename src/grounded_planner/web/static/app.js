@@ -215,8 +215,8 @@ function draw() {
     ctx.fillStyle = ROOM_TINT[r.id] || C.floor;
     ctx.fillRect(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs);
     if (r.restricted) { hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#2a1b33"); }
-    ctx.fillStyle = C.muted; ctx.font = `600 ${Math.max(10, cs * 0.55)}px ui-sans-serif, system-ui`;
-    ctx.fillText(r.name.toUpperCase() + (r.restricted ? "  🔒" : ""), px + 6, py + cs * 0.9);
+    ctx.fillStyle = C.muted; ctx.font = `600 ${Math.max(9, cs * 0.42)}px ui-sans-serif, system-ui`;
+    ctx.fillText(r.name.toUpperCase() + (r.restricted ? "  🔒" : ""), px + 5, py + cs * 0.75);
   }
   // grid dots
   ctx.fillStyle = "#1c2742";
@@ -249,7 +249,7 @@ function draw() {
   }
   // dock + user
   { const [px, py] = P(stat.dock[0], stat.dock[1]); ctx.strokeStyle = C.accent; ctx.strokeRect(px + 3, py + 3, cs - 6, cs - 6);
-    ctx.fillStyle = C.muted; ctx.font = `${Math.max(8, cs * 0.4)}px ui-sans-serif`; ctx.fillText("şarj", px - 2, py - 3); }
+    ctx.fillStyle = C.muted; ctx.font = `${Math.max(8, cs * 0.38)}px ui-sans-serif`; ctx.fillText("şarj", px + cs + 3, py + cs * 0.68); }
   { const [px, py] = P(stat.user[0] + 0.5, stat.user[1] + 0.5);
     ctx.fillStyle = "#f0abfc"; ctx.beginPath(); ctx.arc(px, py, cs * 0.38, 0, 7); ctx.fill();
     ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(9, cs * 0.42)}px ui-sans-serif`; ctx.fillText("kullanıcı", px - cs, py - cs * 0.6); }
