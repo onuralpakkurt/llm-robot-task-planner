@@ -25,14 +25,14 @@
 | Yol | İçerik |
 |---|---|
 | [`src/grounded_planner/`](src/grounded_planner) | Kaynak kod: dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı, algılama, web arayüzü |
-| [`simulation/`](simulation) | Çalışan simülasyon: ofis sahnesi, 28 senaryo, komut satırı çalıştırıcı, deney betiği |
+| [`simulation/`](simulation) | Çalışan simülasyon: ofis sahnesi, 31 senaryo, komut satırı çalıştırıcı, deney betiği |
 | [`docs/`](docs) | [Teorik rapor](docs/rapor.md), [mimari ve diyagramlar](docs/mimari.md), [demo kılavuzu](docs/demo.md) |
 | [`results/`](results) | Deney çıktıları: tablolar (`.md`), ham veriler (`.csv`), grafikler (`.png`) |
 | [`cv/`](cv) | Grup üyesinin CV'si |
 | [`requirements.txt`](requirements.txt) | Yazılım bağımlılıkları |
 | [`assets/`](assets) | GIF'ler ve görseller |
 | [`references/`](references) | Kaynakça (`references.md`, `references.bib`) |
-| [`tests/`](tests) | 85 otomatik test (`pytest`) |
+| [`tests/`](tests) | 93 otomatik test (`pytest`) |
 
 ---
 
@@ -206,7 +206,7 @@ python simulation/run.py --scenario basic_fetch --interpreter gemini     # canl�
 **Testler ve deneyler:**
 
 ```bash
-python -m pytest -q                       # 85 test
+python -m pytest -q                       # 93 test
 python simulation/experiments.py          # E1–E4, ~2 dakika; sonuçlar results/ altına
 ```
 
@@ -217,9 +217,9 @@ Tüm sayılar `python simulation/experiments.py` ile yeniden üretilebilir. Ham 
 **Metrikler:** görev başarısı (gerçek dünyanın son hâli beklentiyle eşleşiyor mu), gerçek dünyada yürütülen güvensiz
 ya da kapasite aşan eylem, yanlış nesne taşıma, soru sayısı, LLM çağrısı (maliyet göstergesi), yeniden rota, arama, adım sayısı.
 
-### E1 · Senaryo seti (önerilen mimari, 28 senaryo × 5 tohum)
+### E1 · Senaryo seti (önerilen mimari, 31 senaryo × 5 tohum)
 
-**140/140 çalışma beklentiyi karşıladı.** Tam tablo: [results/e1.md](results/e1.md). Senaryolar konu metnindeki her durumu kapsıyor:
+**155/155 çalışma beklentiyi karşıladı.** Tam tablo: [results/e1.md](results/e1.md). Senaryolar konu metnindeki her durumu kapsıyor:
 
 | Konu metnindeki durum | Senaryolar |
 |---|---|
@@ -273,19 +273,19 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 
 ### Testler
 
-`python -m pytest -q` → 85 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
+`python -m pytest -q` → 93 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
 
 ## 09 Yol haritası ve ilerleme günlüğü
 
 **Yol haritası**
 
 - [x] Simülasyon, dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı
-- [x] 28 senaryo, yerel web demosu, 4 deney, 85 test
+- [x] 31 senaryo, yerel web demosu, 4 deney, 93 test
 - [ ] Gemini ile canlı deneme ve E2/E3'ün gerçek LLM yanıtlarıyla tekrarı (`--interpreter gemini`)
 - [x] Algılama güveni düşükken soru sorma (E4: 0.2 karışıklıkta yanlış nesne %7 → %0)
 - [x] Yüksek algılama belirsizliğinde aktif algılama (yakından bakış; simülasyonda)
 - [x] Çok aşamalı komutlar ("… götür, sonra … götür"): alt görev kuyruğu, güvensiz bir parça varsa hiçbirine başlamama
-- [ ] Koşullu görevler ("dosya yoksa laptopu getir")
+- [x] Koşullu görevler ("mavi kupa yoksa su şişesini getir"): ilk nesne yoksa ya da aranıp bulunamazsa soru sormadan ikinci seçenek
 - [ ] Gerçek görüntüden açık sözlüklü dedektör (OWL-ViT veya Grounding DINO) ile algılama katmanını değiştirme
 - [ ] ROS 2 + Gazebo köprüsü (aynı `World` arayüzü üzerinden)
 
@@ -300,6 +300,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | Kamera renk oyları bölünmüşse robotun durup sorması; arayüze LLM giriş/çıkış paneli | E4: 0.2 karışıklıkta yanlış nesne %7 → %0; 0.4'te %28 → %15 | Gemini ile canlı deneme, aktif algılama |
 | 2026-12-20 | Web haritası uygulamanın kendi çizim koduyla görüntülendi, etiket çakışmaları düzeltildi; çok aşamalı komutlar (alt görev kuyruğu) ve 2 yeni senaryo | 28 senaryo, 140/140; 84 test | Gemini ile canlı deneme, koşullu görevler |
 | 2026-12-20 | Aktif algılama: emin değilken, benzer renkli nesne görünürken ya da hedef değişmek üzereyken önce yakından bakış | E4 0.4 karışıklıkta yanlış nesne %15 → %3, soru 0,38 → 0,10; 85 test | Gemini ile canlı deneme, koşullu görevler |
+| 2026-12-20 | Koşullu komutlar ("… yoksa …", "otherwise"): seçenekler sırayla denenir, güvensiz bir seçenek varsa hepsi reddedilir; 3 yeni senaryo | 31 senaryo, 155/155; 93 test. E1b'de koşullu senaryolar dışarıda: doğrudan plan tabanının ayrıştırıcısı "yoksa"yı bilmiyor, karşılaştırma mimariyi değil ayrıştırıcıyı ölçerdi | Gemini ile görüntüden algılama, yan yana karşılaştırma modu, 3B görünüm, sesli komut |
 
 ## 10 Araştırma kaynakları ve referanslar
 

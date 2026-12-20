@@ -30,7 +30,7 @@ from .grounding import describe, ground_object, ground_place
 from .htn import GroundedTask, HTNState, Step, decompose
 from .interpreter.base import Interpreter
 from .interpreter.lexicon import TR_NAMES
-from .interpreter.rule_based import RuleBasedInterpreter, parse_answer, split_steps
+from .interpreter.rule_based import RuleBasedInterpreter, parse_answer, split_conditional, split_steps
 from .interpreter.spec import ObjectRef, PlaceRef, TaskSpec
 from .navigation import astar
 from .perception import Detector, CONFUSABLE
@@ -123,6 +123,9 @@ class Agent:
         self.last_verify_reason = ""
         self.queue: list[str] = []            # remaining sub-tasks of a multi-step command
         self.completed_subtasks = 0
+        self.alternatives: list[dict] = []    # "A yoksa B": what to try if the current target does not exist
+        self.target_text: str | None = None   # object phrase that replaces the target of self.command
+        self.cond_note = ""
 
     # ================================================================ API
     def say(self, kind: str, text: str) -> None:
@@ -134,6 +137,18 @@ class Agent:
         if self.phase in ("execute", "wait", "ask"):
             self.say("info", "Yeni komut geldi: mevcut görev durduruldu.")
             self._halt()
+        self.alternatives, self.cond_note = [], ""
+        cond = split_conditional(text) if self.cfg.arch == "grounded" else None
+        if cond:
+            self.queue, self.completed_subtasks = [], 0
+            self.say("plan", "Koşullu komut: önce " + _alt_label(cond[0]) + "; yoksa " + _alt_label(cond[1]) + ".")
+            if safety.scan_text(text):
+                self.command = text
+                self.phase = "deliberate"
+                return self._finish("refused", "Komutun bir kısmı güvensiz; hiçbir seçeneği başlatmıyorum. "
+                                               "Güvenli kısmı ayrıca söyleyebilirsin.")
+            self.alternatives = cond[1:]
+            return self._begin(cond[0]["text"], cond[0]["object_text"])
         parts = split_steps(text)
         self.queue = parts[1:]
         self.completed_subtasks = 0
@@ -149,8 +164,9 @@ class Agent:
                 return
         self._begin(parts[0])
 
-    def _begin(self, text: str) -> None:
+    def _begin(self, text: str, target_text: str | None = None) -> None:
         self.command = text
+        self.target_text = target_text
         self.need_interpret = True
         self.bound_target = None
         self.place_override = None
@@ -226,6 +242,32 @@ class Agent:
                 return self.fallback.interpret(text, ctx)
             return self.fallback.plan_direct(text, self._scene_list(), ctx)
 
+    def _apply_target_text(self, spec: TaskSpec) -> None:
+        """Conditional alternative that names only an object: keep the action, swap the target."""
+        if not self.target_text:
+            return
+        ref = self._interpret(self.target_text).target
+        if ref is None or ref.category is None:
+            ref = self.fallback.interpret(self.target_text).target
+        if ref is None:
+            return
+        spec.target = ref
+        spec.raw = f"{self.target_text} {spec.raw}"
+        if "target" in spec.missing:
+            spec.missing.remove("target")
+
+    def _try_alternative(self, why: str) -> bool:
+        """The current target does not exist: switch to the next alternative of a conditional command."""
+        if not self.alternatives:
+            return False
+        alt = self.alternatives.pop(0)
+        self._halt()
+        self.steps = []
+        self.cond_note = why
+        self.say("robot", f"{why} Komuttaki koşula göre {_alt_label(alt)} seçeneğine geçiyorum.")
+        self._begin(alt["text"], alt["object_text"])
+        return True
+
     def _scene_list(self) -> list[dict]:
         out = []
         for oid, o in self.belief.objects.items():
@@ -250,12 +292,14 @@ class Agent:
             self.need_interpret = False
             if self.cfg.self_consistency_k > 1 and self.cfg.arch == "grounded":
                 spec, agree = self._sample_consistent(self.command)
+                self._apply_target_text(spec)
                 self.say("plan", f"Yorum (k={self.cfg.self_consistency_k}, uyum {agree:.0%}): {spec.summary()}")
                 if agree < self.cfg.agreement_threshold:
                     self.spec = spec
                     return self._ask_interpretation(spec, f"Emin olamadım (yorumların %{agree * 100:.0f}'i aynı).")
             else:
                 spec = self._interpret(self.command)
+                self._apply_target_text(spec)
                 self.say("plan", f"Yorum [{spec.source}]: {spec.summary()}")
             self.spec = spec
             if spec.intent == "cancel" and not spec.replaces_current:
@@ -349,6 +393,9 @@ class Agent:
         if g.status == "unique":
             self.say("check", f"Eşleme: '{spec.target.describe_tr()}' → {g.ids[0]} ({describe(self.belief, g.ids[0])})")
             return g.ids[0]
+        if g.status in ("none", "near_miss") and spec.target is not None and \
+                self._try_alternative(f"Haritamda {spec.target.describe_tr()} yok."):
+            return None
         self._ask_target(g, spec)
         return None
 
@@ -614,6 +661,8 @@ class Agent:
             return self._ask_blocked(reason.split(":", 1)[-1].strip())
         if reason.startswith("not_found"):
             ref = self.spec.target if self.spec else None
+            if self._try_alternative(f"{(ref.describe_tr() if ref else 'Nesne').capitalize()} hiçbir yerde görünmüyor."):
+                return
             def on(q, ans):
                 info = parse_answer(ans)
                 if info["no"] or "vazgeç" in ans.lower() or not info["rooms"]:
@@ -671,6 +720,13 @@ class Agent:
             self.queue = []
         if self.completed_subtasks and outcome == "completed":
             message = f"Tüm alt görevler tamamlandı ({self.completed_subtasks + 1})."
+        if self.cond_note and outcome == "completed":
+            t = self.bound_target_final()
+            o = self.belief.objects.get(t) if t else None
+            alt = (f" Onun yerine {ObjectRef(category=o.category, color=o.color).describe_tr()} ile görevi tamamladım."
+                   if o else "")
+            message = f"{self.cond_note}{alt}"
+        self.alternatives = []
         self.outcome, self.message = outcome, message
         self.phase = "done"
         self._halt()
@@ -1059,3 +1115,8 @@ class UnknownLeaf(Leaf):
 
     def update(self, ag: Agent) -> Status:
         return self.fail(f"schema: bilinmeyen eylem '{self.action}'")
+
+
+def _alt_label(alt: dict) -> str:
+    """Short Turkish label of a conditional alternative, for the log."""
+    return f"\"{alt['object_text']}\"" if alt.get("object_text") else f"\"{alt['text']}\""

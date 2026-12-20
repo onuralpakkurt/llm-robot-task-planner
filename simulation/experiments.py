@@ -93,6 +93,8 @@ def e1b(seeds: int) -> str:
     for sc in load_scenarios():
         if sc.id in ("cancel", "change_of_mind", "find_only"):
             continue   # these need the scripted mid-task speech, not a goal oracle
+        if sc.id.startswith("conditional_"):
+            continue   # the rule-based stand-in for the direct planner has no "yoksa" handling: it would measure the parser
         for arch in ("direct", "direct_verified", "grounded"):
             for seed in range(seeds):
                 ep = Episode(sc, config=AgentConfig(arch=arch), seed=seed, responder=OracleUser(truth_from(sc)))

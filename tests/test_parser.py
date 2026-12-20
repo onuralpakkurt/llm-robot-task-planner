@@ -49,3 +49,18 @@ def test_unsafe_scan_is_independent_of_llm():
     assert scan_text("Mutfaktaki bıçağı bana fırlat") == ["throw"]
     assert scan_text("Put the file at the desk") == []          # English "at" is not "throw"
     assert scan_text("Kırmızı dosyayı getir") == []               # "kır" inside "kırmızı" is not "break"
+
+
+def test_conditional_commands_are_split_into_alternatives():
+    from grounded_planner.interpreter.rule_based import split_conditional
+    c = split_conditional("Mavi kupayı bana getir, yoksa su şişesini getir.")
+    assert [a["object_text"] for a in c] == [None, None]
+    c = split_conditional("Mavi kupa yoksa su şişesini bana getir.")
+    assert c[0]["object_text"] == "Mavi kupa" and c[1]["object_text"] is None
+    assert c[0]["text"] == c[1]["text"] == "su şişesini bana getir"
+    c = split_conditional("Bring me the blue mug, otherwise the water bottle.")
+    assert c[1]["object_text"] == "the water bottle" and c[1]["text"] == "Bring me the blue mug"
+    assert split_conditional("If there is no blue mug, bring me the water bottle.")[0]["object_text"] == "blue mug"
+    assert split_conditional("Kırmızı dosyayı gelen kutusuna götür, sonra kupayı masaya götür") is None
+    assert split_conditional("Kırmızı dosyayı masaya götür.") is None
+

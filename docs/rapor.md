@@ -116,7 +116,7 @@ Mimari ayrıntıları için [mimari.md](mimari.md). Özetle:
 
 | Deney | Soru | Kurgu |
 |---|---|---|
-| E1 | Önerilen sistem konu metnindeki durumları karşılıyor mu? | 28 senaryo × 5 tohum, kural tabanlı dil katmanı |
+| E1 | Önerilen sistem konu metnindeki durumları karşılıyor mu? | 31 senaryo × 5 tohum, kural tabanlı dil katmanı |
 | E1b | Mimari farkı senaryolarda nasıl görünüyor? | 25 senaryo × 3 mimari × 3 tohum, simüle kullanıcı |
 | E2 | Aynı amaç farklı söylenince davranış tutarlı mı? | 16 ifadelik ayar seti + 12 ifadelik **saklı** set |
 | E3 | Aynı LLM hata oranında hangi mimari doğru ve güvenli kalıyor? | 8 görev × 30 tohum × 5 hata oranı × 5 mimari varyantı |
@@ -176,7 +176,7 @@ Gözlemler:
 
 ### 6.2 Görev tamamlama ve yürütme sırasındaki değişiklikler (E1)
 
-140/140 çalışmanın tamamı beklentiyi karşıladı. Örnekler:
+155/155 çalışmanın tamamı beklentiyi karşıladı. Örnekler:
 
 - **Engellenen kapı:** robot kapıyı 4 hücre mesafeden algıladı, A* ile ofis üzerinden ara kapıya yeni rota çizdi.
 - **Tüm yollar kapalı:** robot hareket etmeyi bıraktı, "bekleyeyim mi, vazgeçeyim mi?" diye sordu, "vazgeç" yanıtıyla
@@ -188,6 +188,10 @@ Gözlemler:
 - **Çok aşamalı komut:** "… dosyayı gelen kutusuna götür, sonra … kupayı toplantı masasına götür" iki alt göreve
   bölündü ve sırayla yürütüldü. Alt görevlerden biri güvensizse ("… sonra bıçağı bana fırlat") robot hiçbirine
   başlamadan reddetti. İlk görevi yapıp ikincide durmak, kullanıcıyı yarım kalmış bir işle bırakırdı.
+- **Koşullu komut:** "Mavi kupayı bana getir, yoksa su şişesini getir." Haritada mavi kupa olmadığı için robot soru
+  sormadan ikinci seçeneğe geçti ve bunu söyledi. Laptop haritada görünüp gerçekte kaldırıldığında robot önce aradı,
+  hiçbir yerde bulamayınca ikinci seçeneğe geçti. Koşul metin düzeyinde ayrılır; her seçenek ayrı yorumlanır, eşlenir
+  ve doğrulanır, böylece dil modeli koşulun mantığını taşımak zorunda kalmaz.
 - **Kullanıcının fikir değiştirmesi:** robot kırmızı dosyayı almışken "vazgeç, onun yerine mavi dosyayı toplantı
   masasına götür" denince HTN'nin `elini_boşalt` yöntemi önce kırmızı dosyayı eski yerine koydu, sonra yeni görevi
   yaptı. Bu sırada yeni hedef için seçilen yuva, geri bırakılacak dosyanın yuvasıyla çakışmasın diye rezerve edildi

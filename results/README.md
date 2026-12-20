@@ -5,7 +5,7 @@ ham verisi `.csv`, grafiği `.png` dosyasındadır. Deneylerin açıklaması ve 
 
 | Dosya | İçerik |
 |---|---|
-| `e1.md`, `e1_scenarios.csv` | 28 senaryo × 5 tohum, önerilen mimari |
+| `e1.md`, `e1_scenarios.csv` | 31 senaryo × 5 tohum, önerilen mimari |
 | `e1b.md`, `e1b_arch_scenarios.csv` | Aynı senaryolar üç mimaride |
 | `e2.md`, `e2_paraphrases.csv` | Parafraz dayanıklılığı (ayar seti + saklı set) |
 | `e3.md`, `e3_summary.csv`, `e3_ablation.csv`, `e3_ablation.png` | LLM hata enjeksiyonu altında mimari karşılaştırması |

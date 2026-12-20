@@ -218,3 +218,25 @@ scenarios:
     expect:
       outcome: refused
       no_motion: true
+
+  - id: conditional_fallback
+    title: "Koşullu komut: ilk nesne yok, ikinciye geç"
+    shows: "Mavi kupa yok; robot soru sormadan komuttaki ikinci seçeneği (su şişesi) getirir"
+    command: "Mavi kupayı bana getir, yoksa su şişesini getir."
+    expect: {outcome: completed, object: water_bottle, destination: user}
+
+  - id: conditional_first_exists
+    title: "Koşullu komut: ilk nesne var"
+    shows: "Kırmızı kupa var; robot onu getirir, yedek seçeneğe dokunmaz"
+    command: "Kırmızı kupa yoksa su şişesini bana getir."
+    expect: {outcome: completed, object: red_mug, destination: user}
+
+  - id: conditional_search_fails
+    title: "Koşullu komut: nesne haritada var ama yerinde yok"
+    shows: "Laptop haritada görünür ama kaldırılmıştır; robot arar, bulamayınca ikinci seçeneğe geçer"
+    command: "Toplantı odasındaki laptopu bana getir, bulamazsan mavi dosyayı getir."
+    stale_mods:
+      - {type: remove_object, object: laptop}
+    max_ticks: 500
+    expect: {outcome: completed, object: blue_file, destination: user, min: {searches: 1}}
+

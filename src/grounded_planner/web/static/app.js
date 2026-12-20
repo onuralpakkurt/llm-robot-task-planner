@@ -37,7 +37,7 @@ async function init() {
     b.onclick = () => sendEvent(e.id);
     $("#events").append(b);
   }
-  const examples = ["basic_fetch", "ambiguous_object", "unsafe_throw", "heavy_object", "wrong_color"]
+  const examples = ["basic_fetch", "ambiguous_object", "unsafe_throw", "heavy_object", "wrong_color", "multi_step", "conditional_fallback"]
     .map((id) => meta.scenarios.find((s) => s.id === id)).filter(Boolean);
   for (const s of examples) {
     const b = document.createElement("button");

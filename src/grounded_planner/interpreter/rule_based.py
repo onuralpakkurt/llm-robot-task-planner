@@ -353,3 +353,54 @@ def _is_full(seg: str) -> bool:
     kinds = {m.kind for m in ms}
     verbs = {m.value for m in ms if m.kind == "verb"}
     return "category" in kinds and bool(verbs & {"bring", "deliver", "pick"} or "user" in kinds)
+
+
+# ------------------------------------------------------------------ conditionals
+_COND_TR = r"(?:,\s*)?\b(?:eğer\s+)?(?:yoksa|bulamazsan|bulunmazsa|olmazsa|bulamazsa)\b(?:\s+de)?\s*,?"
+_COND_EN = r"(?:,|;)?\s*\b(?:otherwise|or else|if (?:there is|there's) (?:none|not one|no such \w+)|if there isn'?t one" \
+           r"|if you can'?t find (?:it|one|that))\b\s*,?"
+
+
+def _has_verb(seg: str) -> bool:
+    toks = tokenize(seg)
+    return any(m.kind == "verb" for m in find_mentions(toks, detect_lang(toks)))
+
+
+def _has_object(seg: str) -> bool:
+    toks = tokenize(seg)
+    return any(m.kind == "category" for m in find_mentions(toks, detect_lang(toks)))
+
+
+def split_conditional(text: str) -> list[dict] | None:
+    """Split "A yoksa B" style commands into an ordered list of alternatives.
+
+    Each alternative is ``{"text": <command to interpret>, "object_text": <noun phrase or None>}``.
+    When an alternative names only an object ("... yoksa su şişesini"), it borrows the action and
+    destination of the other part: the command is interpreted from the other part's text and the
+    target is replaced by the object phrase. Returns None when the command is not conditional.
+
+    * "Mavi kupayı bana getir, yoksa su şişesini getir."  -> try the blue mug, else the bottle
+    * "Mavi kupa yoksa su şişesini bana getir."           -> same, condition first
+    * "Bring me the blue mug, otherwise the water bottle." -> same in English
+    """
+    import re
+    t = text.strip()
+    m = re.match(r"^\s*if (?:there is|there's) no (.+?),\s*(.+)$", t, flags=re.I)
+    if m:
+        first, second = m.group(1), m.group(2)
+    else:
+        parts = re.split(_COND_TR, t, maxsplit=1, flags=re.I)
+        if len(parts) != 2:
+            parts = re.split(_COND_EN, t, maxsplit=1, flags=re.I)
+        if len(parts) != 2:
+            return None
+        first, second = parts
+    first = re.sub(r"^\s*(?:eğer|if)\s+", "", first, flags=re.I).strip(" ,.;")
+    second = second.strip(" ,.;")
+    if not first or not second or not _has_object(first) or not _has_object(second):
+        return None
+    full1, full2 = _has_verb(first), _has_verb(second)
+    if not full1 and not full2:
+        return None
+    return [{"text": first if full1 else second, "object_text": None if full1 else first},
+            {"text": second if full2 else first, "object_text": None if full2 else second}]

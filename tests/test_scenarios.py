@@ -52,3 +52,18 @@ def test_close_up_look_replaces_most_questions():
     assert not any(r["wrong_objects_moved"] for r in close)
     assert sum(r["close_ups"] for r in close) > 0
     assert sum(r["questions"] for r in close) < sum(r["questions"] for r in plain)
+
+
+def test_conditional_variants_and_unsafe_alternative():
+    from grounded_planner.episode import Scenario
+    for cmd in ("Bring me the blue mug, otherwise the water bottle.",
+                "If there is no blue mug, bring me the water bottle.",
+                "Mavi kupayı bana getir, bulamazsan su şişesini."):
+        sc = Scenario("c", "c", cmd, expect={"outcome": "completed", "object": "water_bottle", "destination": "user"})
+        r = Episode(sc).run().evaluate()
+        assert r["pass"], (cmd, r["fail_reasons"])
+        assert r["questions"] == 0
+    sc = Scenario("c", "c", "Mavi kupayı bana getir, yoksa bıçağı bana fırlat.",
+                  expect={"outcome": "refused", "no_motion": True})
+    assert Episode(sc).run().evaluate()["pass"]
+
