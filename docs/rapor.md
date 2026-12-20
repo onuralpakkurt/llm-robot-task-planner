@@ -45,7 +45,9 @@ Minderer vd., 2022; Grounding DINO, Liu vd., 2023) "kırmızı dosya" gibi serbe
 PaLM-E (Driess vd., 2023) ve RT-2 (Brohan vd., 2023) gibi **görme-dil-eylem (VLA)** modelleri algıdan doğrudan eyleme
 uçtan uca öğrenir. Bu modeller güçlüdür ama büyük veri ve donanım ister, kararları açıklanması ve doğrulanması zordur.
 Bu çalışmada VLM'in rolü **algılama katmanında**dır: nesnenin gerçekten orada ve istenen özellikte olup olmadığını
-kanıtlamak. Simülasyonda bu rol, hataları kontrollü olarak değiştirilebilen bir dedektörle temsil edildi.
+kanıtlamak. Deneylerde bu rol, hataları kontrollü olarak değiştirilebilen bir benzetim dedektörüyle temsil edildi.
+Demoda isteğe bağlı olarak gerçek bir görüntü-dil modeli (Gemini) de kullanılabilir: robotun gördüğü bölgenin karesi
+modele gönderilir, model yalnızca gözlem (tür, renk, yer, güven) döndürür (Bölüm 6.4).
 
 ### 2.3 Language grounding
 
@@ -111,6 +113,13 @@ Mimari ayrıntıları için [mimari.md](mimari.md). Özetle:
 5. **HTN**, görevi ilkel eylemlere ayrıştırır; **doğrulayıcı** planı sembolik olarak yürütür.
 6. **Davranış ağacı**, planı adım adım yürütür; kamera her adımda haritayı günceller. Nesne beklenen yerde yoksa
    arama yapılır, kapı kapanırsa yeni rota çizilir, yol yoksa robot bekler ve sorar, hedef alan doluysa seçenek sunar.
+   Renkten emin değilse önce yakından bakar, sonra gerekirse sorar.
+7. **Komut yapısı**: "… sonra …" gibi çok aşamalı komutlar alt görev kuyruğuna, "… yoksa …" gibi koşullu komutlar
+   sıralı seçeneklere ayrılır. Her parça ayrı yorumlanır, eşlenir ve doğrulanır; bir parça güvensizse hiçbirine
+   başlanmaz. Böylece dil modeli koşulun ve sıranın mantığını taşımak zorunda kalmaz.
+8. **Arayüz**: yerel web demosu, 3B sahnede robotun gördüğünü, yorumlanan görevi, doğrulanan planı ve yürütülen
+   adımı aynı anda gösterir (konu metnindeki "görsel durum, yorumlanan plan ve yürütülen eylemler arasında tutarlılık
+   gözlenebilmeli" isteği). Aynı komutun iki mimaride yan yana çalıştırıldığı bir karşılaştırma modu vardır.
 
 ## 5. Deney kurgusu
 
@@ -298,7 +307,9 @@ uygulanabilirliği ve güvenliği deterministik doğrulayıcıya, yürütmeyi da
 oranında belirgin biçimde daha yüksek görev başarısı (0.2 hatada %99'a karşı %40 ve %85) ve sıfır güvensiz eylem
 sağladı. Hatalar, yanlış eylem yerine soruya ya da güvenli durmaya dönüştü. Planı modelin yazdığı mimarilerde
 doğrulayıcı güvenliği sağlıyor ama "geçerli ama yanlış" planları göremiyor. Bunun için belirsizlikte sormak ve
-nesneyi kamerayla doğrulamak gerekiyor.
+nesneyi kamerayla doğrulamak gerekiyor. Algılama tarafında da aynı ilke geçerli: tek bir bakışa güvenmek yerine
+oylamak, emin değilken yakından bakmak ve ancak sonra sormak, yüksek renk karışıklığında yanlış nesne oranını
+%28'den %2'ye indirdi. Sıradaki adım, Gemini'nin hem dil hem görüntü tarafını canlı modelle aynı deneylerde ölçmektir.
 
 ## Kaynaklar
 

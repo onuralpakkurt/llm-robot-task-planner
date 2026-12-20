@@ -5,7 +5,7 @@
 > Dil modeli **ne istendiğini** söyler. **Neyin, hangi sırayla ve güvenle yapılabileceğine** algılama ve
 > deterministik robot mantığı karar verir.
 
-![Temel görev: komut → eşleme → HTN planı → görsel doğrulama → teslim](assets/gifs/basic_fetch.gif)
+![Yerel web demosu: 3B sahnede robot görevde, solda karar zinciri, sağda konuşma](assets/web/ui_3d.png)
 
 ## İçindekiler
 
@@ -15,9 +15,9 @@
 4. [Yöntem seçim gerekçeleri ve alternatifler](#04-yöntem-seçim-gerekçeleri-ve-alternatifler)
 5. [Sistem mimarisi ve temel çalışma akışı](#05-sistem-mimarisi-ve-temel-çalışma-akışı)
 6. [Geliştirme araçları ve simülasyon ortamı](#06-geliştirme-araçları-ve-simülasyon-ortamı)
-7. [Kurulum ve çalıştırma](#07-kurulum-ve-çalıştırma)
+7. [Kurulum ve projeyi çalıştırma adımları](#07-kurulum-ve-projeyi-çalıştırma-adımları)
 8. [Testler, deneyler, metrikler ve örnek çıktılar](#08-testler-deneyler-metrikler-ve-örnek-çıktılar)
-9. [Yol haritası ve ilerleme günlüğü](#09-yol-haritası-ve-ilerleme-günlüğü)
+9. [Yol haritası ve düzenli ilerleme günlüğü](#09-yol-haritası-ve-düzenli-ilerleme-günlüğü)
 10. [Araştırma kaynakları ve referanslar](#10-araştırma-kaynakları-ve-referanslar)
 
 **Depo düzeni**
@@ -67,15 +67,15 @@ bırakılmalı? Bu ayrım, aynı hata oranındaki bir dil modeliyle görev başa
 **Kapsam (iş paketleri).**
 
 1. 2B ofis simülasyonu: odalar, kapılar, mobilyalar, nesne yuvaları, yasak bölgeler, dinamik engeller.
-2. Dil katmanı: Türkçe/İngilizce kural tabanlı ayrıştırıcı, Gemini, Ollama, Claude ve test için kayıtlı yanıt (replay) arka uçları.
-3. Eşleme (grounding): dilsel referansları robotun haritası ve kamera kanıtıyla nesnelere, yüzeylere bağlama.
+2. Dil katmanı: Türkçe/İngilizce kural tabanlı ayrıştırıcı, Gemini, Ollama, Claude ve test için kayıtlı yanıt (replay) arka uçları; çok aşamalı ve koşullu komutlar.
+3. Algılama ve eşleme (grounding): benzetim kamera ya da görüntü-dil modeli (Gemini), aktif algılama (yakından bakış); dilsel referansları robotun haritası ve kamera kanıtıyla nesnelere, yüzeylere bağlama.
 4. Planlama ve doğrulama: HTN ayrıştırma, sembolik ön/son koşul doğrulaması, güvenlik ve yetenek kuralları.
 5. Yürütme: davranış ağacı, görsel doğrulama, arama, yeniden rota, bekleme, güvenli durum.
 6. Diyalog: açıklama isteme, seçenek sunma, kullanıcının fikir değiştirmesi ve iptal.
 7. Deneyler: senaryo seti, mimari karşılaştırması, parafraz dayanıklılığı, algılama gürültüsü.
-8. Yerel web demosu ve teorik rapor.
+8. Yerel web demosu (3B sahne, sesli komut, yan yana karşılaştırma, sunum modu) ve teorik rapor.
 
-**Kapsam dışı.** Gerçek robot, 3B fizik ve eklem seviyesinde kontrol, model eğitimi ya da ince ayar.
+**Kapsam dışı.** Gerçek robot, fizik motoru ve eklem seviyesinde kontrol, model eğitimi ya da ince ayar. 3B görünüm yalnızca görselleştirmedir; dünya 2B ızgaradır.
 
 ## 03 Kullanılan yöntemler ve algoritmalar
 
@@ -127,6 +127,8 @@ flowchart LR
 
 Ayrıntılı bileşen diyagramı ve sorumluluk tablosu: [docs/mimari.md](docs/mimari.md).
 
+![Temel görev: komut → eşleme → HTN planı → görsel doğrulama → teslim (komut satırının GIF çıktısı)](assets/gifs/basic_fetch.gif)
+
 **Örnek akış** (`basic_fetch`):
 
 ```text
@@ -172,7 +174,7 @@ Bir LLM çağrısı başarısız olursa (anahtar yok, ağ yok, bozuk JSON) siste
 
 **Neden bu simülasyon?** Aynı konuyu seçen gruplar Webots ve AI2-THOR kullanıyor. Bu projede araştırma sorusu dil, eşleme, doğrulama ve yürütme ayrımı olduğu için hafif bir simülasyon seçildi. Böylece binlerce kontrollü deney (hata enjeksiyonu, algılama gürültüsü, parafraz) dakikalar içinde koşuyor ve her bilgisayarda kurulumsuz çalışıyor. Ortam `World` arayüzünün arkasında olduğu için ileride ROS 2/Gazebo'ya taşınabilir (yol haritası).
 
-## 07 Kurulum ve çalıştırma
+## 07 Kurulum ve projeyi çalıştırma adımları
 
 ```bash
 git clone https://github.com/onuralpakkurt/llm-robot-task-planner.git
@@ -304,7 +306,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 
 `python -m pytest -q` → 101 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) görüntü modeli algılaması (sahte model ile: eşleme, uydurma tespiti, önbellek, hata ve anahtar yokken yedeğe geçiş, yakından bakışın renk hatasını düzeltmesi), web API'si ve karşılaştırma oturumları. GitHub Actions her push'ta testleri çalıştırır.
 
-## 09 Yol haritası ve ilerleme günlüğü
+## 09 Yol haritası ve düzenli ilerleme günlüğü
 
 **Yol haritası**
 
