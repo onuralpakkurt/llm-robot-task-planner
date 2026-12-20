@@ -1,0 +1,15 @@
+# secrets
+.env
+*.key
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+# local runs
+results/tmp/
+.DS_Store
