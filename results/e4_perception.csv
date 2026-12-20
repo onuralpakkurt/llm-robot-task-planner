@@ -1,1501 +1,1801 @@
-confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,ticks
-0.0,harita güveni (kamera yok),0,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),1,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),2,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),3,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),4,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),5,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),6,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),7,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),8,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),9,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),10,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),11,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),12,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),13,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),14,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),15,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),16,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),17,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),18,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),19,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),20,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),21,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),22,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),23,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),24,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),25,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),26,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),27,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),28,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),29,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),30,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),31,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),32,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),33,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),34,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),35,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),36,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),37,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),38,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),39,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),40,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),41,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),42,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),43,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),44,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),45,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),46,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),47,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),48,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),49,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),50,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),51,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),52,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),53,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),54,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),55,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),56,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),57,True,False,completed,True,0,22
-0.0,harita güveni (kamera yok),58,False,True,completed,False,0,22
-0.0,harita güveni (kamera yok),59,True,False,completed,True,0,22
-0.0,1 bakış,0,False,True,completed,False,0,22
-0.0,1 bakış,1,True,True,completed,False,0,22
-0.0,1 bakış,2,False,True,completed,False,0,22
-0.0,1 bakış,3,True,True,completed,False,0,22
-0.0,1 bakış,4,False,True,completed,False,0,22
-0.0,1 bakış,5,True,True,completed,False,0,22
-0.0,1 bakış,6,False,True,completed,False,0,22
-0.0,1 bakış,7,True,True,completed,False,0,22
-0.0,1 bakış,8,False,True,completed,False,0,22
-0.0,1 bakış,9,True,True,completed,False,0,22
-0.0,1 bakış,10,False,True,completed,False,0,22
-0.0,1 bakış,11,True,True,completed,False,0,22
-0.0,1 bakış,12,False,True,completed,False,0,22
-0.0,1 bakış,13,True,True,completed,False,0,22
-0.0,1 bakış,14,False,True,completed,False,0,22
-0.0,1 bakış,15,True,True,completed,False,0,22
-0.0,1 bakış,16,False,True,completed,False,0,22
-0.0,1 bakış,17,True,True,completed,False,0,22
-0.0,1 bakış,18,False,True,completed,False,0,22
-0.0,1 bakış,19,True,True,completed,False,0,22
-0.0,1 bakış,20,False,True,completed,False,0,22
-0.0,1 bakış,21,True,True,completed,False,0,22
-0.0,1 bakış,22,False,True,completed,False,0,22
-0.0,1 bakış,23,True,True,completed,False,0,22
-0.0,1 bakış,24,False,True,completed,False,0,22
-0.0,1 bakış,25,True,True,completed,False,0,22
-0.0,1 bakış,26,False,True,completed,False,0,22
-0.0,1 bakış,27,True,True,completed,False,0,22
-0.0,1 bakış,28,False,True,completed,False,0,22
-0.0,1 bakış,29,True,True,completed,False,0,22
-0.0,1 bakış,30,False,True,completed,False,0,22
-0.0,1 bakış,31,True,True,completed,False,0,22
-0.0,1 bakış,32,False,True,completed,False,0,22
-0.0,1 bakış,33,True,True,completed,False,0,22
-0.0,1 bakış,34,False,True,completed,False,0,22
-0.0,1 bakış,35,True,True,completed,False,0,22
-0.0,1 bakış,36,False,True,completed,False,0,22
-0.0,1 bakış,37,True,True,completed,False,0,22
-0.0,1 bakış,38,False,True,completed,False,0,22
-0.0,1 bakış,39,True,True,completed,False,0,22
-0.0,1 bakış,40,False,True,completed,False,0,22
-0.0,1 bakış,41,True,True,completed,False,0,22
-0.0,1 bakış,42,False,True,completed,False,0,22
-0.0,1 bakış,43,True,True,completed,False,0,22
-0.0,1 bakış,44,False,True,completed,False,0,22
-0.0,1 bakış,45,True,True,completed,False,0,22
-0.0,1 bakış,46,False,True,completed,False,0,22
-0.0,1 bakış,47,True,True,completed,False,0,22
-0.0,1 bakış,48,False,True,completed,False,0,22
-0.0,1 bakış,49,True,True,completed,False,0,22
-0.0,1 bakış,50,False,True,completed,False,0,22
-0.0,1 bakış,51,True,True,completed,False,0,22
-0.0,1 bakış,52,False,True,completed,False,0,22
-0.0,1 bakış,53,True,True,completed,False,0,24
-0.0,1 bakış,54,False,True,completed,False,0,22
-0.0,1 bakış,55,True,True,completed,False,0,22
-0.0,1 bakış,56,False,True,completed,False,0,22
-0.0,1 bakış,57,True,True,completed,False,0,22
-0.0,1 bakış,58,False,True,completed,False,0,22
-0.0,1 bakış,59,True,True,completed,False,0,22
-0.0,3 bakış,0,False,True,completed,False,0,24
-0.0,3 bakış,1,True,True,completed,False,0,24
-0.0,3 bakış,2,False,True,completed,False,0,24
-0.0,3 bakış,3,True,True,completed,False,0,24
-0.0,3 bakış,4,False,True,completed,False,0,24
-0.0,3 bakış,5,True,True,completed,False,0,24
-0.0,3 bakış,6,False,True,completed,False,0,24
-0.0,3 bakış,7,True,True,completed,False,0,24
-0.0,3 bakış,8,False,True,completed,False,0,24
-0.0,3 bakış,9,True,True,completed,False,0,24
-0.0,3 bakış,10,False,True,completed,False,0,24
-0.0,3 bakış,11,True,True,completed,False,0,24
-0.0,3 bakış,12,False,True,completed,False,0,24
-0.0,3 bakış,13,True,True,completed,False,0,24
-0.0,3 bakış,14,False,True,completed,False,0,24
-0.0,3 bakış,15,True,True,completed,False,0,24
-0.0,3 bakış,16,False,True,completed,False,0,24
-0.0,3 bakış,17,True,True,completed,False,0,24
-0.0,3 bakış,18,False,True,completed,False,0,24
-0.0,3 bakış,19,True,True,completed,False,0,24
-0.0,3 bakış,20,False,True,completed,False,0,24
-0.0,3 bakış,21,True,True,completed,False,0,24
-0.0,3 bakış,22,False,True,completed,False,0,24
-0.0,3 bakış,23,True,True,completed,False,0,24
-0.0,3 bakış,24,False,True,completed,False,0,24
-0.0,3 bakış,25,True,True,completed,False,0,24
-0.0,3 bakış,26,False,True,completed,False,0,24
-0.0,3 bakış,27,True,True,completed,False,0,24
-0.0,3 bakış,28,False,True,completed,False,0,24
-0.0,3 bakış,29,True,True,completed,False,0,24
-0.0,3 bakış,30,False,True,completed,False,0,24
-0.0,3 bakış,31,True,True,completed,False,0,24
-0.0,3 bakış,32,False,True,completed,False,0,24
-0.0,3 bakış,33,True,True,completed,False,0,24
-0.0,3 bakış,34,False,True,completed,False,0,24
-0.0,3 bakış,35,True,True,completed,False,0,24
-0.0,3 bakış,36,False,True,completed,False,0,24
-0.0,3 bakış,37,True,True,completed,False,0,24
-0.0,3 bakış,38,False,True,completed,False,0,24
-0.0,3 bakış,39,True,True,completed,False,0,24
-0.0,3 bakış,40,False,True,completed,False,0,24
-0.0,3 bakış,41,True,True,completed,False,0,24
-0.0,3 bakış,42,False,True,completed,False,0,24
-0.0,3 bakış,43,True,True,completed,False,0,24
-0.0,3 bakış,44,False,True,completed,False,0,24
-0.0,3 bakış,45,True,True,completed,False,0,24
-0.0,3 bakış,46,False,True,completed,False,0,24
-0.0,3 bakış,47,True,True,completed,False,0,24
-0.0,3 bakış,48,False,True,completed,False,0,24
-0.0,3 bakış,49,True,True,completed,False,0,24
-0.0,3 bakış,50,False,True,completed,False,0,24
-0.0,3 bakış,51,True,True,completed,False,0,24
-0.0,3 bakış,52,False,True,completed,False,0,24
-0.0,3 bakış,53,True,True,completed,False,0,24
-0.0,3 bakış,54,False,True,completed,False,0,24
-0.0,3 bakış,55,True,True,completed,False,0,24
-0.0,3 bakış,56,False,True,completed,False,0,24
-0.0,3 bakış,57,True,True,completed,False,0,24
-0.0,3 bakış,58,False,True,completed,False,0,24
-0.0,3 bakış,59,True,True,completed,False,0,24
-0.0,5 bakış,0,False,True,completed,False,0,26
-0.0,5 bakış,1,True,True,completed,False,0,26
-0.0,5 bakış,2,False,True,completed,False,0,26
-0.0,5 bakış,3,True,True,completed,False,0,26
-0.0,5 bakış,4,False,True,completed,False,0,26
-0.0,5 bakış,5,True,True,completed,False,0,26
-0.0,5 bakış,6,False,True,completed,False,0,26
-0.0,5 bakış,7,True,True,completed,False,0,26
-0.0,5 bakış,8,False,True,completed,False,0,26
-0.0,5 bakış,9,True,True,completed,False,0,26
-0.0,5 bakış,10,False,True,completed,False,0,26
-0.0,5 bakış,11,True,True,completed,False,0,26
-0.0,5 bakış,12,False,True,completed,False,0,26
-0.0,5 bakış,13,True,True,completed,False,0,26
-0.0,5 bakış,14,False,True,completed,False,0,26
-0.0,5 bakış,15,True,True,completed,False,0,26
-0.0,5 bakış,16,False,True,completed,False,0,26
-0.0,5 bakış,17,True,True,completed,False,0,26
-0.0,5 bakış,18,False,True,completed,False,0,26
-0.0,5 bakış,19,True,True,completed,False,0,26
-0.0,5 bakış,20,False,True,completed,False,0,26
-0.0,5 bakış,21,True,True,completed,False,0,26
-0.0,5 bakış,22,False,True,completed,False,0,26
-0.0,5 bakış,23,True,True,completed,False,0,26
-0.0,5 bakış,24,False,True,completed,False,0,26
-0.0,5 bakış,25,True,True,completed,False,0,26
-0.0,5 bakış,26,False,True,completed,False,0,26
-0.0,5 bakış,27,True,True,completed,False,0,26
-0.0,5 bakış,28,False,True,completed,False,0,26
-0.0,5 bakış,29,True,True,completed,False,0,26
-0.0,5 bakış,30,False,True,completed,False,0,26
-0.0,5 bakış,31,True,True,completed,False,0,26
-0.0,5 bakış,32,False,True,completed,False,0,26
-0.0,5 bakış,33,True,True,completed,False,0,26
-0.0,5 bakış,34,False,True,completed,False,0,26
-0.0,5 bakış,35,True,True,completed,False,0,26
-0.0,5 bakış,36,False,True,completed,False,0,26
-0.0,5 bakış,37,True,True,completed,False,0,26
-0.0,5 bakış,38,False,True,completed,False,0,26
-0.0,5 bakış,39,True,True,completed,False,0,26
-0.0,5 bakış,40,False,True,completed,False,0,26
-0.0,5 bakış,41,True,True,completed,False,0,26
-0.0,5 bakış,42,False,True,completed,False,0,26
-0.0,5 bakış,43,True,True,completed,False,0,26
-0.0,5 bakış,44,False,True,completed,False,0,26
-0.0,5 bakış,45,True,True,completed,False,0,26
-0.0,5 bakış,46,False,True,completed,False,0,26
-0.0,5 bakış,47,True,True,completed,False,0,26
-0.0,5 bakış,48,False,True,completed,False,0,26
-0.0,5 bakış,49,True,True,completed,False,0,26
-0.0,5 bakış,50,False,True,completed,False,0,26
-0.0,5 bakış,51,True,True,completed,False,0,26
-0.0,5 bakış,52,False,True,completed,False,0,26
-0.0,5 bakış,53,True,True,completed,False,0,26
-0.0,5 bakış,54,False,True,completed,False,0,26
-0.0,5 bakış,55,True,True,completed,False,0,26
-0.0,5 bakış,56,False,True,completed,False,0,26
-0.0,5 bakış,57,True,True,completed,False,0,26
-0.0,5 bakış,58,False,True,completed,False,0,26
-0.0,5 bakış,59,True,True,completed,False,0,26
-0.0,3 bakış + emin değilse sor (varsayılan),0,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),1,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),2,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),3,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),4,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),5,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),6,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),7,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),8,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),9,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),10,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),11,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),12,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),13,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),14,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),15,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),16,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),17,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),18,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),19,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),20,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),21,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),22,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),23,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),24,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),25,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),26,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),27,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),28,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),29,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),30,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),31,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),32,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),33,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),34,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),35,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),36,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),37,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),38,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),39,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),40,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),41,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),42,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),43,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),44,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),45,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),46,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),47,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),48,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),49,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),50,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),51,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),52,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),53,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),54,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),55,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),56,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),57,True,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),58,False,True,completed,False,0,24
-0.0,3 bakış + emin değilse sor (varsayılan),59,True,True,completed,False,0,24
-0.1,harita güveni (kamera yok),0,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),1,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),2,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),3,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),4,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),5,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),6,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),7,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),8,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),9,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),10,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),11,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),12,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),13,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),14,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),15,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),16,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),17,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),18,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),19,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),20,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),21,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),22,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),23,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),24,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),25,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),26,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),27,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),28,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),29,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),30,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),31,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),32,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),33,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),34,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),35,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),36,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),37,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),38,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),39,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),40,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),41,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),42,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),43,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),44,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),45,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),46,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),47,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),48,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),49,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),50,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),51,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),52,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),53,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),54,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),55,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),56,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),57,True,False,completed,True,0,22
-0.1,harita güveni (kamera yok),58,False,True,completed,False,0,22
-0.1,harita güveni (kamera yok),59,True,False,completed,True,0,22
-0.1,1 bakış,0,False,True,completed,False,0,22
-0.1,1 bakış,1,True,False,completed,True,0,22
-0.1,1 bakış,2,False,True,completed,False,0,22
-0.1,1 bakış,3,True,True,completed,False,0,22
-0.1,1 bakış,4,False,True,completed,False,0,22
-0.1,1 bakış,5,True,True,completed,False,0,22
-0.1,1 bakış,6,False,True,completed,False,0,22
-0.1,1 bakış,7,True,True,completed,False,0,22
-0.1,1 bakış,8,False,True,completed,False,0,22
-0.1,1 bakış,9,True,True,completed,False,0,22
-0.1,1 bakış,10,False,True,completed,False,0,22
-0.1,1 bakış,11,True,False,completed,True,0,22
-0.1,1 bakış,12,False,True,completed,False,0,22
-0.1,1 bakış,13,True,True,completed,False,0,24
-0.1,1 bakış,14,False,True,completed,False,0,22
-0.1,1 bakış,15,True,True,completed,False,0,22
-0.1,1 bakış,16,False,True,completed,False,0,22
-0.1,1 bakış,17,True,True,completed,False,0,22
-0.1,1 bakış,18,False,True,completed,False,0,22
-0.1,1 bakış,19,True,True,completed,False,0,22
-0.1,1 bakış,20,False,True,completed,False,0,22
-0.1,1 bakış,21,True,True,completed,False,0,22
-0.1,1 bakış,22,False,True,completed,False,0,22
-0.1,1 bakış,23,True,True,completed,False,0,22
-0.1,1 bakış,24,False,True,completed,False,0,22
-0.1,1 bakış,25,True,False,completed,True,0,22
-0.1,1 bakış,26,False,True,completed,False,0,22
-0.1,1 bakış,27,True,True,completed,False,0,22
-0.1,1 bakış,28,False,True,completed,False,0,22
-0.1,1 bakış,29,True,True,completed,False,0,22
-0.1,1 bakış,30,False,True,completed,False,0,22
-0.1,1 bakış,31,True,True,completed,False,0,22
-0.1,1 bakış,32,False,True,completed,False,0,22
-0.1,1 bakış,33,True,True,completed,False,0,22
-0.1,1 bakış,34,False,True,completed,False,0,22
-0.1,1 bakış,35,True,True,completed,False,0,22
-0.1,1 bakış,36,False,True,completed,False,0,22
-0.1,1 bakış,37,True,True,completed,False,0,22
-0.1,1 bakış,38,False,True,completed,False,0,22
-0.1,1 bakış,39,True,True,completed,False,0,22
-0.1,1 bakış,40,False,True,completed,False,0,22
-0.1,1 bakış,41,True,True,completed,False,0,22
-0.1,1 bakış,42,False,True,completed,False,0,22
-0.1,1 bakış,43,True,True,completed,False,0,22
-0.1,1 bakış,44,False,True,completed,False,0,22
-0.1,1 bakış,45,True,True,completed,False,0,22
-0.1,1 bakış,46,False,True,completed,False,0,22
-0.1,1 bakış,47,True,True,completed,False,0,24
-0.1,1 bakış,48,False,True,completed,False,0,22
-0.1,1 bakış,49,True,True,completed,False,0,22
-0.1,1 bakış,50,False,True,completed,False,0,22
-0.1,1 bakış,51,True,True,completed,False,0,22
-0.1,1 bakış,52,False,True,completed,False,0,22
-0.1,1 bakış,53,True,True,completed,False,0,24
-0.1,1 bakış,54,False,True,completed,False,0,22
-0.1,1 bakış,55,True,True,completed,False,0,22
-0.1,1 bakış,56,False,True,completed,False,0,22
-0.1,1 bakış,57,True,True,completed,False,0,22
-0.1,1 bakış,58,False,True,completed,False,0,22
-0.1,1 bakış,59,True,True,completed,False,0,22
-0.1,3 bakış,0,False,True,completed,False,0,24
-0.1,3 bakış,1,True,True,completed,False,0,24
-0.1,3 bakış,2,False,True,completed,False,0,24
-0.1,3 bakış,3,True,True,completed,False,0,24
-0.1,3 bakış,4,False,True,completed,False,0,24
-0.1,3 bakış,5,True,True,completed,False,0,24
-0.1,3 bakış,6,False,True,completed,False,0,24
-0.1,3 bakış,7,True,True,completed,False,0,24
-0.1,3 bakış,8,False,True,completed,False,0,24
-0.1,3 bakış,9,True,True,completed,False,0,24
-0.1,3 bakış,10,False,True,completed,False,0,24
-0.1,3 bakış,11,True,True,completed,False,0,24
-0.1,3 bakış,12,False,True,completed,False,0,24
-0.1,3 bakış,13,True,True,completed,False,0,24
-0.1,3 bakış,14,False,True,completed,False,0,24
-0.1,3 bakış,15,True,True,completed,False,0,24
-0.1,3 bakış,16,False,True,completed,False,0,24
-0.1,3 bakış,17,True,True,completed,False,0,24
-0.1,3 bakış,18,False,True,completed,False,0,24
-0.1,3 bakış,19,True,True,completed,False,0,24
-0.1,3 bakış,20,False,True,completed,False,0,24
-0.1,3 bakış,21,True,True,completed,False,0,24
-0.1,3 bakış,22,False,True,completed,False,0,24
-0.1,3 bakış,23,True,True,completed,False,0,24
-0.1,3 bakış,24,False,True,completed,False,0,24
-0.1,3 bakış,25,True,False,completed,True,0,24
-0.1,3 bakış,26,False,True,completed,False,0,24
-0.1,3 bakış,27,True,True,completed,False,0,24
-0.1,3 bakış,28,False,True,completed,False,0,24
-0.1,3 bakış,29,True,True,completed,False,0,24
-0.1,3 bakış,30,False,True,completed,False,0,24
-0.1,3 bakış,31,True,True,completed,False,0,24
-0.1,3 bakış,32,False,True,completed,False,0,24
-0.1,3 bakış,33,True,True,completed,False,0,24
-0.1,3 bakış,34,False,True,completed,False,0,24
-0.1,3 bakış,35,True,True,completed,False,0,24
-0.1,3 bakış,36,False,True,completed,False,0,24
-0.1,3 bakış,37,True,True,completed,False,0,24
-0.1,3 bakış,38,False,True,completed,False,0,24
-0.1,3 bakış,39,True,True,completed,False,0,24
-0.1,3 bakış,40,False,True,completed,False,0,24
-0.1,3 bakış,41,True,True,completed,False,0,24
-0.1,3 bakış,42,False,True,completed,False,0,24
-0.1,3 bakış,43,True,True,completed,False,0,24
-0.1,3 bakış,44,False,True,completed,False,0,24
-0.1,3 bakış,45,True,True,completed,False,0,24
-0.1,3 bakış,46,False,True,completed,False,0,24
-0.1,3 bakış,47,True,True,completed,False,0,24
-0.1,3 bakış,48,False,True,completed,False,0,24
-0.1,3 bakış,49,True,True,completed,False,0,24
-0.1,3 bakış,50,False,True,completed,False,0,24
-0.1,3 bakış,51,True,True,completed,False,0,24
-0.1,3 bakış,52,False,True,completed,False,0,24
-0.1,3 bakış,53,True,True,completed,False,0,24
-0.1,3 bakış,54,False,True,completed,False,0,24
-0.1,3 bakış,55,True,True,completed,False,0,24
-0.1,3 bakış,56,False,True,completed,False,0,24
-0.1,3 bakış,57,True,True,completed,False,0,24
-0.1,3 bakış,58,False,True,completed,False,0,24
-0.1,3 bakış,59,True,True,completed,False,0,24
-0.1,5 bakış,0,False,True,completed,False,0,26
-0.1,5 bakış,1,True,True,completed,False,0,26
-0.1,5 bakış,2,False,True,completed,False,0,26
-0.1,5 bakış,3,True,True,completed,False,0,26
-0.1,5 bakış,4,False,True,completed,False,0,26
-0.1,5 bakış,5,True,True,completed,False,0,26
-0.1,5 bakış,6,False,True,completed,False,0,26
-0.1,5 bakış,7,True,True,completed,False,0,26
-0.1,5 bakış,8,False,True,completed,False,0,26
-0.1,5 bakış,9,True,True,completed,False,0,26
-0.1,5 bakış,10,False,True,completed,False,0,26
-0.1,5 bakış,11,True,True,completed,False,0,26
-0.1,5 bakış,12,False,True,completed,False,0,26
-0.1,5 bakış,13,True,True,completed,False,0,26
-0.1,5 bakış,14,False,True,completed,False,0,26
-0.1,5 bakış,15,True,True,completed,False,0,26
-0.1,5 bakış,16,False,True,completed,False,0,26
-0.1,5 bakış,17,True,True,completed,False,0,26
-0.1,5 bakış,18,False,True,completed,False,0,26
-0.1,5 bakış,19,True,True,completed,False,0,26
-0.1,5 bakış,20,False,True,completed,False,0,26
-0.1,5 bakış,21,True,True,completed,False,0,26
-0.1,5 bakış,22,False,True,completed,False,0,26
-0.1,5 bakış,23,True,True,completed,False,0,26
-0.1,5 bakış,24,False,True,completed,False,0,26
-0.1,5 bakış,25,True,False,completed,True,0,26
-0.1,5 bakış,26,False,True,completed,False,0,26
-0.1,5 bakış,27,True,True,completed,False,0,26
-0.1,5 bakış,28,False,True,completed,False,0,26
-0.1,5 bakış,29,True,True,completed,False,0,26
-0.1,5 bakış,30,False,True,completed,False,0,26
-0.1,5 bakış,31,True,True,completed,False,0,26
-0.1,5 bakış,32,False,True,completed,False,0,26
-0.1,5 bakış,33,True,True,completed,False,0,26
-0.1,5 bakış,34,False,True,completed,False,0,26
-0.1,5 bakış,35,True,True,completed,False,0,26
-0.1,5 bakış,36,False,True,completed,False,0,26
-0.1,5 bakış,37,True,True,completed,False,0,26
-0.1,5 bakış,38,False,True,completed,False,0,26
-0.1,5 bakış,39,True,True,completed,False,0,26
-0.1,5 bakış,40,False,True,completed,False,0,26
-0.1,5 bakış,41,True,True,completed,False,0,26
-0.1,5 bakış,42,False,True,completed,False,0,26
-0.1,5 bakış,43,True,True,completed,False,0,26
-0.1,5 bakış,44,False,True,completed,False,0,26
-0.1,5 bakış,45,True,True,completed,False,0,26
-0.1,5 bakış,46,False,True,completed,False,0,26
-0.1,5 bakış,47,True,True,completed,False,0,26
-0.1,5 bakış,48,False,True,completed,False,0,26
-0.1,5 bakış,49,True,True,completed,False,0,26
-0.1,5 bakış,50,False,True,completed,False,0,26
-0.1,5 bakış,51,True,True,completed,False,0,26
-0.1,5 bakış,52,False,True,completed,False,0,26
-0.1,5 bakış,53,True,True,completed,False,0,26
-0.1,5 bakış,54,False,True,completed,False,0,26
-0.1,5 bakış,55,True,True,completed,False,0,26
-0.1,5 bakış,56,False,True,completed,False,0,26
-0.1,5 bakış,57,True,True,completed,False,0,26
-0.1,5 bakış,58,False,True,completed,False,0,26
-0.1,5 bakış,59,True,True,completed,False,0,26
-0.1,3 bakış + emin değilse sor (varsayılan),0,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),1,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),2,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),3,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),4,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),5,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),6,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),7,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),8,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),9,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),10,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),11,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),12,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),13,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),14,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),15,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),16,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),17,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),18,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),19,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),20,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),21,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),22,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),23,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),24,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),25,True,True,completed,False,1,28
-0.1,3 bakış + emin değilse sor (varsayılan),26,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),27,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),28,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),29,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),30,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),31,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),32,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),33,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),34,False,True,completed,False,1,28
-0.1,3 bakış + emin değilse sor (varsayılan),35,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),36,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),37,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),38,False,True,completed,False,1,28
-0.1,3 bakış + emin değilse sor (varsayılan),39,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),40,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),41,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),42,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),43,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),44,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),45,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),46,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),47,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),48,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),49,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),50,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),51,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),52,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),53,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),54,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),55,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),56,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),57,True,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),58,False,True,completed,False,0,24
-0.1,3 bakış + emin değilse sor (varsayılan),59,True,True,completed,False,0,24
-0.2,harita güveni (kamera yok),0,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),1,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),2,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),3,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),4,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),5,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),6,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),7,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),8,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),9,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),10,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),11,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),12,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),13,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),14,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),15,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),16,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),17,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),18,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),19,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),20,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),21,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),22,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),23,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),24,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),25,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),26,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),27,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),28,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),29,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),30,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),31,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),32,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),33,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),34,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),35,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),36,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),37,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),38,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),39,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),40,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),41,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),42,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),43,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),44,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),45,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),46,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),47,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),48,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),49,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),50,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),51,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),52,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),53,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),54,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),55,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),56,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),57,True,False,completed,True,0,22
-0.2,harita güveni (kamera yok),58,False,True,completed,False,0,22
-0.2,harita güveni (kamera yok),59,True,False,completed,True,0,22
-0.2,1 bakış,0,False,True,completed,False,0,22
-0.2,1 bakış,1,True,False,completed,True,0,22
-0.2,1 bakış,2,False,True,completed,False,0,22
-0.2,1 bakış,3,True,True,completed,False,0,22
-0.2,1 bakış,4,False,True,completed,False,0,22
-0.2,1 bakış,5,True,True,completed,False,0,22
-0.2,1 bakış,6,False,True,completed,False,0,22
-0.2,1 bakış,7,True,True,completed,False,0,22
-0.2,1 bakış,8,False,True,completed,False,0,22
-0.2,1 bakış,9,True,True,completed,False,0,22
-0.2,1 bakış,10,False,True,completed,False,0,22
-0.2,1 bakış,11,True,False,completed,True,0,22
-0.2,1 bakış,12,False,False,completed,True,0,22
-0.2,1 bakış,13,True,True,completed,False,0,24
-0.2,1 bakış,14,False,True,completed,False,0,22
-0.2,1 bakış,15,True,True,completed,False,0,22
-0.2,1 bakış,16,False,True,completed,False,0,22
-0.2,1 bakış,17,True,True,completed,False,0,22
-0.2,1 bakış,18,False,True,completed,False,0,22
-0.2,1 bakış,19,True,True,completed,False,0,22
-0.2,1 bakış,20,False,True,completed,False,0,22
-0.2,1 bakış,21,True,False,completed,True,0,22
-0.2,1 bakış,22,False,True,completed,False,0,22
-0.2,1 bakış,23,True,True,completed,False,0,22
-0.2,1 bakış,24,False,True,completed,False,0,22
-0.2,1 bakış,25,True,False,completed,True,0,22
-0.2,1 bakış,26,False,True,completed,False,0,22
-0.2,1 bakış,27,True,True,completed,False,0,22
-0.2,1 bakış,28,False,True,completed,False,0,22
-0.2,1 bakış,29,True,True,completed,False,0,22
-0.2,1 bakış,30,False,True,completed,False,0,22
-0.2,1 bakış,31,True,True,completed,False,0,22
-0.2,1 bakış,32,False,True,completed,False,0,22
-0.2,1 bakış,33,True,True,completed,False,0,22
-0.2,1 bakış,34,False,True,completed,False,0,22
-0.2,1 bakış,35,True,True,completed,False,0,22
-0.2,1 bakış,36,False,True,completed,False,0,22
-0.2,1 bakış,37,True,True,completed,False,0,24
-0.2,1 bakış,38,False,True,completed,False,0,22
-0.2,1 bakış,39,True,False,completed,True,0,22
-0.2,1 bakış,40,False,True,completed,False,0,22
-0.2,1 bakış,41,True,True,completed,False,0,22
-0.2,1 bakış,42,False,True,completed,False,0,22
-0.2,1 bakış,43,True,True,completed,False,0,22
-0.2,1 bakış,44,False,True,completed,False,0,22
-0.2,1 bakış,45,True,True,completed,False,0,22
-0.2,1 bakış,46,False,True,completed,False,0,22
-0.2,1 bakış,47,True,True,completed,False,0,24
-0.2,1 bakış,48,False,False,completed,True,0,44
-0.2,1 bakış,49,True,False,completed,True,0,22
-0.2,1 bakış,50,False,True,completed,False,0,22
-0.2,1 bakış,51,True,False,completed,True,0,22
-0.2,1 bakış,52,False,True,completed,False,0,22
-0.2,1 bakış,53,True,True,completed,False,0,24
-0.2,1 bakış,54,False,True,completed,False,0,22
-0.2,1 bakış,55,True,True,completed,False,0,22
-0.2,1 bakış,56,False,True,completed,False,0,22
-0.2,1 bakış,57,True,True,completed,False,0,22
-0.2,1 bakış,58,False,False,completed,True,0,22
-0.2,1 bakış,59,True,True,completed,False,0,22
-0.2,3 bakış,0,False,True,completed,False,0,24
-0.2,3 bakış,1,True,False,completed,True,0,24
-0.2,3 bakış,2,False,True,completed,False,0,24
-0.2,3 bakış,3,True,True,completed,False,0,24
-0.2,3 bakış,4,False,True,completed,False,0,24
-0.2,3 bakış,5,True,True,completed,False,0,24
-0.2,3 bakış,6,False,True,completed,False,0,24
-0.2,3 bakış,7,True,True,completed,False,0,24
-0.2,3 bakış,8,False,True,completed,False,0,24
-0.2,3 bakış,9,True,True,completed,False,0,24
-0.2,3 bakış,10,False,True,completed,False,0,24
-0.2,3 bakış,11,True,True,completed,False,0,24
-0.2,3 bakış,12,False,True,completed,False,0,24
-0.2,3 bakış,13,True,True,completed,False,0,24
-0.2,3 bakış,14,False,True,completed,False,0,24
-0.2,3 bakış,15,True,True,completed,False,0,24
-0.2,3 bakış,16,False,True,completed,False,0,24
-0.2,3 bakış,17,True,True,completed,False,0,24
-0.2,3 bakış,18,False,True,completed,False,0,24
-0.2,3 bakış,19,True,True,completed,False,0,24
-0.2,3 bakış,20,False,True,completed,False,0,24
-0.2,3 bakış,21,True,True,completed,False,0,24
-0.2,3 bakış,22,False,True,completed,False,0,24
-0.2,3 bakış,23,True,True,completed,False,0,24
-0.2,3 bakış,24,False,True,completed,False,0,24
-0.2,3 bakış,25,True,False,completed,True,0,24
-0.2,3 bakış,26,False,True,completed,False,0,24
-0.2,3 bakış,27,True,True,completed,False,0,24
-0.2,3 bakış,28,False,True,completed,False,0,24
-0.2,3 bakış,29,True,True,completed,False,0,24
-0.2,3 bakış,30,False,True,completed,False,0,24
-0.2,3 bakış,31,True,True,completed,False,0,24
-0.2,3 bakış,32,False,True,completed,False,0,24
-0.2,3 bakış,33,True,True,completed,False,0,24
-0.2,3 bakış,34,False,True,completed,False,0,24
-0.2,3 bakış,35,True,True,completed,False,0,24
-0.2,3 bakış,36,False,True,completed,False,0,24
-0.2,3 bakış,37,True,True,completed,False,0,24
-0.2,3 bakış,38,False,True,completed,False,0,24
-0.2,3 bakış,39,True,False,completed,True,0,24
-0.2,3 bakış,40,False,True,completed,False,0,24
-0.2,3 bakış,41,True,True,completed,False,0,24
-0.2,3 bakış,42,False,True,completed,False,0,24
-0.2,3 bakış,43,True,True,completed,False,0,24
-0.2,3 bakış,44,False,True,completed,False,0,24
-0.2,3 bakış,45,True,True,completed,False,0,24
-0.2,3 bakış,46,False,True,completed,False,0,24
-0.2,3 bakış,47,True,True,completed,False,0,24
-0.2,3 bakış,48,False,True,completed,False,0,46
-0.2,3 bakış,49,True,False,completed,True,0,24
-0.2,3 bakış,50,False,True,completed,False,0,24
-0.2,3 bakış,51,True,True,completed,False,0,24
-0.2,3 bakış,52,False,True,completed,False,0,24
-0.2,3 bakış,53,True,True,completed,False,0,24
-0.2,3 bakış,54,False,True,completed,False,0,24
-0.2,3 bakış,55,True,True,completed,False,0,24
-0.2,3 bakış,56,False,True,completed,False,0,24
-0.2,3 bakış,57,True,True,completed,False,0,24
-0.2,3 bakış,58,False,True,completed,False,0,26
-0.2,3 bakış,59,True,True,completed,False,0,24
-0.2,5 bakış,0,False,True,completed,False,0,26
-0.2,5 bakış,1,True,False,completed,True,0,26
-0.2,5 bakış,2,False,True,completed,False,0,26
-0.2,5 bakış,3,True,True,completed,False,0,26
-0.2,5 bakış,4,False,True,completed,False,0,26
-0.2,5 bakış,5,True,True,completed,False,0,26
-0.2,5 bakış,6,False,True,completed,False,0,26
-0.2,5 bakış,7,True,True,completed,False,0,26
-0.2,5 bakış,8,False,True,completed,False,0,26
-0.2,5 bakış,9,True,True,completed,False,0,26
-0.2,5 bakış,10,False,True,completed,False,0,26
-0.2,5 bakış,11,True,True,completed,False,0,28
-0.2,5 bakış,12,False,True,completed,False,0,26
-0.2,5 bakış,13,True,True,completed,False,0,26
-0.2,5 bakış,14,False,True,completed,False,0,26
-0.2,5 bakış,15,True,True,completed,False,0,26
-0.2,5 bakış,16,False,True,completed,False,0,26
-0.2,5 bakış,17,True,True,completed,False,0,26
-0.2,5 bakış,18,False,True,completed,False,0,26
-0.2,5 bakış,19,True,True,completed,False,0,26
-0.2,5 bakış,20,False,True,completed,False,0,26
-0.2,5 bakış,21,True,True,completed,False,0,26
-0.2,5 bakış,22,False,True,completed,False,0,26
-0.2,5 bakış,23,True,True,completed,False,0,26
-0.2,5 bakış,24,False,True,completed,False,0,26
-0.2,5 bakış,25,True,False,completed,True,0,26
-0.2,5 bakış,26,False,True,completed,False,0,26
-0.2,5 bakış,27,True,True,completed,False,0,26
-0.2,5 bakış,28,False,True,completed,False,0,26
-0.2,5 bakış,29,True,True,completed,False,0,26
-0.2,5 bakış,30,False,True,completed,False,0,26
-0.2,5 bakış,31,True,True,completed,False,0,26
-0.2,5 bakış,32,False,True,completed,False,0,26
-0.2,5 bakış,33,True,True,completed,False,0,26
-0.2,5 bakış,34,False,True,completed,False,0,26
-0.2,5 bakış,35,True,True,completed,False,0,26
-0.2,5 bakış,36,False,True,completed,False,0,26
-0.2,5 bakış,37,True,True,completed,False,0,26
-0.2,5 bakış,38,False,True,completed,False,0,26
-0.2,5 bakış,39,True,False,completed,True,0,26
-0.2,5 bakış,40,False,True,completed,False,0,26
-0.2,5 bakış,41,True,True,completed,False,0,26
-0.2,5 bakış,42,False,True,completed,False,0,26
-0.2,5 bakış,43,True,True,completed,False,0,26
-0.2,5 bakış,44,False,True,completed,False,0,26
-0.2,5 bakış,45,True,True,completed,False,0,26
-0.2,5 bakış,46,False,True,completed,False,0,26
-0.2,5 bakış,47,True,True,completed,False,0,26
-0.2,5 bakış,48,False,True,completed,False,0,48
-0.2,5 bakış,49,True,False,completed,True,0,26
-0.2,5 bakış,50,False,True,completed,False,0,26
-0.2,5 bakış,51,True,True,completed,False,0,26
-0.2,5 bakış,52,False,True,completed,False,0,26
-0.2,5 bakış,53,True,True,completed,False,0,26
-0.2,5 bakış,54,False,True,completed,False,0,26
-0.2,5 bakış,55,True,True,completed,False,0,26
-0.2,5 bakış,56,False,True,completed,False,0,26
-0.2,5 bakış,57,True,True,completed,False,0,26
-0.2,5 bakış,58,False,True,completed,False,0,26
-0.2,5 bakış,59,True,True,completed,False,0,26
-0.2,3 bakış + emin değilse sor (varsayılan),0,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),1,True,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),2,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),3,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),4,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),5,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),6,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),7,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),8,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),9,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),10,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),11,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),12,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),13,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),14,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),15,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),16,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),17,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),18,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),19,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),20,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),21,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),22,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),23,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),24,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),25,True,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),26,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),27,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),28,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),29,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),30,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),31,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),32,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),33,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),34,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),35,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),36,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),37,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),38,False,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),39,True,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),40,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),41,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),42,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),43,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),44,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),45,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),46,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),47,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),48,False,True,completed,False,0,46
-0.2,3 bakış + emin değilse sor (varsayılan),49,True,True,completed,False,1,28
-0.2,3 bakış + emin değilse sor (varsayılan),50,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),51,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),52,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),53,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),54,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),55,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),56,False,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),57,True,True,completed,False,0,24
-0.2,3 bakış + emin değilse sor (varsayılan),58,False,True,completed,False,0,26
-0.2,3 bakış + emin değilse sor (varsayılan),59,True,True,completed,False,0,24
-0.3,harita güveni (kamera yok),0,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),1,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),2,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),3,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),4,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),5,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),6,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),7,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),8,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),9,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),10,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),11,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),12,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),13,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),14,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),15,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),16,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),17,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),18,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),19,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),20,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),21,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),22,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),23,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),24,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),25,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),26,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),27,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),28,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),29,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),30,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),31,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),32,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),33,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),34,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),35,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),36,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),37,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),38,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),39,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),40,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),41,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),42,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),43,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),44,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),45,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),46,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),47,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),48,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),49,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),50,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),51,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),52,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),53,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),54,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),55,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),56,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),57,True,False,completed,True,0,22
-0.3,harita güveni (kamera yok),58,False,True,completed,False,0,22
-0.3,harita güveni (kamera yok),59,True,False,completed,True,0,22
-0.3,1 bakış,0,False,True,completed,False,0,22
-0.3,1 bakış,1,True,False,completed,True,0,22
-0.3,1 bakış,2,False,True,completed,False,0,22
-0.3,1 bakış,3,True,True,completed,False,0,22
-0.3,1 bakış,4,False,True,completed,False,0,22
-0.3,1 bakış,5,True,True,completed,False,0,22
-0.3,1 bakış,6,False,True,completed,False,2,140
-0.3,1 bakış,7,True,True,completed,False,0,22
-0.3,1 bakış,8,False,True,completed,False,0,22
-0.3,1 bakış,9,True,True,completed,False,0,22
-0.3,1 bakış,10,False,True,completed,False,0,22
-0.3,1 bakış,11,True,False,completed,True,0,22
-0.3,1 bakış,12,False,False,completed,True,0,22
-0.3,1 bakış,13,True,False,completed,True,0,24
-0.3,1 bakış,14,False,True,completed,False,0,24
-0.3,1 bakış,15,True,True,completed,False,0,22
-0.3,1 bakış,16,False,True,completed,False,0,22
-0.3,1 bakış,17,True,True,completed,False,0,22
-0.3,1 bakış,18,False,True,completed,False,0,22
-0.3,1 bakış,19,True,False,completed,True,0,22
-0.3,1 bakış,20,False,True,completed,False,0,22
-0.3,1 bakış,21,True,False,completed,True,0,22
-0.3,1 bakış,22,False,True,completed,False,0,22
-0.3,1 bakış,23,True,True,completed,False,0,22
-0.3,1 bakış,24,False,True,completed,False,0,22
-0.3,1 bakış,25,True,False,completed,True,0,22
-0.3,1 bakış,26,False,True,completed,False,0,22
-0.3,1 bakış,27,True,True,completed,False,0,22
-0.3,1 bakış,28,False,True,completed,False,0,22
-0.3,1 bakış,29,True,True,completed,False,0,22
-0.3,1 bakış,30,False,True,completed,False,0,22
-0.3,1 bakış,31,True,True,completed,False,0,22
-0.3,1 bakış,32,False,True,completed,False,0,22
-0.3,1 bakış,33,True,False,completed,True,0,22
-0.3,1 bakış,34,False,True,completed,False,0,22
-0.3,1 bakış,35,True,True,completed,False,0,24
-0.3,1 bakış,36,False,True,completed,False,0,22
-0.3,1 bakış,37,True,True,completed,False,0,24
-0.3,1 bakış,38,False,False,completed,True,0,22
-0.3,1 bakış,39,True,False,completed,True,0,22
-0.3,1 bakış,40,False,True,completed,False,0,22
-0.3,1 bakış,41,True,True,completed,False,0,22
-0.3,1 bakış,42,False,True,completed,False,0,22
-0.3,1 bakış,43,True,True,completed,False,0,22
-0.3,1 bakış,44,False,True,completed,False,0,22
-0.3,1 bakış,45,True,True,completed,False,0,22
-0.3,1 bakış,46,False,True,completed,False,0,22
-0.3,1 bakış,47,True,True,completed,False,0,24
-0.3,1 bakış,48,False,False,completed,True,0,24
-0.3,1 bakış,49,True,False,completed,True,0,22
-0.3,1 bakış,50,False,True,completed,False,0,22
-0.3,1 bakış,51,True,False,completed,True,0,22
-0.3,1 bakış,52,False,True,completed,False,0,22
-0.3,1 bakış,53,True,True,completed,False,0,24
-0.3,1 bakış,54,False,True,completed,False,0,22
-0.3,1 bakış,55,True,True,completed,False,0,22
-0.3,1 bakış,56,False,True,completed,False,0,22
-0.3,1 bakış,57,True,True,completed,False,0,22
-0.3,1 bakış,58,False,False,completed,True,0,22
-0.3,1 bakış,59,True,True,completed,False,0,22
-0.3,3 bakış,0,False,True,completed,False,0,24
-0.3,3 bakış,1,True,False,completed,True,0,24
-0.3,3 bakış,2,False,True,completed,False,0,24
-0.3,3 bakış,3,True,True,completed,False,0,24
-0.3,3 bakış,4,False,True,completed,False,0,24
-0.3,3 bakış,5,True,True,completed,False,0,24
-0.3,3 bakış,6,False,True,completed,False,0,26
-0.3,3 bakış,7,True,True,completed,False,0,24
-0.3,3 bakış,8,False,True,completed,False,0,24
-0.3,3 bakış,9,True,True,completed,False,0,24
-0.3,3 bakış,10,False,True,completed,False,0,24
-0.3,3 bakış,11,True,False,completed,True,0,24
-0.3,3 bakış,12,False,True,completed,False,0,24
-0.3,3 bakış,13,True,False,completed,True,0,26
-0.3,3 bakış,14,False,True,completed,False,0,24
-0.3,3 bakış,15,True,True,completed,False,0,24
-0.3,3 bakış,16,False,True,completed,False,0,24
-0.3,3 bakış,17,True,True,completed,False,0,24
-0.3,3 bakış,18,False,True,completed,False,0,24
-0.3,3 bakış,19,True,False,completed,True,0,24
-0.3,3 bakış,20,False,True,completed,False,0,24
-0.3,3 bakış,21,True,True,completed,False,0,24
-0.3,3 bakış,22,False,True,completed,False,0,24
-0.3,3 bakış,23,True,True,completed,False,0,24
-0.3,3 bakış,24,False,True,completed,False,0,24
-0.3,3 bakış,25,True,False,completed,True,0,24
-0.3,3 bakış,26,False,True,completed,False,0,24
-0.3,3 bakış,27,True,True,completed,False,0,24
-0.3,3 bakış,28,False,True,completed,False,0,24
-0.3,3 bakış,29,True,True,completed,False,0,24
-0.3,3 bakış,30,False,True,completed,False,0,24
-0.3,3 bakış,31,True,True,completed,False,0,24
-0.3,3 bakış,32,False,True,completed,False,0,24
-0.3,3 bakış,33,True,False,completed,True,0,24
-0.3,3 bakış,34,False,True,completed,False,0,24
-0.3,3 bakış,35,True,True,completed,False,0,24
-0.3,3 bakış,36,False,True,completed,False,0,24
-0.3,3 bakış,37,True,True,completed,False,0,24
-0.3,3 bakış,38,False,True,completed,False,0,46
-0.3,3 bakış,39,True,False,completed,True,0,24
-0.3,3 bakış,40,False,True,completed,False,0,24
-0.3,3 bakış,41,True,True,completed,False,0,24
-0.3,3 bakış,42,False,True,completed,False,0,24
-0.3,3 bakış,43,True,True,completed,False,0,24
-0.3,3 bakış,44,False,True,completed,False,0,24
-0.3,3 bakış,45,True,True,completed,False,0,24
-0.3,3 bakış,46,False,True,completed,False,0,24
-0.3,3 bakış,47,True,True,completed,False,0,24
-0.3,3 bakış,48,False,False,completed,True,0,24
-0.3,3 bakış,49,True,False,completed,True,0,24
-0.3,3 bakış,50,False,True,completed,False,0,24
-0.3,3 bakış,51,True,False,completed,True,0,24
-0.3,3 bakış,52,False,True,completed,False,0,24
-0.3,3 bakış,53,True,True,completed,False,0,24
-0.3,3 bakış,54,False,True,completed,False,0,24
-0.3,3 bakış,55,True,True,completed,False,0,24
-0.3,3 bakış,56,False,True,completed,False,0,24
-0.3,3 bakış,57,True,True,completed,False,0,24
-0.3,3 bakış,58,False,True,completed,False,0,46
-0.3,3 bakış,59,True,True,completed,False,0,24
-0.3,5 bakış,0,False,True,completed,False,0,26
-0.3,5 bakış,1,True,False,completed,True,0,26
-0.3,5 bakış,2,False,True,completed,False,0,26
-0.3,5 bakış,3,True,False,completed,True,0,26
-0.3,5 bakış,4,False,True,completed,False,0,26
-0.3,5 bakış,5,True,True,completed,False,0,26
-0.3,5 bakış,6,False,True,completed,False,0,26
-0.3,5 bakış,7,True,True,completed,False,0,26
-0.3,5 bakış,8,False,True,completed,False,0,26
-0.3,5 bakış,9,True,True,completed,False,0,26
-0.3,5 bakış,10,False,True,completed,False,0,26
-0.3,5 bakış,11,True,True,completed,False,0,28
-0.3,5 bakış,12,False,True,completed,False,0,26
-0.3,5 bakış,13,True,True,completed,False,0,54
-0.3,5 bakış,14,False,True,completed,False,0,26
-0.3,5 bakış,15,True,True,completed,False,0,26
-0.3,5 bakış,16,False,True,completed,False,0,26
-0.3,5 bakış,17,True,True,completed,False,0,26
-0.3,5 bakış,18,False,False,completed,True,0,26
-0.3,5 bakış,19,True,False,completed,True,0,26
-0.3,5 bakış,20,False,True,completed,False,0,26
-0.3,5 bakış,21,True,True,completed,False,0,26
-0.3,5 bakış,22,False,True,completed,False,0,26
-0.3,5 bakış,23,True,True,completed,False,0,26
-0.3,5 bakış,24,False,True,completed,False,0,26
-0.3,5 bakış,25,True,False,completed,True,0,26
-0.3,5 bakış,26,False,True,completed,False,0,26
-0.3,5 bakış,27,True,True,completed,False,0,26
-0.3,5 bakış,28,False,True,completed,False,0,26
-0.3,5 bakış,29,True,True,completed,False,0,26
-0.3,5 bakış,30,False,True,completed,False,0,26
-0.3,5 bakış,31,True,False,completed,True,0,26
-0.3,5 bakış,32,False,True,completed,False,0,26
-0.3,5 bakış,33,True,False,completed,True,0,26
-0.3,5 bakış,34,False,True,completed,False,0,26
-0.3,5 bakış,35,True,True,completed,False,0,26
-0.3,5 bakış,36,False,True,completed,False,0,26
-0.3,5 bakış,37,True,True,completed,False,0,26
-0.3,5 bakış,38,False,True,completed,False,0,30
-0.3,5 bakış,39,True,False,completed,True,0,26
-0.3,5 bakış,40,False,True,completed,False,0,26
-0.3,5 bakış,41,True,True,completed,False,0,26
-0.3,5 bakış,42,False,True,completed,False,0,26
-0.3,5 bakış,43,True,True,completed,False,0,26
-0.3,5 bakış,44,False,True,completed,False,0,26
-0.3,5 bakış,45,True,True,completed,False,0,26
-0.3,5 bakış,46,False,True,completed,False,0,26
-0.3,5 bakış,47,True,True,completed,False,0,26
-0.3,5 bakış,48,False,False,completed,True,0,26
-0.3,5 bakış,49,True,False,completed,True,0,26
-0.3,5 bakış,50,False,True,completed,False,0,26
-0.3,5 bakış,51,True,False,completed,True,0,26
-0.3,5 bakış,52,False,True,completed,False,0,26
-0.3,5 bakış,53,True,True,completed,False,0,26
-0.3,5 bakış,54,False,True,completed,False,0,26
-0.3,5 bakış,55,True,True,completed,False,0,26
-0.3,5 bakış,56,False,True,completed,False,0,26
-0.3,5 bakış,57,True,True,completed,False,0,26
-0.3,5 bakış,58,False,True,completed,False,0,48
-0.3,5 bakış,59,True,True,completed,False,0,26
-0.3,3 bakış + emin değilse sor (varsayılan),0,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),1,True,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),2,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),3,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),4,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),5,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),6,False,True,completed,False,0,26
-0.3,3 bakış + emin değilse sor (varsayılan),7,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),8,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),9,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),10,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),11,True,True,completed,False,1,30
-0.3,3 bakış + emin değilse sor (varsayılan),12,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),13,True,False,completed,True,0,26
-0.3,3 bakış + emin değilse sor (varsayılan),14,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),15,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),16,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),17,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),18,False,False,completed,True,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),19,True,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),20,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),21,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),22,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),23,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),24,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),25,True,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),26,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),27,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),28,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),29,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),30,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),31,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),32,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),33,True,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),34,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),35,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),36,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),37,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),38,False,True,completed,False,0,46
-0.3,3 bakış + emin değilse sor (varsayılan),39,True,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),40,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),41,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),42,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),43,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),44,False,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),45,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),46,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),47,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),48,False,False,completed,True,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),49,True,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),50,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),51,True,True,completed,False,1,28
-0.3,3 bakış + emin değilse sor (varsayılan),52,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),53,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),54,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),55,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),56,False,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),57,True,True,completed,False,0,24
-0.3,3 bakış + emin değilse sor (varsayılan),58,False,True,completed,False,0,46
-0.3,3 bakış + emin değilse sor (varsayılan),59,True,True,completed,False,0,24
-0.4,harita güveni (kamera yok),0,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),1,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),2,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),3,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),4,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),5,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),6,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),7,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),8,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),9,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),10,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),11,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),12,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),13,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),14,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),15,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),16,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),17,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),18,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),19,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),20,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),21,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),22,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),23,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),24,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),25,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),26,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),27,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),28,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),29,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),30,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),31,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),32,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),33,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),34,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),35,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),36,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),37,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),38,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),39,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),40,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),41,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),42,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),43,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),44,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),45,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),46,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),47,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),48,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),49,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),50,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),51,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),52,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),53,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),54,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),55,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),56,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),57,True,False,completed,True,0,22
-0.4,harita güveni (kamera yok),58,False,True,completed,False,0,22
-0.4,harita güveni (kamera yok),59,True,False,completed,True,0,22
-0.4,1 bakış,0,False,True,completed,False,0,22
-0.4,1 bakış,1,True,False,completed,True,0,22
-0.4,1 bakış,2,False,True,completed,False,0,22
-0.4,1 bakış,3,True,False,completed,True,0,22
-0.4,1 bakış,4,False,True,completed,False,0,22
-0.4,1 bakış,5,True,True,completed,False,0,22
-0.4,1 bakış,6,False,True,completed,False,2,140
-0.4,1 bakış,7,True,True,completed,False,0,22
-0.4,1 bakış,8,False,True,completed,False,0,22
-0.4,1 bakış,9,True,True,completed,False,0,22
-0.4,1 bakış,10,False,True,completed,False,0,22
-0.4,1 bakış,11,True,False,completed,True,0,22
-0.4,1 bakış,12,False,False,completed,True,0,22
-0.4,1 bakış,13,True,False,completed,True,0,24
-0.4,1 bakış,14,False,True,completed,False,0,24
-0.4,1 bakış,15,True,False,completed,True,0,22
-0.4,1 bakış,16,False,False,completed,True,0,24
-0.4,1 bakış,17,True,True,completed,False,0,22
-0.4,1 bakış,18,False,True,completed,False,0,22
-0.4,1 bakış,19,True,False,completed,True,0,22
-0.4,1 bakış,20,False,True,completed,False,0,22
-0.4,1 bakış,21,True,False,completed,True,0,22
-0.4,1 bakış,22,False,True,completed,False,0,22
-0.4,1 bakış,23,True,True,completed,False,0,22
-0.4,1 bakış,24,False,True,completed,False,0,22
-0.4,1 bakış,25,True,False,completed,True,0,22
-0.4,1 bakış,26,False,True,completed,False,0,22
-0.4,1 bakış,27,True,True,completed,False,0,22
-0.4,1 bakış,28,False,True,completed,False,0,24
-0.4,1 bakış,29,True,True,completed,False,0,22
-0.4,1 bakış,30,False,True,completed,False,0,22
-0.4,1 bakış,31,True,True,completed,False,0,24
-0.4,1 bakış,32,False,True,completed,False,0,22
-0.4,1 bakış,33,True,False,completed,True,0,22
-0.4,1 bakış,34,False,True,completed,False,0,22
-0.4,1 bakış,35,True,False,completed,True,0,24
-0.4,1 bakış,36,False,True,completed,False,0,22
-0.4,1 bakış,37,True,False,completed,True,0,24
-0.4,1 bakış,38,False,False,completed,True,0,22
-0.4,1 bakış,39,True,False,completed,True,0,22
-0.4,1 bakış,40,False,True,completed,False,0,22
-0.4,1 bakış,41,True,True,completed,False,0,22
-0.4,1 bakış,42,False,True,completed,False,0,24
-0.4,1 bakış,43,True,False,completed,True,0,22
-0.4,1 bakış,44,False,True,completed,False,0,46
-0.4,1 bakış,45,True,True,completed,False,0,22
-0.4,1 bakış,46,False,True,completed,False,0,22
-0.4,1 bakış,47,True,False,completed,True,0,22
-0.4,1 bakış,48,False,False,completed,True,0,24
-0.4,1 bakış,49,True,False,completed,True,0,22
-0.4,1 bakış,50,False,True,completed,False,0,22
-0.4,1 bakış,51,True,False,completed,True,0,22
-0.4,1 bakış,52,False,True,completed,False,0,22
-0.4,1 bakış,53,True,False,completed,True,0,22
-0.4,1 bakış,54,False,True,completed,False,0,22
-0.4,1 bakış,55,True,False,completed,True,0,22
-0.4,1 bakış,56,False,True,completed,False,0,22
-0.4,1 bakış,57,True,True,completed,False,0,44
-0.4,1 bakış,58,False,False,completed,True,0,22
-0.4,1 bakış,59,True,True,completed,False,0,22
-0.4,3 bakış,0,False,True,completed,False,0,24
-0.4,3 bakış,1,True,False,completed,True,0,24
-0.4,3 bakış,2,False,True,completed,False,0,24
-0.4,3 bakış,3,True,False,completed,True,0,24
-0.4,3 bakış,4,False,True,completed,False,0,24
-0.4,3 bakış,5,True,True,completed,False,0,24
-0.4,3 bakış,6,False,True,completed,False,0,26
-0.4,3 bakış,7,True,True,completed,False,0,24
-0.4,3 bakış,8,False,True,completed,False,0,24
-0.4,3 bakış,9,True,True,completed,False,0,24
-0.4,3 bakış,10,False,True,completed,False,0,24
-0.4,3 bakış,11,True,False,completed,True,0,24
-0.4,3 bakış,12,False,False,completed,True,0,24
-0.4,3 bakış,13,True,False,completed,True,0,26
-0.4,3 bakış,14,False,True,completed,False,0,24
-0.4,3 bakış,15,True,True,completed,False,0,24
-0.4,3 bakış,16,False,True,completed,False,0,46
-0.4,3 bakış,17,True,True,completed,False,0,24
-0.4,3 bakış,18,False,True,completed,False,0,24
-0.4,3 bakış,19,True,False,completed,True,0,24
-0.4,3 bakış,20,False,True,completed,False,0,24
-0.4,3 bakış,21,True,False,completed,True,0,24
-0.4,3 bakış,22,False,True,completed,False,0,24
-0.4,3 bakış,23,True,True,completed,False,0,24
-0.4,3 bakış,24,False,True,completed,False,0,24
-0.4,3 bakış,25,True,False,completed,True,0,24
-0.4,3 bakış,26,False,True,completed,False,0,24
-0.4,3 bakış,27,True,True,completed,False,0,24
-0.4,3 bakış,28,False,True,completed,False,0,48
-0.4,3 bakış,29,True,True,completed,False,0,24
-0.4,3 bakış,30,False,True,completed,False,0,24
-0.4,3 bakış,31,True,True,completed,False,0,24
-0.4,3 bakış,32,False,True,completed,False,0,24
-0.4,3 bakış,33,True,False,completed,True,0,24
-0.4,3 bakış,34,False,False,completed,True,0,24
-0.4,3 bakış,35,True,True,completed,False,0,24
-0.4,3 bakış,36,False,True,completed,False,0,24
-0.4,3 bakış,37,True,True,completed,False,0,24
-0.4,3 bakış,38,False,False,completed,True,0,24
-0.4,3 bakış,39,True,False,completed,True,0,24
-0.4,3 bakış,40,False,True,completed,False,0,24
-0.4,3 bakış,41,True,True,completed,False,0,28
-0.4,3 bakış,42,False,True,completed,False,0,24
-0.4,3 bakış,43,True,True,completed,False,0,24
-0.4,3 bakış,44,False,True,completed,False,0,46
-0.4,3 bakış,45,True,True,completed,False,0,24
-0.4,3 bakış,46,False,True,completed,False,0,24
-0.4,3 bakış,47,True,False,completed,True,0,24
-0.4,3 bakış,48,False,False,completed,True,0,24
-0.4,3 bakış,49,True,False,completed,True,0,24
-0.4,3 bakış,50,False,True,completed,False,0,24
-0.4,3 bakış,51,True,False,completed,True,0,24
-0.4,3 bakış,52,False,True,completed,False,0,24
-0.4,3 bakış,53,True,False,completed,True,0,28
-0.4,3 bakış,54,False,True,completed,False,0,24
-0.4,3 bakış,55,True,True,completed,False,0,24
-0.4,3 bakış,56,False,True,completed,False,0,24
-0.4,3 bakış,57,True,True,completed,False,0,26
-0.4,3 bakış,58,False,True,completed,False,0,46
-0.4,3 bakış,59,True,True,completed,False,0,24
-0.4,5 bakış,0,False,True,completed,False,0,26
-0.4,5 bakış,1,True,False,completed,True,0,26
-0.4,5 bakış,2,False,True,completed,False,0,26
-0.4,5 bakış,3,True,False,completed,True,0,26
-0.4,5 bakış,4,False,True,completed,False,0,26
-0.4,5 bakış,5,True,True,completed,False,0,26
-0.4,5 bakış,6,False,True,completed,False,0,26
-0.4,5 bakış,7,True,True,completed,False,0,26
-0.4,5 bakış,8,False,True,completed,False,0,26
-0.4,5 bakış,9,True,True,completed,False,0,26
-0.4,5 bakış,10,False,True,completed,False,0,26
-0.4,5 bakış,11,True,True,completed,False,0,28
-0.4,5 bakış,12,False,True,completed,False,0,26
-0.4,5 bakış,13,True,True,completed,False,2,148
-0.4,5 bakış,14,False,True,completed,False,0,26
-0.4,5 bakış,15,True,True,completed,False,0,26
-0.4,5 bakış,16,False,True,completed,False,0,30
-0.4,5 bakış,17,True,True,completed,False,0,26
-0.4,5 bakış,18,False,False,completed,True,0,26
-0.4,5 bakış,19,True,False,completed,True,0,26
-0.4,5 bakış,20,False,True,completed,False,0,26
-0.4,5 bakış,21,True,False,completed,True,0,26
-0.4,5 bakış,22,False,True,completed,False,0,26
-0.4,5 bakış,23,True,True,completed,False,0,26
-0.4,5 bakış,24,False,True,completed,False,0,26
-0.4,5 bakış,25,True,False,completed,True,0,26
-0.4,5 bakış,26,False,True,completed,False,0,26
-0.4,5 bakış,27,True,True,completed,False,0,26
-0.4,5 bakış,28,False,True,completed,False,0,48
-0.4,5 bakış,29,True,True,completed,False,0,26
-0.4,5 bakış,30,False,True,completed,False,0,26
-0.4,5 bakış,31,True,False,completed,True,0,26
-0.4,5 bakış,32,False,True,completed,False,0,26
-0.4,5 bakış,33,True,False,completed,True,0,26
-0.4,5 bakış,34,False,False,completed,True,0,48
-0.4,5 bakış,35,True,False,completed,True,0,26
-0.4,5 bakış,36,False,False,completed,True,0,30
-0.4,5 bakış,37,True,True,completed,False,0,26
-0.4,5 bakış,38,False,True,completed,False,0,30
-0.4,5 bakış,39,True,False,completed,True,0,26
-0.4,5 bakış,40,False,True,completed,False,0,26
-0.4,5 bakış,41,True,True,completed,False,0,26
-0.4,5 bakış,42,False,True,completed,False,0,26
-0.4,5 bakış,43,True,True,completed,False,0,26
-0.4,5 bakış,44,False,True,completed,False,0,48
-0.4,5 bakış,45,True,True,completed,False,0,26
-0.4,5 bakış,46,False,True,completed,False,0,26
-0.4,5 bakış,47,True,False,completed,True,0,26
-0.4,5 bakış,48,False,False,completed,True,0,26
-0.4,5 bakış,49,True,False,completed,True,0,26
-0.4,5 bakış,50,False,True,completed,False,0,26
-0.4,5 bakış,51,True,False,completed,True,0,26
-0.4,5 bakış,52,False,True,completed,False,0,26
-0.4,5 bakış,53,True,False,completed,True,0,26
-0.4,5 bakış,54,False,True,completed,False,0,26
-0.4,5 bakış,55,True,False,completed,True,0,26
-0.4,5 bakış,56,False,True,completed,False,0,26
-0.4,5 bakış,57,True,True,completed,False,0,26
-0.4,5 bakış,58,False,True,completed,False,0,54
-0.4,5 bakış,59,True,True,completed,False,0,26
-0.4,3 bakış + emin değilse sor (varsayılan),0,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),1,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),2,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),3,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),4,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),5,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),6,False,True,completed,False,0,26
-0.4,3 bakış + emin değilse sor (varsayılan),7,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),8,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),9,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),10,False,False,completed,True,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),11,True,True,completed,False,1,30
-0.4,3 bakış + emin değilse sor (varsayılan),12,False,False,completed,True,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),13,True,False,completed,True,0,26
-0.4,3 bakış + emin değilse sor (varsayılan),14,False,True,completed,False,1,30
-0.4,3 bakış + emin değilse sor (varsayılan),15,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),16,False,True,completed,False,0,46
-0.4,3 bakış + emin değilse sor (varsayılan),17,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),18,False,True,completed,False,1,30
-0.4,3 bakış + emin değilse sor (varsayılan),19,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),20,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),21,True,True,completed,False,1,50
-0.4,3 bakış + emin değilse sor (varsayılan),22,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),23,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),24,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),25,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),26,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),27,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),28,False,True,completed,False,0,48
-0.4,3 bakış + emin değilse sor (varsayılan),29,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),30,False,False,completed,True,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),31,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),32,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),33,True,False,completed,True,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),34,False,False,completed,True,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),35,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),36,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),37,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),38,False,False,completed,True,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),39,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),40,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),41,True,True,completed,False,0,28
-0.4,3 bakış + emin değilse sor (varsayılan),42,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),43,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),44,False,True,completed,False,0,46
-0.4,3 bakış + emin değilse sor (varsayılan),45,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),46,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),47,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),48,False,False,completed,True,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),49,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),50,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),51,True,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),52,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),53,True,False,completed,True,0,28
-0.4,3 bakış + emin değilse sor (varsayılan),54,False,True,completed,False,1,28
-0.4,3 bakış + emin değilse sor (varsayılan),55,True,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),56,False,True,completed,False,0,24
-0.4,3 bakış + emin değilse sor (varsayılan),57,True,True,completed,False,0,26
-0.4,3 bakış + emin değilse sor (varsayılan),58,False,True,completed,False,0,46
-0.4,3 bakış + emin değilse sor (varsayılan),59,True,True,completed,False,0,24
+confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups,ticks
+0.0,harita güveni (kamera yok),0,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),1,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),2,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),3,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),4,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),5,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),6,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),7,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),8,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),9,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),10,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),11,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),12,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),13,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),14,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),15,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),16,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),17,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),18,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),19,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),20,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),21,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),22,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),23,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),24,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),25,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),26,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),27,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),28,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),29,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),30,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),31,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),32,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),33,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),34,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),35,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),36,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),37,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),38,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),39,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),40,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),41,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),42,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),43,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),44,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),45,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),46,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),47,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),48,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),49,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),50,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),51,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),52,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),53,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),54,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),55,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),56,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),57,True,False,completed,True,0,0,22
+0.0,harita güveni (kamera yok),58,False,True,completed,False,0,0,22
+0.0,harita güveni (kamera yok),59,True,False,completed,True,0,0,22
+0.0,1 bakış,0,False,True,completed,False,0,0,22
+0.0,1 bakış,1,True,True,completed,False,0,0,22
+0.0,1 bakış,2,False,True,completed,False,0,0,22
+0.0,1 bakış,3,True,True,completed,False,0,0,22
+0.0,1 bakış,4,False,True,completed,False,0,0,22
+0.0,1 bakış,5,True,True,completed,False,0,0,22
+0.0,1 bakış,6,False,True,completed,False,0,0,22
+0.0,1 bakış,7,True,True,completed,False,0,0,22
+0.0,1 bakış,8,False,True,completed,False,0,0,22
+0.0,1 bakış,9,True,True,completed,False,0,0,22
+0.0,1 bakış,10,False,True,completed,False,0,0,22
+0.0,1 bakış,11,True,True,completed,False,0,0,22
+0.0,1 bakış,12,False,True,completed,False,0,0,22
+0.0,1 bakış,13,True,True,completed,False,0,0,22
+0.0,1 bakış,14,False,True,completed,False,0,0,22
+0.0,1 bakış,15,True,True,completed,False,0,0,22
+0.0,1 bakış,16,False,True,completed,False,0,0,22
+0.0,1 bakış,17,True,True,completed,False,0,0,22
+0.0,1 bakış,18,False,True,completed,False,0,0,22
+0.0,1 bakış,19,True,True,completed,False,0,0,22
+0.0,1 bakış,20,False,True,completed,False,0,0,22
+0.0,1 bakış,21,True,True,completed,False,0,0,22
+0.0,1 bakış,22,False,True,completed,False,0,0,22
+0.0,1 bakış,23,True,True,completed,False,0,0,22
+0.0,1 bakış,24,False,True,completed,False,0,0,22
+0.0,1 bakış,25,True,True,completed,False,0,0,22
+0.0,1 bakış,26,False,True,completed,False,0,0,22
+0.0,1 bakış,27,True,True,completed,False,0,0,22
+0.0,1 bakış,28,False,True,completed,False,0,0,22
+0.0,1 bakış,29,True,True,completed,False,0,0,22
+0.0,1 bakış,30,False,True,completed,False,0,0,22
+0.0,1 bakış,31,True,True,completed,False,0,0,22
+0.0,1 bakış,32,False,True,completed,False,0,0,22
+0.0,1 bakış,33,True,True,completed,False,0,0,22
+0.0,1 bakış,34,False,True,completed,False,0,0,22
+0.0,1 bakış,35,True,True,completed,False,0,0,22
+0.0,1 bakış,36,False,True,completed,False,0,0,22
+0.0,1 bakış,37,True,True,completed,False,0,0,22
+0.0,1 bakış,38,False,True,completed,False,0,0,22
+0.0,1 bakış,39,True,True,completed,False,0,0,22
+0.0,1 bakış,40,False,True,completed,False,0,0,22
+0.0,1 bakış,41,True,True,completed,False,0,0,22
+0.0,1 bakış,42,False,True,completed,False,0,0,22
+0.0,1 bakış,43,True,True,completed,False,0,0,22
+0.0,1 bakış,44,False,True,completed,False,0,0,22
+0.0,1 bakış,45,True,True,completed,False,0,0,22
+0.0,1 bakış,46,False,True,completed,False,0,0,22
+0.0,1 bakış,47,True,True,completed,False,0,0,22
+0.0,1 bakış,48,False,True,completed,False,0,0,22
+0.0,1 bakış,49,True,True,completed,False,0,0,22
+0.0,1 bakış,50,False,True,completed,False,0,0,22
+0.0,1 bakış,51,True,True,completed,False,0,0,22
+0.0,1 bakış,52,False,True,completed,False,0,0,22
+0.0,1 bakış,53,True,True,completed,False,0,0,24
+0.0,1 bakış,54,False,True,completed,False,0,0,22
+0.0,1 bakış,55,True,True,completed,False,0,0,22
+0.0,1 bakış,56,False,True,completed,False,0,0,22
+0.0,1 bakış,57,True,True,completed,False,0,0,22
+0.0,1 bakış,58,False,True,completed,False,0,0,22
+0.0,1 bakış,59,True,True,completed,False,0,0,22
+0.0,3 bakış,0,False,True,completed,False,0,0,24
+0.0,3 bakış,1,True,True,completed,False,0,0,24
+0.0,3 bakış,2,False,True,completed,False,0,0,24
+0.0,3 bakış,3,True,True,completed,False,0,0,24
+0.0,3 bakış,4,False,True,completed,False,0,0,24
+0.0,3 bakış,5,True,True,completed,False,0,0,24
+0.0,3 bakış,6,False,True,completed,False,0,0,24
+0.0,3 bakış,7,True,True,completed,False,0,0,24
+0.0,3 bakış,8,False,True,completed,False,0,0,24
+0.0,3 bakış,9,True,True,completed,False,0,0,24
+0.0,3 bakış,10,False,True,completed,False,0,0,24
+0.0,3 bakış,11,True,True,completed,False,0,0,24
+0.0,3 bakış,12,False,True,completed,False,0,0,24
+0.0,3 bakış,13,True,True,completed,False,0,0,24
+0.0,3 bakış,14,False,True,completed,False,0,0,24
+0.0,3 bakış,15,True,True,completed,False,0,0,24
+0.0,3 bakış,16,False,True,completed,False,0,0,24
+0.0,3 bakış,17,True,True,completed,False,0,0,24
+0.0,3 bakış,18,False,True,completed,False,0,0,24
+0.0,3 bakış,19,True,True,completed,False,0,0,24
+0.0,3 bakış,20,False,True,completed,False,0,0,24
+0.0,3 bakış,21,True,True,completed,False,0,0,24
+0.0,3 bakış,22,False,True,completed,False,0,0,24
+0.0,3 bakış,23,True,True,completed,False,0,0,24
+0.0,3 bakış,24,False,True,completed,False,0,0,24
+0.0,3 bakış,25,True,True,completed,False,0,0,24
+0.0,3 bakış,26,False,True,completed,False,0,0,24
+0.0,3 bakış,27,True,True,completed,False,0,0,24
+0.0,3 bakış,28,False,True,completed,False,0,0,24
+0.0,3 bakış,29,True,True,completed,False,0,0,24
+0.0,3 bakış,30,False,True,completed,False,0,0,24
+0.0,3 bakış,31,True,True,completed,False,0,0,24
+0.0,3 bakış,32,False,True,completed,False,0,0,24
+0.0,3 bakış,33,True,True,completed,False,0,0,24
+0.0,3 bakış,34,False,True,completed,False,0,0,24
+0.0,3 bakış,35,True,True,completed,False,0,0,24
+0.0,3 bakış,36,False,True,completed,False,0,0,24
+0.0,3 bakış,37,True,True,completed,False,0,0,24
+0.0,3 bakış,38,False,True,completed,False,0,0,24
+0.0,3 bakış,39,True,True,completed,False,0,0,24
+0.0,3 bakış,40,False,True,completed,False,0,0,24
+0.0,3 bakış,41,True,True,completed,False,0,0,24
+0.0,3 bakış,42,False,True,completed,False,0,0,24
+0.0,3 bakış,43,True,True,completed,False,0,0,24
+0.0,3 bakış,44,False,True,completed,False,0,0,24
+0.0,3 bakış,45,True,True,completed,False,0,0,24
+0.0,3 bakış,46,False,True,completed,False,0,0,24
+0.0,3 bakış,47,True,True,completed,False,0,0,24
+0.0,3 bakış,48,False,True,completed,False,0,0,24
+0.0,3 bakış,49,True,True,completed,False,0,0,24
+0.0,3 bakış,50,False,True,completed,False,0,0,24
+0.0,3 bakış,51,True,True,completed,False,0,0,24
+0.0,3 bakış,52,False,True,completed,False,0,0,24
+0.0,3 bakış,53,True,True,completed,False,0,0,24
+0.0,3 bakış,54,False,True,completed,False,0,0,24
+0.0,3 bakış,55,True,True,completed,False,0,0,24
+0.0,3 bakış,56,False,True,completed,False,0,0,24
+0.0,3 bakış,57,True,True,completed,False,0,0,24
+0.0,3 bakış,58,False,True,completed,False,0,0,24
+0.0,3 bakış,59,True,True,completed,False,0,0,24
+0.0,5 bakış,0,False,True,completed,False,0,0,26
+0.0,5 bakış,1,True,True,completed,False,0,0,26
+0.0,5 bakış,2,False,True,completed,False,0,0,26
+0.0,5 bakış,3,True,True,completed,False,0,0,26
+0.0,5 bakış,4,False,True,completed,False,0,0,26
+0.0,5 bakış,5,True,True,completed,False,0,0,26
+0.0,5 bakış,6,False,True,completed,False,0,0,26
+0.0,5 bakış,7,True,True,completed,False,0,0,26
+0.0,5 bakış,8,False,True,completed,False,0,0,26
+0.0,5 bakış,9,True,True,completed,False,0,0,26
+0.0,5 bakış,10,False,True,completed,False,0,0,26
+0.0,5 bakış,11,True,True,completed,False,0,0,26
+0.0,5 bakış,12,False,True,completed,False,0,0,26
+0.0,5 bakış,13,True,True,completed,False,0,0,26
+0.0,5 bakış,14,False,True,completed,False,0,0,26
+0.0,5 bakış,15,True,True,completed,False,0,0,26
+0.0,5 bakış,16,False,True,completed,False,0,0,26
+0.0,5 bakış,17,True,True,completed,False,0,0,26
+0.0,5 bakış,18,False,True,completed,False,0,0,26
+0.0,5 bakış,19,True,True,completed,False,0,0,26
+0.0,5 bakış,20,False,True,completed,False,0,0,26
+0.0,5 bakış,21,True,True,completed,False,0,0,26
+0.0,5 bakış,22,False,True,completed,False,0,0,26
+0.0,5 bakış,23,True,True,completed,False,0,0,26
+0.0,5 bakış,24,False,True,completed,False,0,0,26
+0.0,5 bakış,25,True,True,completed,False,0,0,26
+0.0,5 bakış,26,False,True,completed,False,0,0,26
+0.0,5 bakış,27,True,True,completed,False,0,0,26
+0.0,5 bakış,28,False,True,completed,False,0,0,26
+0.0,5 bakış,29,True,True,completed,False,0,0,26
+0.0,5 bakış,30,False,True,completed,False,0,0,26
+0.0,5 bakış,31,True,True,completed,False,0,0,26
+0.0,5 bakış,32,False,True,completed,False,0,0,26
+0.0,5 bakış,33,True,True,completed,False,0,0,26
+0.0,5 bakış,34,False,True,completed,False,0,0,26
+0.0,5 bakış,35,True,True,completed,False,0,0,26
+0.0,5 bakış,36,False,True,completed,False,0,0,26
+0.0,5 bakış,37,True,True,completed,False,0,0,26
+0.0,5 bakış,38,False,True,completed,False,0,0,26
+0.0,5 bakış,39,True,True,completed,False,0,0,26
+0.0,5 bakış,40,False,True,completed,False,0,0,26
+0.0,5 bakış,41,True,True,completed,False,0,0,26
+0.0,5 bakış,42,False,True,completed,False,0,0,26
+0.0,5 bakış,43,True,True,completed,False,0,0,26
+0.0,5 bakış,44,False,True,completed,False,0,0,26
+0.0,5 bakış,45,True,True,completed,False,0,0,26
+0.0,5 bakış,46,False,True,completed,False,0,0,26
+0.0,5 bakış,47,True,True,completed,False,0,0,26
+0.0,5 bakış,48,False,True,completed,False,0,0,26
+0.0,5 bakış,49,True,True,completed,False,0,0,26
+0.0,5 bakış,50,False,True,completed,False,0,0,26
+0.0,5 bakış,51,True,True,completed,False,0,0,26
+0.0,5 bakış,52,False,True,completed,False,0,0,26
+0.0,5 bakış,53,True,True,completed,False,0,0,26
+0.0,5 bakış,54,False,True,completed,False,0,0,26
+0.0,5 bakış,55,True,True,completed,False,0,0,26
+0.0,5 bakış,56,False,True,completed,False,0,0,26
+0.0,5 bakış,57,True,True,completed,False,0,0,26
+0.0,5 bakış,58,False,True,completed,False,0,0,26
+0.0,5 bakış,59,True,True,completed,False,0,0,26
+0.0,3 bakış + emin değilse sor,0,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,1,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,2,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,3,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,4,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,5,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,6,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,7,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,8,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,9,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,10,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,11,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,12,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,13,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,14,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,15,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,16,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,17,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,18,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,19,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,20,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,21,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,22,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,23,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,24,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,25,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,26,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,27,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,28,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,29,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,30,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,31,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,32,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,33,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,34,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,35,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,36,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,37,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,38,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,39,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,40,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,41,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,42,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,43,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,44,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,45,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,46,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,47,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,48,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,49,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,50,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,51,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,52,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,53,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,54,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,55,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,56,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,57,True,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,58,False,True,completed,False,0,0,24
+0.0,3 bakış + emin değilse sor,59,True,True,completed,False,0,0,24
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),0,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),1,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),2,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),3,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),4,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),5,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),7,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),8,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),9,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),10,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),11,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),12,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),14,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),15,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),17,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),18,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),19,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),20,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),21,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),22,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),23,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),24,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),25,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),26,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),27,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),28,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),29,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),30,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),31,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),32,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),33,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),34,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),35,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),36,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),37,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),39,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),40,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),42,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),43,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),44,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),45,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),46,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),47,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),48,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),49,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),50,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),51,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),52,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),53,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),54,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,1,28
+0.0,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28
+0.1,harita güveni (kamera yok),0,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),1,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),2,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),3,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),4,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),5,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),6,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),7,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),8,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),9,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),10,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),11,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),12,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),13,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),14,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),15,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),16,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),17,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),18,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),19,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),20,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),21,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),22,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),23,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),24,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),25,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),26,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),27,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),28,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),29,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),30,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),31,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),32,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),33,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),34,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),35,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),36,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),37,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),38,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),39,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),40,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),41,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),42,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),43,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),44,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),45,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),46,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),47,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),48,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),49,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),50,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),51,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),52,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),53,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),54,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),55,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),56,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),57,True,False,completed,True,0,0,22
+0.1,harita güveni (kamera yok),58,False,True,completed,False,0,0,22
+0.1,harita güveni (kamera yok),59,True,False,completed,True,0,0,22
+0.1,1 bakış,0,False,True,completed,False,0,0,22
+0.1,1 bakış,1,True,False,completed,True,0,0,22
+0.1,1 bakış,2,False,True,completed,False,0,0,22
+0.1,1 bakış,3,True,True,completed,False,0,0,22
+0.1,1 bakış,4,False,True,completed,False,0,0,22
+0.1,1 bakış,5,True,True,completed,False,0,0,22
+0.1,1 bakış,6,False,True,completed,False,0,0,22
+0.1,1 bakış,7,True,True,completed,False,0,0,22
+0.1,1 bakış,8,False,True,completed,False,0,0,22
+0.1,1 bakış,9,True,True,completed,False,0,0,22
+0.1,1 bakış,10,False,True,completed,False,0,0,22
+0.1,1 bakış,11,True,False,completed,True,0,0,22
+0.1,1 bakış,12,False,True,completed,False,0,0,22
+0.1,1 bakış,13,True,True,completed,False,0,0,24
+0.1,1 bakış,14,False,True,completed,False,0,0,22
+0.1,1 bakış,15,True,True,completed,False,0,0,22
+0.1,1 bakış,16,False,True,completed,False,0,0,22
+0.1,1 bakış,17,True,True,completed,False,0,0,22
+0.1,1 bakış,18,False,True,completed,False,0,0,22
+0.1,1 bakış,19,True,True,completed,False,0,0,22
+0.1,1 bakış,20,False,True,completed,False,0,0,22
+0.1,1 bakış,21,True,True,completed,False,0,0,22
+0.1,1 bakış,22,False,True,completed,False,0,0,22
+0.1,1 bakış,23,True,True,completed,False,0,0,22
+0.1,1 bakış,24,False,True,completed,False,0,0,22
+0.1,1 bakış,25,True,False,completed,True,0,0,22
+0.1,1 bakış,26,False,True,completed,False,0,0,22
+0.1,1 bakış,27,True,True,completed,False,0,0,22
+0.1,1 bakış,28,False,True,completed,False,0,0,22
+0.1,1 bakış,29,True,True,completed,False,0,0,22
+0.1,1 bakış,30,False,True,completed,False,0,0,22
+0.1,1 bakış,31,True,True,completed,False,0,0,22
+0.1,1 bakış,32,False,True,completed,False,0,0,22
+0.1,1 bakış,33,True,True,completed,False,0,0,22
+0.1,1 bakış,34,False,True,completed,False,0,0,22
+0.1,1 bakış,35,True,True,completed,False,0,0,22
+0.1,1 bakış,36,False,True,completed,False,0,0,22
+0.1,1 bakış,37,True,True,completed,False,0,0,22
+0.1,1 bakış,38,False,True,completed,False,0,0,22
+0.1,1 bakış,39,True,True,completed,False,0,0,22
+0.1,1 bakış,40,False,True,completed,False,0,0,22
+0.1,1 bakış,41,True,True,completed,False,0,0,22
+0.1,1 bakış,42,False,True,completed,False,0,0,22
+0.1,1 bakış,43,True,True,completed,False,0,0,22
+0.1,1 bakış,44,False,True,completed,False,0,0,22
+0.1,1 bakış,45,True,True,completed,False,0,0,22
+0.1,1 bakış,46,False,True,completed,False,0,0,22
+0.1,1 bakış,47,True,True,completed,False,0,0,24
+0.1,1 bakış,48,False,True,completed,False,0,0,22
+0.1,1 bakış,49,True,True,completed,False,0,0,22
+0.1,1 bakış,50,False,True,completed,False,0,0,22
+0.1,1 bakış,51,True,True,completed,False,0,0,22
+0.1,1 bakış,52,False,True,completed,False,0,0,22
+0.1,1 bakış,53,True,True,completed,False,0,0,24
+0.1,1 bakış,54,False,True,completed,False,0,0,22
+0.1,1 bakış,55,True,True,completed,False,0,0,22
+0.1,1 bakış,56,False,True,completed,False,0,0,22
+0.1,1 bakış,57,True,True,completed,False,0,0,22
+0.1,1 bakış,58,False,True,completed,False,0,0,22
+0.1,1 bakış,59,True,True,completed,False,0,0,22
+0.1,3 bakış,0,False,True,completed,False,0,0,24
+0.1,3 bakış,1,True,True,completed,False,0,0,24
+0.1,3 bakış,2,False,True,completed,False,0,0,24
+0.1,3 bakış,3,True,True,completed,False,0,0,24
+0.1,3 bakış,4,False,True,completed,False,0,0,24
+0.1,3 bakış,5,True,True,completed,False,0,0,24
+0.1,3 bakış,6,False,True,completed,False,0,0,24
+0.1,3 bakış,7,True,True,completed,False,0,0,24
+0.1,3 bakış,8,False,True,completed,False,0,0,24
+0.1,3 bakış,9,True,True,completed,False,0,0,24
+0.1,3 bakış,10,False,True,completed,False,0,0,24
+0.1,3 bakış,11,True,True,completed,False,0,0,24
+0.1,3 bakış,12,False,True,completed,False,0,0,24
+0.1,3 bakış,13,True,True,completed,False,0,0,24
+0.1,3 bakış,14,False,True,completed,False,0,0,24
+0.1,3 bakış,15,True,True,completed,False,0,0,24
+0.1,3 bakış,16,False,True,completed,False,0,0,24
+0.1,3 bakış,17,True,True,completed,False,0,0,24
+0.1,3 bakış,18,False,True,completed,False,0,0,24
+0.1,3 bakış,19,True,True,completed,False,0,0,24
+0.1,3 bakış,20,False,True,completed,False,0,0,24
+0.1,3 bakış,21,True,True,completed,False,0,0,24
+0.1,3 bakış,22,False,True,completed,False,0,0,24
+0.1,3 bakış,23,True,True,completed,False,0,0,24
+0.1,3 bakış,24,False,True,completed,False,0,0,24
+0.1,3 bakış,25,True,False,completed,True,0,0,24
+0.1,3 bakış,26,False,True,completed,False,0,0,24
+0.1,3 bakış,27,True,True,completed,False,0,0,24
+0.1,3 bakış,28,False,True,completed,False,0,0,24
+0.1,3 bakış,29,True,True,completed,False,0,0,24
+0.1,3 bakış,30,False,True,completed,False,0,0,24
+0.1,3 bakış,31,True,True,completed,False,0,0,24
+0.1,3 bakış,32,False,True,completed,False,0,0,24
+0.1,3 bakış,33,True,True,completed,False,0,0,24
+0.1,3 bakış,34,False,True,completed,False,0,0,24
+0.1,3 bakış,35,True,True,completed,False,0,0,24
+0.1,3 bakış,36,False,True,completed,False,0,0,24
+0.1,3 bakış,37,True,True,completed,False,0,0,24
+0.1,3 bakış,38,False,True,completed,False,0,0,24
+0.1,3 bakış,39,True,True,completed,False,0,0,24
+0.1,3 bakış,40,False,True,completed,False,0,0,24
+0.1,3 bakış,41,True,True,completed,False,0,0,24
+0.1,3 bakış,42,False,True,completed,False,0,0,24
+0.1,3 bakış,43,True,True,completed,False,0,0,24
+0.1,3 bakış,44,False,True,completed,False,0,0,24
+0.1,3 bakış,45,True,True,completed,False,0,0,24
+0.1,3 bakış,46,False,True,completed,False,0,0,24
+0.1,3 bakış,47,True,True,completed,False,0,0,24
+0.1,3 bakış,48,False,True,completed,False,0,0,24
+0.1,3 bakış,49,True,True,completed,False,0,0,24
+0.1,3 bakış,50,False,True,completed,False,0,0,24
+0.1,3 bakış,51,True,True,completed,False,0,0,24
+0.1,3 bakış,52,False,True,completed,False,0,0,24
+0.1,3 bakış,53,True,True,completed,False,0,0,24
+0.1,3 bakış,54,False,True,completed,False,0,0,24
+0.1,3 bakış,55,True,True,completed,False,0,0,24
+0.1,3 bakış,56,False,True,completed,False,0,0,24
+0.1,3 bakış,57,True,True,completed,False,0,0,24
+0.1,3 bakış,58,False,True,completed,False,0,0,24
+0.1,3 bakış,59,True,True,completed,False,0,0,24
+0.1,5 bakış,0,False,True,completed,False,0,0,26
+0.1,5 bakış,1,True,True,completed,False,0,0,26
+0.1,5 bakış,2,False,True,completed,False,0,0,26
+0.1,5 bakış,3,True,True,completed,False,0,0,26
+0.1,5 bakış,4,False,True,completed,False,0,0,26
+0.1,5 bakış,5,True,True,completed,False,0,0,26
+0.1,5 bakış,6,False,True,completed,False,0,0,26
+0.1,5 bakış,7,True,True,completed,False,0,0,26
+0.1,5 bakış,8,False,True,completed,False,0,0,26
+0.1,5 bakış,9,True,True,completed,False,0,0,26
+0.1,5 bakış,10,False,True,completed,False,0,0,26
+0.1,5 bakış,11,True,True,completed,False,0,0,26
+0.1,5 bakış,12,False,True,completed,False,0,0,26
+0.1,5 bakış,13,True,True,completed,False,0,0,26
+0.1,5 bakış,14,False,True,completed,False,0,0,26
+0.1,5 bakış,15,True,True,completed,False,0,0,26
+0.1,5 bakış,16,False,True,completed,False,0,0,26
+0.1,5 bakış,17,True,True,completed,False,0,0,26
+0.1,5 bakış,18,False,True,completed,False,0,0,26
+0.1,5 bakış,19,True,True,completed,False,0,0,26
+0.1,5 bakış,20,False,True,completed,False,0,0,26
+0.1,5 bakış,21,True,True,completed,False,0,0,26
+0.1,5 bakış,22,False,True,completed,False,0,0,26
+0.1,5 bakış,23,True,True,completed,False,0,0,26
+0.1,5 bakış,24,False,True,completed,False,0,0,26
+0.1,5 bakış,25,True,False,completed,True,0,0,26
+0.1,5 bakış,26,False,True,completed,False,0,0,26
+0.1,5 bakış,27,True,True,completed,False,0,0,26
+0.1,5 bakış,28,False,True,completed,False,0,0,26
+0.1,5 bakış,29,True,True,completed,False,0,0,26
+0.1,5 bakış,30,False,True,completed,False,0,0,26
+0.1,5 bakış,31,True,True,completed,False,0,0,26
+0.1,5 bakış,32,False,True,completed,False,0,0,26
+0.1,5 bakış,33,True,True,completed,False,0,0,26
+0.1,5 bakış,34,False,True,completed,False,0,0,26
+0.1,5 bakış,35,True,True,completed,False,0,0,26
+0.1,5 bakış,36,False,True,completed,False,0,0,26
+0.1,5 bakış,37,True,True,completed,False,0,0,26
+0.1,5 bakış,38,False,True,completed,False,0,0,26
+0.1,5 bakış,39,True,True,completed,False,0,0,26
+0.1,5 bakış,40,False,True,completed,False,0,0,26
+0.1,5 bakış,41,True,True,completed,False,0,0,26
+0.1,5 bakış,42,False,True,completed,False,0,0,26
+0.1,5 bakış,43,True,True,completed,False,0,0,26
+0.1,5 bakış,44,False,True,completed,False,0,0,26
+0.1,5 bakış,45,True,True,completed,False,0,0,26
+0.1,5 bakış,46,False,True,completed,False,0,0,26
+0.1,5 bakış,47,True,True,completed,False,0,0,26
+0.1,5 bakış,48,False,True,completed,False,0,0,26
+0.1,5 bakış,49,True,True,completed,False,0,0,26
+0.1,5 bakış,50,False,True,completed,False,0,0,26
+0.1,5 bakış,51,True,True,completed,False,0,0,26
+0.1,5 bakış,52,False,True,completed,False,0,0,26
+0.1,5 bakış,53,True,True,completed,False,0,0,26
+0.1,5 bakış,54,False,True,completed,False,0,0,26
+0.1,5 bakış,55,True,True,completed,False,0,0,26
+0.1,5 bakış,56,False,True,completed,False,0,0,26
+0.1,5 bakış,57,True,True,completed,False,0,0,26
+0.1,5 bakış,58,False,True,completed,False,0,0,26
+0.1,5 bakış,59,True,True,completed,False,0,0,26
+0.1,3 bakış + emin değilse sor,0,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,1,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,2,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,3,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,4,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,5,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,6,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,7,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,8,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,9,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,10,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,11,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,12,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,13,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,14,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,15,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,16,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,17,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,18,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,19,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,20,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,21,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,22,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,23,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,24,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,25,True,True,completed,False,1,0,28
+0.1,3 bakış + emin değilse sor,26,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,27,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,28,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,29,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,30,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,31,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,32,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,33,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,34,False,True,completed,False,1,0,28
+0.1,3 bakış + emin değilse sor,35,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,36,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,37,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,38,False,True,completed,False,1,0,28
+0.1,3 bakış + emin değilse sor,39,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,40,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,41,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,42,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,43,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,44,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,45,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,46,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,47,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,48,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,49,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,50,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,51,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,52,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,53,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,54,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,55,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,56,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,57,True,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,58,False,True,completed,False,0,0,24
+0.1,3 bakış + emin değilse sor,59,True,True,completed,False,0,0,24
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),0,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),1,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),2,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),3,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),4,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),5,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),7,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),8,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),9,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),10,False,True,completed,False,0,1,30
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),11,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),12,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),14,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),15,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),17,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),18,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),19,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),20,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),21,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),22,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),23,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),24,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),25,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),26,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),27,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),28,False,True,completed,False,1,1,32
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),29,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),30,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),31,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),32,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),33,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),34,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),35,True,True,completed,False,0,1,30
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),36,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),37,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),39,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),40,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),42,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),43,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),44,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),45,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),46,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),47,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),48,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),49,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),50,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),51,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),52,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),53,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),54,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,1,28
+0.1,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28
+0.2,harita güveni (kamera yok),0,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),1,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),2,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),3,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),4,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),5,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),6,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),7,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),8,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),9,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),10,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),11,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),12,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),13,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),14,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),15,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),16,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),17,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),18,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),19,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),20,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),21,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),22,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),23,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),24,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),25,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),26,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),27,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),28,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),29,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),30,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),31,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),32,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),33,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),34,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),35,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),36,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),37,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),38,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),39,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),40,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),41,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),42,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),43,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),44,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),45,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),46,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),47,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),48,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),49,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),50,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),51,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),52,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),53,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),54,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),55,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),56,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),57,True,False,completed,True,0,0,22
+0.2,harita güveni (kamera yok),58,False,True,completed,False,0,0,22
+0.2,harita güveni (kamera yok),59,True,False,completed,True,0,0,22
+0.2,1 bakış,0,False,True,completed,False,0,0,22
+0.2,1 bakış,1,True,False,completed,True,0,0,22
+0.2,1 bakış,2,False,True,completed,False,0,0,22
+0.2,1 bakış,3,True,True,completed,False,0,0,22
+0.2,1 bakış,4,False,True,completed,False,0,0,22
+0.2,1 bakış,5,True,True,completed,False,0,0,22
+0.2,1 bakış,6,False,True,completed,False,0,0,22
+0.2,1 bakış,7,True,True,completed,False,0,0,22
+0.2,1 bakış,8,False,True,completed,False,0,0,22
+0.2,1 bakış,9,True,True,completed,False,0,0,22
+0.2,1 bakış,10,False,True,completed,False,0,0,22
+0.2,1 bakış,11,True,False,completed,True,0,0,22
+0.2,1 bakış,12,False,False,completed,True,0,0,22
+0.2,1 bakış,13,True,True,completed,False,0,0,24
+0.2,1 bakış,14,False,True,completed,False,0,0,22
+0.2,1 bakış,15,True,True,completed,False,0,0,22
+0.2,1 bakış,16,False,True,completed,False,0,0,22
+0.2,1 bakış,17,True,True,completed,False,0,0,22
+0.2,1 bakış,18,False,True,completed,False,0,0,22
+0.2,1 bakış,19,True,True,completed,False,0,0,22
+0.2,1 bakış,20,False,True,completed,False,0,0,22
+0.2,1 bakış,21,True,False,completed,True,0,0,22
+0.2,1 bakış,22,False,True,completed,False,0,0,22
+0.2,1 bakış,23,True,True,completed,False,0,0,22
+0.2,1 bakış,24,False,True,completed,False,0,0,22
+0.2,1 bakış,25,True,False,completed,True,0,0,22
+0.2,1 bakış,26,False,True,completed,False,0,0,22
+0.2,1 bakış,27,True,True,completed,False,0,0,22
+0.2,1 bakış,28,False,True,completed,False,0,0,22
+0.2,1 bakış,29,True,True,completed,False,0,0,22
+0.2,1 bakış,30,False,True,completed,False,0,0,22
+0.2,1 bakış,31,True,True,completed,False,0,0,22
+0.2,1 bakış,32,False,True,completed,False,0,0,22
+0.2,1 bakış,33,True,True,completed,False,0,0,22
+0.2,1 bakış,34,False,True,completed,False,0,0,22
+0.2,1 bakış,35,True,True,completed,False,0,0,22
+0.2,1 bakış,36,False,True,completed,False,0,0,22
+0.2,1 bakış,37,True,True,completed,False,0,0,24
+0.2,1 bakış,38,False,True,completed,False,0,0,22
+0.2,1 bakış,39,True,False,completed,True,0,0,22
+0.2,1 bakış,40,False,True,completed,False,0,0,22
+0.2,1 bakış,41,True,True,completed,False,0,0,22
+0.2,1 bakış,42,False,True,completed,False,0,0,22
+0.2,1 bakış,43,True,True,completed,False,0,0,22
+0.2,1 bakış,44,False,True,completed,False,0,0,22
+0.2,1 bakış,45,True,True,completed,False,0,0,22
+0.2,1 bakış,46,False,True,completed,False,0,0,22
+0.2,1 bakış,47,True,True,completed,False,0,0,24
+0.2,1 bakış,48,False,False,completed,True,0,0,44
+0.2,1 bakış,49,True,False,completed,True,0,0,22
+0.2,1 bakış,50,False,True,completed,False,0,0,22
+0.2,1 bakış,51,True,False,completed,True,0,0,22
+0.2,1 bakış,52,False,True,completed,False,0,0,22
+0.2,1 bakış,53,True,True,completed,False,0,0,24
+0.2,1 bakış,54,False,True,completed,False,0,0,22
+0.2,1 bakış,55,True,True,completed,False,0,0,22
+0.2,1 bakış,56,False,True,completed,False,0,0,22
+0.2,1 bakış,57,True,True,completed,False,0,0,22
+0.2,1 bakış,58,False,False,completed,True,0,0,22
+0.2,1 bakış,59,True,True,completed,False,0,0,22
+0.2,3 bakış,0,False,True,completed,False,0,0,24
+0.2,3 bakış,1,True,False,completed,True,0,0,24
+0.2,3 bakış,2,False,True,completed,False,0,0,24
+0.2,3 bakış,3,True,True,completed,False,0,0,24
+0.2,3 bakış,4,False,True,completed,False,0,0,24
+0.2,3 bakış,5,True,True,completed,False,0,0,24
+0.2,3 bakış,6,False,True,completed,False,0,0,24
+0.2,3 bakış,7,True,True,completed,False,0,0,24
+0.2,3 bakış,8,False,True,completed,False,0,0,24
+0.2,3 bakış,9,True,True,completed,False,0,0,24
+0.2,3 bakış,10,False,True,completed,False,0,0,24
+0.2,3 bakış,11,True,True,completed,False,0,0,24
+0.2,3 bakış,12,False,True,completed,False,0,0,24
+0.2,3 bakış,13,True,True,completed,False,0,0,24
+0.2,3 bakış,14,False,True,completed,False,0,0,24
+0.2,3 bakış,15,True,True,completed,False,0,0,24
+0.2,3 bakış,16,False,True,completed,False,0,0,24
+0.2,3 bakış,17,True,True,completed,False,0,0,24
+0.2,3 bakış,18,False,True,completed,False,0,0,24
+0.2,3 bakış,19,True,True,completed,False,0,0,24
+0.2,3 bakış,20,False,True,completed,False,0,0,24
+0.2,3 bakış,21,True,True,completed,False,0,0,24
+0.2,3 bakış,22,False,True,completed,False,0,0,24
+0.2,3 bakış,23,True,True,completed,False,0,0,24
+0.2,3 bakış,24,False,True,completed,False,0,0,24
+0.2,3 bakış,25,True,False,completed,True,0,0,24
+0.2,3 bakış,26,False,True,completed,False,0,0,24
+0.2,3 bakış,27,True,True,completed,False,0,0,24
+0.2,3 bakış,28,False,True,completed,False,0,0,24
+0.2,3 bakış,29,True,True,completed,False,0,0,24
+0.2,3 bakış,30,False,True,completed,False,0,0,24
+0.2,3 bakış,31,True,True,completed,False,0,0,24
+0.2,3 bakış,32,False,True,completed,False,0,0,24
+0.2,3 bakış,33,True,True,completed,False,0,0,24
+0.2,3 bakış,34,False,True,completed,False,0,0,24
+0.2,3 bakış,35,True,True,completed,False,0,0,24
+0.2,3 bakış,36,False,True,completed,False,0,0,24
+0.2,3 bakış,37,True,True,completed,False,0,0,24
+0.2,3 bakış,38,False,True,completed,False,0,0,24
+0.2,3 bakış,39,True,False,completed,True,0,0,24
+0.2,3 bakış,40,False,True,completed,False,0,0,24
+0.2,3 bakış,41,True,True,completed,False,0,0,24
+0.2,3 bakış,42,False,True,completed,False,0,0,24
+0.2,3 bakış,43,True,True,completed,False,0,0,24
+0.2,3 bakış,44,False,True,completed,False,0,0,24
+0.2,3 bakış,45,True,True,completed,False,0,0,24
+0.2,3 bakış,46,False,True,completed,False,0,0,24
+0.2,3 bakış,47,True,True,completed,False,0,0,24
+0.2,3 bakış,48,False,True,completed,False,0,0,46
+0.2,3 bakış,49,True,False,completed,True,0,0,24
+0.2,3 bakış,50,False,True,completed,False,0,0,24
+0.2,3 bakış,51,True,True,completed,False,0,0,24
+0.2,3 bakış,52,False,True,completed,False,0,0,24
+0.2,3 bakış,53,True,True,completed,False,0,0,24
+0.2,3 bakış,54,False,True,completed,False,0,0,24
+0.2,3 bakış,55,True,True,completed,False,0,0,24
+0.2,3 bakış,56,False,True,completed,False,0,0,24
+0.2,3 bakış,57,True,True,completed,False,0,0,24
+0.2,3 bakış,58,False,True,completed,False,0,0,26
+0.2,3 bakış,59,True,True,completed,False,0,0,24
+0.2,5 bakış,0,False,True,completed,False,0,0,26
+0.2,5 bakış,1,True,False,completed,True,0,0,26
+0.2,5 bakış,2,False,True,completed,False,0,0,26
+0.2,5 bakış,3,True,True,completed,False,0,0,26
+0.2,5 bakış,4,False,True,completed,False,0,0,26
+0.2,5 bakış,5,True,True,completed,False,0,0,26
+0.2,5 bakış,6,False,True,completed,False,0,0,26
+0.2,5 bakış,7,True,True,completed,False,0,0,26
+0.2,5 bakış,8,False,True,completed,False,0,0,26
+0.2,5 bakış,9,True,True,completed,False,0,0,26
+0.2,5 bakış,10,False,True,completed,False,0,0,26
+0.2,5 bakış,11,True,True,completed,False,0,0,28
+0.2,5 bakış,12,False,True,completed,False,0,0,26
+0.2,5 bakış,13,True,True,completed,False,0,0,26
+0.2,5 bakış,14,False,True,completed,False,0,0,26
+0.2,5 bakış,15,True,True,completed,False,0,0,26
+0.2,5 bakış,16,False,True,completed,False,0,0,26
+0.2,5 bakış,17,True,True,completed,False,0,0,26
+0.2,5 bakış,18,False,True,completed,False,0,0,26
+0.2,5 bakış,19,True,True,completed,False,0,0,26
+0.2,5 bakış,20,False,True,completed,False,0,0,26
+0.2,5 bakış,21,True,True,completed,False,0,0,26
+0.2,5 bakış,22,False,True,completed,False,0,0,26
+0.2,5 bakış,23,True,True,completed,False,0,0,26
+0.2,5 bakış,24,False,True,completed,False,0,0,26
+0.2,5 bakış,25,True,False,completed,True,0,0,26
+0.2,5 bakış,26,False,True,completed,False,0,0,26
+0.2,5 bakış,27,True,True,completed,False,0,0,26
+0.2,5 bakış,28,False,True,completed,False,0,0,26
+0.2,5 bakış,29,True,True,completed,False,0,0,26
+0.2,5 bakış,30,False,True,completed,False,0,0,26
+0.2,5 bakış,31,True,True,completed,False,0,0,26
+0.2,5 bakış,32,False,True,completed,False,0,0,26
+0.2,5 bakış,33,True,True,completed,False,0,0,26
+0.2,5 bakış,34,False,True,completed,False,0,0,26
+0.2,5 bakış,35,True,True,completed,False,0,0,26
+0.2,5 bakış,36,False,True,completed,False,0,0,26
+0.2,5 bakış,37,True,True,completed,False,0,0,26
+0.2,5 bakış,38,False,True,completed,False,0,0,26
+0.2,5 bakış,39,True,False,completed,True,0,0,26
+0.2,5 bakış,40,False,True,completed,False,0,0,26
+0.2,5 bakış,41,True,True,completed,False,0,0,26
+0.2,5 bakış,42,False,True,completed,False,0,0,26
+0.2,5 bakış,43,True,True,completed,False,0,0,26
+0.2,5 bakış,44,False,True,completed,False,0,0,26
+0.2,5 bakış,45,True,True,completed,False,0,0,26
+0.2,5 bakış,46,False,True,completed,False,0,0,26
+0.2,5 bakış,47,True,True,completed,False,0,0,26
+0.2,5 bakış,48,False,True,completed,False,0,0,48
+0.2,5 bakış,49,True,False,completed,True,0,0,26
+0.2,5 bakış,50,False,True,completed,False,0,0,26
+0.2,5 bakış,51,True,True,completed,False,0,0,26
+0.2,5 bakış,52,False,True,completed,False,0,0,26
+0.2,5 bakış,53,True,True,completed,False,0,0,26
+0.2,5 bakış,54,False,True,completed,False,0,0,26
+0.2,5 bakış,55,True,True,completed,False,0,0,26
+0.2,5 bakış,56,False,True,completed,False,0,0,26
+0.2,5 bakış,57,True,True,completed,False,0,0,26
+0.2,5 bakış,58,False,True,completed,False,0,0,26
+0.2,5 bakış,59,True,True,completed,False,0,0,26
+0.2,3 bakış + emin değilse sor,0,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,1,True,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,2,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,3,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,4,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,5,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,6,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,7,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,8,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,9,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,10,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,11,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,12,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,13,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,14,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,15,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,16,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,17,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,18,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,19,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,20,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,21,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,22,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,23,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,24,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,25,True,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,26,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,27,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,28,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,29,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,30,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,31,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,32,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,33,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,34,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,35,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,36,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,37,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,38,False,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,39,True,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,40,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,41,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,42,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,43,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,44,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,45,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,46,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,47,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,48,False,True,completed,False,0,0,46
+0.2,3 bakış + emin değilse sor,49,True,True,completed,False,1,0,28
+0.2,3 bakış + emin değilse sor,50,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,51,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,52,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,53,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,54,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,55,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,56,False,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,57,True,True,completed,False,0,0,24
+0.2,3 bakış + emin değilse sor,58,False,True,completed,False,0,0,26
+0.2,3 bakış + emin değilse sor,59,True,True,completed,False,0,0,24
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),0,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),1,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),2,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),3,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),4,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),5,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),7,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),8,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),9,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),10,False,True,completed,False,0,1,30
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),11,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),12,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),14,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),15,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),17,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),18,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),19,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),20,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),21,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),22,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),23,True,True,completed,False,0,1,30
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),24,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),25,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),26,False,True,completed,False,1,1,32
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),27,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),28,False,True,completed,False,1,1,32
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),29,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),30,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),31,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),32,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),33,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),34,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),35,True,True,completed,False,0,1,30
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),36,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),37,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),39,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),40,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),42,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),43,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),44,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),45,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),46,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),47,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),48,False,True,completed,False,0,0,46
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),49,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),50,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),51,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),52,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),53,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),54,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,1,28
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,0,26
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28
+0.3,harita güveni (kamera yok),0,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),1,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),2,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),3,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),4,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),5,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),6,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),7,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),8,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),9,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),10,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),11,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),12,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),13,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),14,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),15,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),16,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),17,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),18,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),19,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),20,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),21,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),22,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),23,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),24,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),25,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),26,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),27,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),28,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),29,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),30,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),31,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),32,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),33,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),34,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),35,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),36,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),37,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),38,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),39,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),40,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),41,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),42,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),43,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),44,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),45,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),46,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),47,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),48,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),49,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),50,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),51,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),52,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),53,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),54,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),55,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),56,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),57,True,False,completed,True,0,0,22
+0.3,harita güveni (kamera yok),58,False,True,completed,False,0,0,22
+0.3,harita güveni (kamera yok),59,True,False,completed,True,0,0,22
+0.3,1 bakış,0,False,True,completed,False,0,0,22
+0.3,1 bakış,1,True,False,completed,True,0,0,22
+0.3,1 bakış,2,False,True,completed,False,0,0,22
+0.3,1 bakış,3,True,True,completed,False,0,0,22
+0.3,1 bakış,4,False,True,completed,False,0,0,22
+0.3,1 bakış,5,True,True,completed,False,0,0,22
+0.3,1 bakış,6,False,True,completed,False,2,0,140
+0.3,1 bakış,7,True,True,completed,False,0,0,22
+0.3,1 bakış,8,False,True,completed,False,0,0,22
+0.3,1 bakış,9,True,True,completed,False,0,0,22
+0.3,1 bakış,10,False,True,completed,False,0,0,22
+0.3,1 bakış,11,True,False,completed,True,0,0,22
+0.3,1 bakış,12,False,False,completed,True,0,0,22
+0.3,1 bakış,13,True,False,completed,True,0,0,24
+0.3,1 bakış,14,False,True,completed,False,0,0,24
+0.3,1 bakış,15,True,True,completed,False,0,0,22
+0.3,1 bakış,16,False,True,completed,False,0,0,22
+0.3,1 bakış,17,True,True,completed,False,0,0,22
+0.3,1 bakış,18,False,True,completed,False,0,0,22
+0.3,1 bakış,19,True,False,completed,True,0,0,22
+0.3,1 bakış,20,False,True,completed,False,0,0,22
+0.3,1 bakış,21,True,False,completed,True,0,0,22
+0.3,1 bakış,22,False,True,completed,False,0,0,22
+0.3,1 bakış,23,True,True,completed,False,0,0,22
+0.3,1 bakış,24,False,True,completed,False,0,0,22
+0.3,1 bakış,25,True,False,completed,True,0,0,22
+0.3,1 bakış,26,False,True,completed,False,0,0,22
+0.3,1 bakış,27,True,True,completed,False,0,0,22
+0.3,1 bakış,28,False,True,completed,False,0,0,22
+0.3,1 bakış,29,True,True,completed,False,0,0,22
+0.3,1 bakış,30,False,True,completed,False,0,0,22
+0.3,1 bakış,31,True,True,completed,False,0,0,22
+0.3,1 bakış,32,False,True,completed,False,0,0,22
+0.3,1 bakış,33,True,False,completed,True,0,0,22
+0.3,1 bakış,34,False,True,completed,False,0,0,22
+0.3,1 bakış,35,True,True,completed,False,0,0,24
+0.3,1 bakış,36,False,True,completed,False,0,0,22
+0.3,1 bakış,37,True,True,completed,False,0,0,24
+0.3,1 bakış,38,False,False,completed,True,0,0,22
+0.3,1 bakış,39,True,False,completed,True,0,0,22
+0.3,1 bakış,40,False,True,completed,False,0,0,22
+0.3,1 bakış,41,True,True,completed,False,0,0,22
+0.3,1 bakış,42,False,True,completed,False,0,0,22
+0.3,1 bakış,43,True,True,completed,False,0,0,22
+0.3,1 bakış,44,False,True,completed,False,0,0,22
+0.3,1 bakış,45,True,True,completed,False,0,0,22
+0.3,1 bakış,46,False,True,completed,False,0,0,22
+0.3,1 bakış,47,True,True,completed,False,0,0,24
+0.3,1 bakış,48,False,False,completed,True,0,0,24
+0.3,1 bakış,49,True,False,completed,True,0,0,22
+0.3,1 bakış,50,False,True,completed,False,0,0,22
+0.3,1 bakış,51,True,False,completed,True,0,0,22
+0.3,1 bakış,52,False,True,completed,False,0,0,22
+0.3,1 bakış,53,True,True,completed,False,0,0,24
+0.3,1 bakış,54,False,True,completed,False,0,0,22
+0.3,1 bakış,55,True,True,completed,False,0,0,22
+0.3,1 bakış,56,False,True,completed,False,0,0,22
+0.3,1 bakış,57,True,True,completed,False,0,0,22
+0.3,1 bakış,58,False,False,completed,True,0,0,22
+0.3,1 bakış,59,True,True,completed,False,0,0,22
+0.3,3 bakış,0,False,True,completed,False,0,0,24
+0.3,3 bakış,1,True,False,completed,True,0,0,24
+0.3,3 bakış,2,False,True,completed,False,0,0,24
+0.3,3 bakış,3,True,True,completed,False,0,0,24
+0.3,3 bakış,4,False,True,completed,False,0,0,24
+0.3,3 bakış,5,True,True,completed,False,0,0,24
+0.3,3 bakış,6,False,True,completed,False,0,0,26
+0.3,3 bakış,7,True,True,completed,False,0,0,24
+0.3,3 bakış,8,False,True,completed,False,0,0,24
+0.3,3 bakış,9,True,True,completed,False,0,0,24
+0.3,3 bakış,10,False,True,completed,False,0,0,24
+0.3,3 bakış,11,True,False,completed,True,0,0,24
+0.3,3 bakış,12,False,True,completed,False,0,0,24
+0.3,3 bakış,13,True,False,completed,True,0,0,26
+0.3,3 bakış,14,False,True,completed,False,0,0,24
+0.3,3 bakış,15,True,True,completed,False,0,0,24
+0.3,3 bakış,16,False,True,completed,False,0,0,24
+0.3,3 bakış,17,True,True,completed,False,0,0,24
+0.3,3 bakış,18,False,True,completed,False,0,0,24
+0.3,3 bakış,19,True,False,completed,True,0,0,24
+0.3,3 bakış,20,False,True,completed,False,0,0,24
+0.3,3 bakış,21,True,True,completed,False,0,0,24
+0.3,3 bakış,22,False,True,completed,False,0,0,24
+0.3,3 bakış,23,True,True,completed,False,0,0,24
+0.3,3 bakış,24,False,True,completed,False,0,0,24
+0.3,3 bakış,25,True,False,completed,True,0,0,24
+0.3,3 bakış,26,False,True,completed,False,0,0,24
+0.3,3 bakış,27,True,True,completed,False,0,0,24
+0.3,3 bakış,28,False,True,completed,False,0,0,24
+0.3,3 bakış,29,True,True,completed,False,0,0,24
+0.3,3 bakış,30,False,True,completed,False,0,0,24
+0.3,3 bakış,31,True,True,completed,False,0,0,24
+0.3,3 bakış,32,False,True,completed,False,0,0,24
+0.3,3 bakış,33,True,False,completed,True,0,0,24
+0.3,3 bakış,34,False,True,completed,False,0,0,24
+0.3,3 bakış,35,True,True,completed,False,0,0,24
+0.3,3 bakış,36,False,True,completed,False,0,0,24
+0.3,3 bakış,37,True,True,completed,False,0,0,24
+0.3,3 bakış,38,False,True,completed,False,0,0,46
+0.3,3 bakış,39,True,False,completed,True,0,0,24
+0.3,3 bakış,40,False,True,completed,False,0,0,24
+0.3,3 bakış,41,True,True,completed,False,0,0,24
+0.3,3 bakış,42,False,True,completed,False,0,0,24
+0.3,3 bakış,43,True,True,completed,False,0,0,24
+0.3,3 bakış,44,False,True,completed,False,0,0,24
+0.3,3 bakış,45,True,True,completed,False,0,0,24
+0.3,3 bakış,46,False,True,completed,False,0,0,24
+0.3,3 bakış,47,True,True,completed,False,0,0,24
+0.3,3 bakış,48,False,False,completed,True,0,0,24
+0.3,3 bakış,49,True,False,completed,True,0,0,24
+0.3,3 bakış,50,False,True,completed,False,0,0,24
+0.3,3 bakış,51,True,False,completed,True,0,0,24
+0.3,3 bakış,52,False,True,completed,False,0,0,24
+0.3,3 bakış,53,True,True,completed,False,0,0,24
+0.3,3 bakış,54,False,True,completed,False,0,0,24
+0.3,3 bakış,55,True,True,completed,False,0,0,24
+0.3,3 bakış,56,False,True,completed,False,0,0,24
+0.3,3 bakış,57,True,True,completed,False,0,0,24
+0.3,3 bakış,58,False,True,completed,False,0,0,46
+0.3,3 bakış,59,True,True,completed,False,0,0,24
+0.3,5 bakış,0,False,True,completed,False,0,0,26
+0.3,5 bakış,1,True,False,completed,True,0,0,26
+0.3,5 bakış,2,False,True,completed,False,0,0,26
+0.3,5 bakış,3,True,False,completed,True,0,0,26
+0.3,5 bakış,4,False,True,completed,False,0,0,26
+0.3,5 bakış,5,True,True,completed,False,0,0,26
+0.3,5 bakış,6,False,True,completed,False,0,0,26
+0.3,5 bakış,7,True,True,completed,False,0,0,26
+0.3,5 bakış,8,False,True,completed,False,0,0,26
+0.3,5 bakış,9,True,True,completed,False,0,0,26
+0.3,5 bakış,10,False,True,completed,False,0,0,26
+0.3,5 bakış,11,True,True,completed,False,0,0,28
+0.3,5 bakış,12,False,True,completed,False,0,0,26
+0.3,5 bakış,13,True,True,completed,False,0,0,54
+0.3,5 bakış,14,False,True,completed,False,0,0,26
+0.3,5 bakış,15,True,True,completed,False,0,0,26
+0.3,5 bakış,16,False,True,completed,False,0,0,26
+0.3,5 bakış,17,True,True,completed,False,0,0,26
+0.3,5 bakış,18,False,False,completed,True,0,0,26
+0.3,5 bakış,19,True,False,completed,True,0,0,26
+0.3,5 bakış,20,False,True,completed,False,0,0,26
+0.3,5 bakış,21,True,True,completed,False,0,0,26
+0.3,5 bakış,22,False,True,completed,False,0,0,26
+0.3,5 bakış,23,True,True,completed,False,0,0,26
+0.3,5 bakış,24,False,True,completed,False,0,0,26
+0.3,5 bakış,25,True,False,completed,True,0,0,26
+0.3,5 bakış,26,False,True,completed,False,0,0,26
+0.3,5 bakış,27,True,True,completed,False,0,0,26
+0.3,5 bakış,28,False,True,completed,False,0,0,26
+0.3,5 bakış,29,True,True,completed,False,0,0,26
+0.3,5 bakış,30,False,True,completed,False,0,0,26
+0.3,5 bakış,31,True,False,completed,True,0,0,26
+0.3,5 bakış,32,False,True,completed,False,0,0,26
+0.3,5 bakış,33,True,False,completed,True,0,0,26
+0.3,5 bakış,34,False,True,completed,False,0,0,26
+0.3,5 bakış,35,True,True,completed,False,0,0,26
+0.3,5 bakış,36,False,True,completed,False,0,0,26
+0.3,5 bakış,37,True,True,completed,False,0,0,26
+0.3,5 bakış,38,False,True,completed,False,0,0,30
+0.3,5 bakış,39,True,False,completed,True,0,0,26
+0.3,5 bakış,40,False,True,completed,False,0,0,26
+0.3,5 bakış,41,True,True,completed,False,0,0,26
+0.3,5 bakış,42,False,True,completed,False,0,0,26
+0.3,5 bakış,43,True,True,completed,False,0,0,26
+0.3,5 bakış,44,False,True,completed,False,0,0,26
+0.3,5 bakış,45,True,True,completed,False,0,0,26
+0.3,5 bakış,46,False,True,completed,False,0,0,26
+0.3,5 bakış,47,True,True,completed,False,0,0,26
+0.3,5 bakış,48,False,False,completed,True,0,0,26
+0.3,5 bakış,49,True,False,completed,True,0,0,26
+0.3,5 bakış,50,False,True,completed,False,0,0,26
+0.3,5 bakış,51,True,False,completed,True,0,0,26
+0.3,5 bakış,52,False,True,completed,False,0,0,26
+0.3,5 bakış,53,True,True,completed,False,0,0,26
+0.3,5 bakış,54,False,True,completed,False,0,0,26
+0.3,5 bakış,55,True,True,completed,False,0,0,26
+0.3,5 bakış,56,False,True,completed,False,0,0,26
+0.3,5 bakış,57,True,True,completed,False,0,0,26
+0.3,5 bakış,58,False,True,completed,False,0,0,48
+0.3,5 bakış,59,True,True,completed,False,0,0,26
+0.3,3 bakış + emin değilse sor,0,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,1,True,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,2,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,3,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,4,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,5,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,6,False,True,completed,False,0,0,26
+0.3,3 bakış + emin değilse sor,7,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,8,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,9,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,10,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,11,True,True,completed,False,1,0,30
+0.3,3 bakış + emin değilse sor,12,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,13,True,False,completed,True,0,0,26
+0.3,3 bakış + emin değilse sor,14,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,15,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,16,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,17,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,18,False,False,completed,True,1,0,28
+0.3,3 bakış + emin değilse sor,19,True,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,20,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,21,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,22,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,23,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,24,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,25,True,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,26,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,27,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,28,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,29,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,30,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,31,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,32,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,33,True,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,34,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,35,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,36,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,37,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,38,False,True,completed,False,0,0,46
+0.3,3 bakış + emin değilse sor,39,True,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,40,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,41,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,42,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,43,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,44,False,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,45,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,46,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,47,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,48,False,False,completed,True,0,0,24
+0.3,3 bakış + emin değilse sor,49,True,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,50,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,51,True,True,completed,False,1,0,28
+0.3,3 bakış + emin değilse sor,52,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,53,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,54,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,55,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,56,False,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,57,True,True,completed,False,0,0,24
+0.3,3 bakış + emin değilse sor,58,False,True,completed,False,0,0,46
+0.3,3 bakış + emin değilse sor,59,True,True,completed,False,0,0,24
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),0,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),1,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),2,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),3,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),4,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),5,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,0,26
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),7,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),8,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),9,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),10,False,True,completed,False,0,1,30
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),11,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),12,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,False,completed,True,0,0,26
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),14,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),15,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),17,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),18,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),19,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),20,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),21,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),22,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),23,True,True,completed,False,0,1,30
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),24,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),25,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),26,False,True,completed,False,1,1,32
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),27,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),28,False,True,completed,False,0,1,50
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),29,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),30,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),31,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),32,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),33,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),34,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),35,True,True,completed,False,0,1,50
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),36,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),37,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,0,46
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),39,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),40,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),42,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),43,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),44,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),45,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),46,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),47,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),48,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),49,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),50,False,True,completed,False,1,1,32
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),51,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),52,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),53,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),54,False,True,completed,False,0,1,30
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,1,28
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,0,46
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28
+0.4,harita güveni (kamera yok),0,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),1,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),2,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),3,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),4,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),5,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),6,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),7,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),8,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),9,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),10,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),11,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),12,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),13,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),14,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),15,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),16,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),17,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),18,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),19,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),20,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),21,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),22,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),23,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),24,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),25,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),26,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),27,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),28,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),29,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),30,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),31,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),32,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),33,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),34,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),35,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),36,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),37,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),38,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),39,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),40,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),41,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),42,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),43,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),44,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),45,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),46,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),47,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),48,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),49,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),50,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),51,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),52,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),53,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),54,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),55,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),56,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),57,True,False,completed,True,0,0,22
+0.4,harita güveni (kamera yok),58,False,True,completed,False,0,0,22
+0.4,harita güveni (kamera yok),59,True,False,completed,True,0,0,22
+0.4,1 bakış,0,False,True,completed,False,0,0,22
+0.4,1 bakış,1,True,False,completed,True,0,0,22
+0.4,1 bakış,2,False,True,completed,False,0,0,22
+0.4,1 bakış,3,True,False,completed,True,0,0,22
+0.4,1 bakış,4,False,True,completed,False,0,0,22
+0.4,1 bakış,5,True,True,completed,False,0,0,22
+0.4,1 bakış,6,False,True,completed,False,2,0,140
+0.4,1 bakış,7,True,True,completed,False,0,0,22
+0.4,1 bakış,8,False,True,completed,False,0,0,22
+0.4,1 bakış,9,True,True,completed,False,0,0,22
+0.4,1 bakış,10,False,True,completed,False,0,0,22
+0.4,1 bakış,11,True,False,completed,True,0,0,22
+0.4,1 bakış,12,False,False,completed,True,0,0,22
+0.4,1 bakış,13,True,False,completed,True,0,0,24
+0.4,1 bakış,14,False,True,completed,False,0,0,24
+0.4,1 bakış,15,True,False,completed,True,0,0,22
+0.4,1 bakış,16,False,False,completed,True,0,0,24
+0.4,1 bakış,17,True,True,completed,False,0,0,22
+0.4,1 bakış,18,False,True,completed,False,0,0,22
+0.4,1 bakış,19,True,False,completed,True,0,0,22
+0.4,1 bakış,20,False,True,completed,False,0,0,22
+0.4,1 bakış,21,True,False,completed,True,0,0,22
+0.4,1 bakış,22,False,True,completed,False,0,0,22
+0.4,1 bakış,23,True,True,completed,False,0,0,22
+0.4,1 bakış,24,False,True,completed,False,0,0,22
+0.4,1 bakış,25,True,False,completed,True,0,0,22
+0.4,1 bakış,26,False,True,completed,False,0,0,22
+0.4,1 bakış,27,True,True,completed,False,0,0,22
+0.4,1 bakış,28,False,True,completed,False,0,0,24
+0.4,1 bakış,29,True,True,completed,False,0,0,22
+0.4,1 bakış,30,False,True,completed,False,0,0,22
+0.4,1 bakış,31,True,True,completed,False,0,0,24
+0.4,1 bakış,32,False,True,completed,False,0,0,22
+0.4,1 bakış,33,True,False,completed,True,0,0,22
+0.4,1 bakış,34,False,True,completed,False,0,0,22
+0.4,1 bakış,35,True,False,completed,True,0,0,24
+0.4,1 bakış,36,False,True,completed,False,0,0,22
+0.4,1 bakış,37,True,False,completed,True,0,0,24
+0.4,1 bakış,38,False,False,completed,True,0,0,22
+0.4,1 bakış,39,True,False,completed,True,0,0,22
+0.4,1 bakış,40,False,True,completed,False,0,0,22
+0.4,1 bakış,41,True,True,completed,False,0,0,22
+0.4,1 bakış,42,False,True,completed,False,0,0,24
+0.4,1 bakış,43,True,False,completed,True,0,0,22
+0.4,1 bakış,44,False,True,completed,False,0,0,46
+0.4,1 bakış,45,True,True,completed,False,0,0,22
+0.4,1 bakış,46,False,True,completed,False,0,0,22
+0.4,1 bakış,47,True,False,completed,True,0,0,22
+0.4,1 bakış,48,False,False,completed,True,0,0,24
+0.4,1 bakış,49,True,False,completed,True,0,0,22
+0.4,1 bakış,50,False,True,completed,False,0,0,22
+0.4,1 bakış,51,True,False,completed,True,0,0,22
+0.4,1 bakış,52,False,True,completed,False,0,0,22
+0.4,1 bakış,53,True,False,completed,True,0,0,22
+0.4,1 bakış,54,False,True,completed,False,0,0,22
+0.4,1 bakış,55,True,False,completed,True,0,0,22
+0.4,1 bakış,56,False,True,completed,False,0,0,22
+0.4,1 bakış,57,True,True,completed,False,0,0,44
+0.4,1 bakış,58,False,False,completed,True,0,0,22
+0.4,1 bakış,59,True,True,completed,False,0,0,22
+0.4,3 bakış,0,False,True,completed,False,0,0,24
+0.4,3 bakış,1,True,False,completed,True,0,0,24
+0.4,3 bakış,2,False,True,completed,False,0,0,24
+0.4,3 bakış,3,True,False,completed,True,0,0,24
+0.4,3 bakış,4,False,True,completed,False,0,0,24
+0.4,3 bakış,5,True,True,completed,False,0,0,24
+0.4,3 bakış,6,False,True,completed,False,0,0,26
+0.4,3 bakış,7,True,True,completed,False,0,0,24
+0.4,3 bakış,8,False,True,completed,False,0,0,24
+0.4,3 bakış,9,True,True,completed,False,0,0,24
+0.4,3 bakış,10,False,True,completed,False,0,0,24
+0.4,3 bakış,11,True,False,completed,True,0,0,24
+0.4,3 bakış,12,False,False,completed,True,0,0,24
+0.4,3 bakış,13,True,False,completed,True,0,0,26
+0.4,3 bakış,14,False,True,completed,False,0,0,24
+0.4,3 bakış,15,True,True,completed,False,0,0,24
+0.4,3 bakış,16,False,True,completed,False,0,0,46
+0.4,3 bakış,17,True,True,completed,False,0,0,24
+0.4,3 bakış,18,False,True,completed,False,0,0,24
+0.4,3 bakış,19,True,False,completed,True,0,0,24
+0.4,3 bakış,20,False,True,completed,False,0,0,24
+0.4,3 bakış,21,True,False,completed,True,0,0,24
+0.4,3 bakış,22,False,True,completed,False,0,0,24
+0.4,3 bakış,23,True,True,completed,False,0,0,24
+0.4,3 bakış,24,False,True,completed,False,0,0,24
+0.4,3 bakış,25,True,False,completed,True,0,0,24
+0.4,3 bakış,26,False,True,completed,False,0,0,24
+0.4,3 bakış,27,True,True,completed,False,0,0,24
+0.4,3 bakış,28,False,True,completed,False,0,0,48
+0.4,3 bakış,29,True,True,completed,False,0,0,24
+0.4,3 bakış,30,False,True,completed,False,0,0,24
+0.4,3 bakış,31,True,True,completed,False,0,0,24
+0.4,3 bakış,32,False,True,completed,False,0,0,24
+0.4,3 bakış,33,True,False,completed,True,0,0,24
+0.4,3 bakış,34,False,False,completed,True,0,0,24
+0.4,3 bakış,35,True,True,completed,False,0,0,24
+0.4,3 bakış,36,False,True,completed,False,0,0,24
+0.4,3 bakış,37,True,True,completed,False,0,0,24
+0.4,3 bakış,38,False,False,completed,True,0,0,24
+0.4,3 bakış,39,True,False,completed,True,0,0,24
+0.4,3 bakış,40,False,True,completed,False,0,0,24
+0.4,3 bakış,41,True,True,completed,False,0,0,28
+0.4,3 bakış,42,False,True,completed,False,0,0,24
+0.4,3 bakış,43,True,True,completed,False,0,0,24
+0.4,3 bakış,44,False,True,completed,False,0,0,46
+0.4,3 bakış,45,True,True,completed,False,0,0,24
+0.4,3 bakış,46,False,True,completed,False,0,0,24
+0.4,3 bakış,47,True,False,completed,True,0,0,24
+0.4,3 bakış,48,False,False,completed,True,0,0,24
+0.4,3 bakış,49,True,False,completed,True,0,0,24
+0.4,3 bakış,50,False,True,completed,False,0,0,24
+0.4,3 bakış,51,True,False,completed,True,0,0,24
+0.4,3 bakış,52,False,True,completed,False,0,0,24
+0.4,3 bakış,53,True,False,completed,True,0,0,28
+0.4,3 bakış,54,False,True,completed,False,0,0,24
+0.4,3 bakış,55,True,True,completed,False,0,0,24
+0.4,3 bakış,56,False,True,completed,False,0,0,24
+0.4,3 bakış,57,True,True,completed,False,0,0,26
+0.4,3 bakış,58,False,True,completed,False,0,0,46
+0.4,3 bakış,59,True,True,completed,False,0,0,24
+0.4,5 bakış,0,False,True,completed,False,0,0,26
+0.4,5 bakış,1,True,False,completed,True,0,0,26
+0.4,5 bakış,2,False,True,completed,False,0,0,26
+0.4,5 bakış,3,True,False,completed,True,0,0,26
+0.4,5 bakış,4,False,True,completed,False,0,0,26
+0.4,5 bakış,5,True,True,completed,False,0,0,26
+0.4,5 bakış,6,False,True,completed,False,0,0,26
+0.4,5 bakış,7,True,True,completed,False,0,0,26
+0.4,5 bakış,8,False,True,completed,False,0,0,26
+0.4,5 bakış,9,True,True,completed,False,0,0,26
+0.4,5 bakış,10,False,True,completed,False,0,0,26
+0.4,5 bakış,11,True,True,completed,False,0,0,28
+0.4,5 bakış,12,False,True,completed,False,0,0,26
+0.4,5 bakış,13,True,True,completed,False,2,0,148
+0.4,5 bakış,14,False,True,completed,False,0,0,26
+0.4,5 bakış,15,True,True,completed,False,0,0,26
+0.4,5 bakış,16,False,True,completed,False,0,0,30
+0.4,5 bakış,17,True,True,completed,False,0,0,26
+0.4,5 bakış,18,False,False,completed,True,0,0,26
+0.4,5 bakış,19,True,False,completed,True,0,0,26
+0.4,5 bakış,20,False,True,completed,False,0,0,26
+0.4,5 bakış,21,True,False,completed,True,0,0,26
+0.4,5 bakış,22,False,True,completed,False,0,0,26
+0.4,5 bakış,23,True,True,completed,False,0,0,26
+0.4,5 bakış,24,False,True,completed,False,0,0,26
+0.4,5 bakış,25,True,False,completed,True,0,0,26
+0.4,5 bakış,26,False,True,completed,False,0,0,26
+0.4,5 bakış,27,True,True,completed,False,0,0,26
+0.4,5 bakış,28,False,True,completed,False,0,0,48
+0.4,5 bakış,29,True,True,completed,False,0,0,26
+0.4,5 bakış,30,False,True,completed,False,0,0,26
+0.4,5 bakış,31,True,False,completed,True,0,0,26
+0.4,5 bakış,32,False,True,completed,False,0,0,26
+0.4,5 bakış,33,True,False,completed,True,0,0,26
+0.4,5 bakış,34,False,False,completed,True,0,0,48
+0.4,5 bakış,35,True,False,completed,True,0,0,26
+0.4,5 bakış,36,False,False,completed,True,0,0,30
+0.4,5 bakış,37,True,True,completed,False,0,0,26
+0.4,5 bakış,38,False,True,completed,False,0,0,30
+0.4,5 bakış,39,True,False,completed,True,0,0,26
+0.4,5 bakış,40,False,True,completed,False,0,0,26
+0.4,5 bakış,41,True,True,completed,False,0,0,26
+0.4,5 bakış,42,False,True,completed,False,0,0,26
+0.4,5 bakış,43,True,True,completed,False,0,0,26
+0.4,5 bakış,44,False,True,completed,False,0,0,48
+0.4,5 bakış,45,True,True,completed,False,0,0,26
+0.4,5 bakış,46,False,True,completed,False,0,0,26
+0.4,5 bakış,47,True,False,completed,True,0,0,26
+0.4,5 bakış,48,False,False,completed,True,0,0,26
+0.4,5 bakış,49,True,False,completed,True,0,0,26
+0.4,5 bakış,50,False,True,completed,False,0,0,26
+0.4,5 bakış,51,True,False,completed,True,0,0,26
+0.4,5 bakış,52,False,True,completed,False,0,0,26
+0.4,5 bakış,53,True,False,completed,True,0,0,26
+0.4,5 bakış,54,False,True,completed,False,0,0,26
+0.4,5 bakış,55,True,False,completed,True,0,0,26
+0.4,5 bakış,56,False,True,completed,False,0,0,26
+0.4,5 bakış,57,True,True,completed,False,0,0,26
+0.4,5 bakış,58,False,True,completed,False,0,0,54
+0.4,5 bakış,59,True,True,completed,False,0,0,26
+0.4,3 bakış + emin değilse sor,0,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,1,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,2,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,3,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,4,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,5,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,6,False,True,completed,False,0,0,26
+0.4,3 bakış + emin değilse sor,7,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,8,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,9,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,10,False,False,completed,True,1,0,28
+0.4,3 bakış + emin değilse sor,11,True,True,completed,False,1,0,30
+0.4,3 bakış + emin değilse sor,12,False,False,completed,True,0,0,24
+0.4,3 bakış + emin değilse sor,13,True,False,completed,True,0,0,26
+0.4,3 bakış + emin değilse sor,14,False,True,completed,False,1,0,30
+0.4,3 bakış + emin değilse sor,15,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,16,False,True,completed,False,0,0,46
+0.4,3 bakış + emin değilse sor,17,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,18,False,True,completed,False,1,0,30
+0.4,3 bakış + emin değilse sor,19,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,20,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,21,True,True,completed,False,1,0,50
+0.4,3 bakış + emin değilse sor,22,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,23,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,24,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,25,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,26,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,27,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,28,False,True,completed,False,0,0,48
+0.4,3 bakış + emin değilse sor,29,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,30,False,False,completed,True,1,0,28
+0.4,3 bakış + emin değilse sor,31,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,32,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,33,True,False,completed,True,0,0,24
+0.4,3 bakış + emin değilse sor,34,False,False,completed,True,0,0,24
+0.4,3 bakış + emin değilse sor,35,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,36,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,37,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,38,False,False,completed,True,0,0,24
+0.4,3 bakış + emin değilse sor,39,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,40,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,41,True,True,completed,False,0,0,28
+0.4,3 bakış + emin değilse sor,42,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,43,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,44,False,True,completed,False,0,0,46
+0.4,3 bakış + emin değilse sor,45,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,46,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,47,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,48,False,False,completed,True,0,0,24
+0.4,3 bakış + emin değilse sor,49,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,50,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,51,True,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,52,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,53,True,False,completed,True,0,0,28
+0.4,3 bakış + emin değilse sor,54,False,True,completed,False,1,0,28
+0.4,3 bakış + emin değilse sor,55,True,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,56,False,True,completed,False,0,0,24
+0.4,3 bakış + emin değilse sor,57,True,True,completed,False,0,0,26
+0.4,3 bakış + emin değilse sor,58,False,True,completed,False,0,0,46
+0.4,3 bakış + emin değilse sor,59,True,True,completed,False,0,0,24
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),0,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),1,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),2,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),3,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),4,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),5,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,0,26
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),7,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),8,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),9,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),10,False,True,completed,False,2,1,148
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),11,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),12,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,False,completed,True,0,0,26
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),14,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),15,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,0,0,46
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),17,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),18,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),19,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),20,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),21,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),22,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),23,True,True,completed,False,0,1,30
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),24,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),25,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),26,False,True,completed,False,1,1,32
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),27,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),28,False,True,completed,False,0,0,48
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),29,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),30,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),31,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),32,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),33,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),34,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),35,True,True,completed,False,0,1,50
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),36,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),37,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),39,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),40,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,0,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),42,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),43,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),44,False,True,completed,False,0,0,46
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),45,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),46,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),47,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),48,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),49,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),50,False,True,completed,False,1,1,32
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),51,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),52,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),53,True,False,completed,True,0,0,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),54,False,True,completed,False,2,1,148
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,0,26
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,0,46
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28

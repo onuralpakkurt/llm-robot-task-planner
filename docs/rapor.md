@@ -156,7 +156,7 @@ E3'te hata oranı 0'dan 0.4'e çıkarken:
 | A. Doğrudan | %62 → %40 → %22 | %25 → %18 → %16 | %11 | 1.0 | 0.0 |
 | B. Doğrulayıcı + onarım | %88 → %85 → %51 | %0 | %10 | 4.5 | 2.1 |
 | **D. Önerilen** | **%100 → %99 → %88** | **%0** | **%1** | **2.8** | **0.9** |
-| D + öz-tutarlılık (k=5, eşik 0.6) | %100 → %100 → %84 | %0 | %0 | 10.9 | 1.7 |
+| D + öz-tutarlılık (k=5, eşik 0.6) | %100 → %100 → %83 | %0 | %0 | 11.2 | 1.7 |
 
 Gözlemler:
 
@@ -170,7 +170,7 @@ Gözlemler:
   yine de başarı %51'e düştü. Model planın *tamamını* ürettiği için her turda hata yapma fırsatı yeniden doğuyor. D'de
   model yalnızca hedefi ürettiği için tekrar gereken kısım küçük.
 - **Öz-tutarlılık bedava değil.** k=5 örnekleme çağrı sayısını 4 katına çıkarıyor. 0.8 uyum eşiği fazla soru
-  sordurup soru hakkını tüketiyor (0.4'te %80). 0.6 eşiği orta hata oranlarında %100'e çıkıyor ama yüksek hatada tek
+  sordurup soru hakkını tüketiyor (0.4'te %79). 0.6 eşiği orta hata oranlarında %100'e çıkıyor ama yüksek hatada tek
   örnekli D'nin gerisinde kalıyor. Bu, KnowNo'nun önerdiği gibi eşiğin hedef hata oranına göre **kalibre edilmesi**
   gerektiğini gösteriyor; sabit eşik iki yönde de hata yapıyor.
 
@@ -215,11 +215,12 @@ sorgu tetiklemez (ör. "kullanıcıya getir" geçerli bir niyettir).
 Haritanın yarı yarıya yanlış etiketlendiği sahnede haritaya güvenen robot, harita yanlışken **her seferinde** yanlış
 dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a indirdi. Renk karışıklığı arttıkça:
 
-| Karışma olasılığı | 1 bakış | 3 bakış | 5 bakış | 3 bakış + emin değilse sor |
-|---|---|---|---|---|
-| 0.1 | %5 yanlış | %2 | %2 | %0 |
-| 0.2 | %17 | %7 | %7 | **%0** (0,23 soru/çalışma) |
-| 0.4 | %38 | %28 | %30 | **%15** (0,38 soru/çalışma) |
+| Karışma olasılığı | 1 bakış | 3 bakış | 5 bakış | 3 bakış + emin değilse sor | 3 bakış + yakından bak + gerekirse sor |
+|---|---|---|---|---|---|
+| 0.1 | %5 yanlış | %2 | %2 | %0 (0,05 soru) | %0 (0,02 soru) |
+| 0.2 | %17 | %7 | %7 | %0 (0,23 soru) | **%0** (0,03 soru) |
+| 0.3 | %23 | %17 | %18 | %5 (0,32 soru) | **%2** (0,03 soru) |
+| 0.4 | %38 | %28 | %30 | %15 (0,38 soru) | **%3** (0,10 soru) |
 
 Birden fazla bakışla oy çoğunluğu, orta gürültüde hatayı yarıdan fazla azaltıyor; bakış sayısını 3'ten 5'e çıkarmak
 ek kazanç getirmiyor, çünkü robot odaya girdiği andan itibaren zaten sürekli gözlem biriktiriyor. Asıl kazanç,
@@ -227,9 +228,16 @@ ek kazanç getirmiyor, çünkü robot odaya girdiği andan itibaren zaten sürek
 bir nesne de o rengi anlamlı oranda alıyorsa durur. Adayları oylarıyla birlikte kullanıcıya sorar ("Kamerada renkleri
 ayırt etmekte zorlanıyorum. Toplantı odasındaki kırmızı dosya hangisi?"). Bu, 0.2 karışıklıkta yanlış nesneyi tamamen
 ortadan kaldırdı. 0.4'te ise iki dosyanın renkleri birbirine o kadar karışıyor ki bazen yanlış dosya güçlü bir çoğunluk
-alıyor ve robot emin olduğunu sanıyor; yanlış nesne %15'te kalıyor. Bu durumun çözümü aktif algılamadır (yaklaşıp
-farklı açıdan bakmak, farklı bir sensör). Algılamanın görevi dil modeline devredilemez: model sahnenin güncel hâlini
-bilmez.
+alıyor ve robot emin olduğunu sanıyor; yanlış nesne %15'te kalıyor.
+
+Bunun için **aktif algılama** eklendi. Robot üç durumda soru sormadan önce **yakından bakar**: oylar bölünmüşse, aynı
+türden ve rengi kolay karışan bir nesne (kırmızıya karşı turuncu gibi) görüş alanındaysa, ya da kamera haritayla
+çelişip hedefi başka bir nesneye kaydırmak üzereyse. Yakından bakışta adayların eski oyları silinir ve dört yeni bakış
+toplanır. Simülasyonda yakın bakış renk karışmasını dörtte birine indirir (`close_factor = 0.25`); gerçek robotta bu
+yaklaşmak, yakınlaştırmak ya da açıyı değiştirmek demektir. Bu oranın kendisi bir varsayımdır, gerçek bir kamerada
+ölçülmesi gerekir. Sonuç: 0.4 karışıklıkta yanlış nesne %15'ten **%3**'e indi, soru sayısı 0,38'den **0,10**'a düştü.
+Bedeli, görev başına ortalama 6 adım fazladan süre (28 → 34). Kalan %3, dört yakın bakışın da yanıldığı durumlardır.
+Algılamanın görevi dil modeline devredilemez: model sahnenin güncel hâlini bilmez.
 
 ### 6.5 Hangi kısım kime ait olmalı?
 

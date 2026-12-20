@@ -5,6 +5,9 @@ Grounding DINO). It is deliberately imperfect so that experiments can show
 what happens when the plan trusts language or a stale map over evidence:
 
 * an object is only seen if it is in the robot's room and within range,
+* a "close-up look" (``focus``) at a few objects cuts their colour confusion by
+  ``close_factor``. It stands for moving the camera closer, zooming or changing
+  the viewing angle, which in a real robot costs time but gives a cleaner view,
 * each object is detected with probability ``p_detect``,
 * the colour can be confused (red<->orange, blue<->green, ...) with
   probability ``p_color_confusion``; confused detections tend to have lower
@@ -40,10 +43,13 @@ class Detection:
 
 
 class Detector:
-    def __init__(self, rng: random.Random, p_detect: float = 0.95, p_color_confusion: float = 0.05):
+    def __init__(self, rng: random.Random, p_detect: float = 0.95, p_color_confusion: float = 0.05,
+                 close_factor: float = 0.25):
         self.rng = rng
         self.p_detect = p_detect
         self.p_color_confusion = p_color_confusion
+        self.close_factor = close_factor
+        self.focus: set[str] = set()     # objects currently looked at from close up
 
     def observe(self, world: World, tick: int) -> list[Detection]:
         rc = world.robot.cell
@@ -60,7 +66,8 @@ class Detector:
             if self.rng.random() > self.p_detect:
                 continue
             color = o.color
-            if self.rng.random() < self.p_color_confusion and o.color in CONFUSABLE:
+            p_conf = self.p_color_confusion * (self.close_factor if o.id in self.focus else 1.0)
+            if self.rng.random() < p_conf and o.color in CONFUSABLE:
                 color = CONFUSABLE[o.color]
                 conf = self.rng.uniform(0.40, 0.80)
             else:

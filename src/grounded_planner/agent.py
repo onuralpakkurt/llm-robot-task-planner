@@ -33,7 +33,7 @@ from .interpreter.lexicon import TR_NAMES
 from .interpreter.rule_based import RuleBasedInterpreter, parse_answer, split_steps
 from .interpreter.spec import ObjectRef, PlaceRef, TaskSpec
 from .navigation import astar
-from .perception import Detector
+from .perception import Detector, CONFUSABLE
 from .verifier import check_goal, check_spec_against_text, resolve_cells, verify_plan
 from .world import World
 
@@ -53,6 +53,7 @@ class AgentConfig:
     text_backcheck: bool = True
     ask_when_unsure_visual: bool = True  # ask the user when camera colour votes are split
     visual_min_share: float = 0.7        # below this share of votes for the asked colour we are "unsure"
+    close_looks: int = 4                 # when unsure: extra close-up looks before asking (0 = ask at once)
 
 
 @dataclass
@@ -64,6 +65,7 @@ class Metrics:
     capability_violations: int = 0       # e.g. tried to lift something too heavy
     path_len: int = 0
     rebinds: int = 0                     # target changed because of visual evidence
+    close_ups: int = 0                   # close-up looks started because the colour was unclear
     searches: int = 0
     repairs: int = 0
     interpretations: int = 0
@@ -760,9 +762,13 @@ class VerifyLeaf(Leaf):
         self.obj = obj
         self.t0 = 0
         self.looks = 0
+        self.need = 0
+        self.zoomed = False
 
     def start(self, ag: Agent):
-        self.t0, self.looks = ag.tick_no, 0
+        self.t0, self.looks, self.zoomed = ag.tick_no, 0, False
+        self.need = ag.cfg.verify_looks
+        ag.detector.focus = set()
         ag.last_verify_reason = ""
         if not ag.cfg.visual_verification:
             return Status.SUCCESS
@@ -770,8 +776,9 @@ class VerifyLeaf(Leaf):
 
     def update(self, ag: Agent) -> Status:
         self.looks += 1
-        if self.looks < ag.cfg.verify_looks:
+        if self.looks < self.need:
             return Status.RUNNING
+        ag.detector.focus = set()
         bel = ag.belief
         bo = bel.objects.get(self.obj)
         ref = ag.spec.target if ag.spec else None
@@ -797,6 +804,23 @@ class VerifyLeaf(Leaf):
                       and sum(o.votes.values()) >= 2 and share(o) >= 1 - ag.cfg.visual_min_share]
             unsure = ref is not None and ref.color and self.obj not in ag.confirmed_targets and \
                 ag.cfg.ask_when_unsure_visual and (share(bo) < ag.cfg.visual_min_share or rivals)
+            # A same-kind object whose colour is easily confused with the asked one (red/orange ...)
+            # is reason enough for a closer look, even if the first votes agreed.
+            twin = CONFUSABLE.get(ref.color) if ref and ref.color else None
+            look_alike = twin is not None and self.obj not in ag.confirmed_targets and any(
+                o.id != self.obj and o.category == ref.category and o.observed_color(min_votes=1) == twin
+                for o in seen)
+            if (unsure or look_alike) and not self.zoomed and ag.cfg.close_looks > 0:
+                cands = [bo] + rivals + [o for o in seen if look_alike and o.id != self.obj and o not in rivals
+                                         and o.category == ref.category and o.observed_color(min_votes=1) == twin]
+                ag.say("info", "Renkten emin değilim (" + ", ".join(f"{o.id} {dict(o.votes)}" for o in cands)
+                       + "); yaklaşıp yakından bakıyorum.")
+                for o in cands:
+                    o.votes.clear()
+                ag.detector.focus = {o.id for o in cands}
+                ag.metrics.close_ups += 1
+                self.zoomed, self.looks, self.need = True, 0, ag.cfg.close_looks
+                return Status.RUNNING
             if unsure:
                 cands = [bo] + rivals
                 ag.say("warn", "Kamerada renkten emin değilim: " + ", ".join(
@@ -806,6 +830,18 @@ class VerifyLeaf(Leaf):
             ag.say("check", f"Görsel doğrulama ✓ {self.obj} (renk oyları {dict(bo.votes)})")
             return Status.SUCCESS
         alts = [o for o in seen if fits(o) and o.id != self.obj]
+        if len(alts) == 1 and not self.zoomed and ag.cfg.close_looks > 0 and ref and ref.color in CONFUSABLE \
+                and bo is not None and bo.last_seen >= self.t0:
+            # Switching targets on a colour that the camera easily confuses: look closer first.
+            cands = [bo, alts[0]]
+            ag.say("info", "Kamera haritayla çelişiyor (" + ", ".join(f"{o.id} {dict(o.votes)}" for o in cands)
+                   + "); hedefi değiştirmeden önce yakından bakıyorum.")
+            for o in cands:
+                o.votes.clear()
+            ag.detector.focus = {o.id for o in cands}
+            ag.metrics.close_ups += 1
+            self.zoomed, self.looks, self.need = True, 0, ag.cfg.close_looks
+            return Status.RUNNING
         if len(alts) == 1:
             ag.rebind(self.obj, alts[0].id, "Görsel kanıt haritayla çelişiyor")
             self.obj = alts[0].id

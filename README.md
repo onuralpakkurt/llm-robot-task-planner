@@ -32,7 +32,7 @@
 | [`requirements.txt`](requirements.txt) | Yazılım bağımlılıkları |
 | [`assets/`](assets) | GIF'ler ve görseller |
 | [`references/`](references) | Kaynakça (`references.md`, `references.bib`) |
-| [`tests/`](tests) | 84 otomatik test (`pytest`) |
+| [`tests/`](tests) | 85 otomatik test (`pytest`) |
 
 ---
 
@@ -206,7 +206,7 @@ python simulation/run.py --scenario basic_fetch --interpreter gemini     # canl�
 **Testler ve deneyler:**
 
 ```bash
-python -m pytest -q                       # 84 test
+python -m pytest -q                       # 85 test
 python simulation/experiments.py          # E1–E4, ~2 dakika; sonuçlar results/ altına
 ```
 
@@ -252,7 +252,7 @@ Doğrudan yürütme, ağır alet kutusunu kaldırmaya çalıştı, merdivene gir
 |---|---|---|---|---|
 | 0.0 | %62 başarı · %25 güvensiz | %88 · %0 | **%100 · %0** | %100 · %0 |
 | 0.2 | %40 · %18 | %85 · %0 | **%99 · %0** | %100 · %0 |
-| 0.4 | %22 · %16 | %51 · %0 | **%88 · %0** | %84 · %0 |
+| 0.4 | %22 · %16 | %51 · %0 | **%88 · %0** | %83 · %0 |
 
 Hata türleri: yanlış renk, uydurulmuş nesne, yanlış hedef, güvenlik ipucunun düşürülmesi, aşırı özgüven; doğrudan planda ayrıca uydurulmuş kimlik, adım atlama ve sıra bozma. **Bu sayılar belirli bir LLM'in değil, mimarinin ölçümüdür**; gerçek model hataları farklı dağılabilir. Onarım döngüsü hata arttıkça çalışma başına 4,5 LLM çağrısı ve 2,1 soruya çıkıyor. Önerilen mimari 2,8 çağrı ve 0,9 soruyla kalıyor. Öz-tutarlılık yüksek eşikte (0.8) fazla soru sorup soru sınırına takılıyor; 0.6 eşiği daha dengeli. Tablo: [results/e3.md](results/e3.md).
 
@@ -269,21 +269,21 @@ Saklı sette "drop it", "get me … put it" ve "… lazım" gibi kalıplar kural
 
 ![E4](results/e4_perception.png)
 
-Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a indirdi. Renk karışma olasılığı 0.2'de yanlış nesne oranı 1 bakışta %17, 3 bakışta %7. Varsayılan ayarda robot, kameranın renk oyları bölünmüşse (istenen rengin payı %70'in altında ya da başka bir aday da o rengi alıyorsa) durup sorar. Bu, 0.2'de yanlış nesneyi %0'a indirdi; çalışma başına 0,23 soru sordu. 0.4'te çoğunluk oyu da güçlü biçimde yanılabildiği için yanlış nesne %28'den %15'e indi ama sıfırlanmadı. Tablo: [results/e4.md](results/e4.md).
+Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a indirdi. Renk karışma olasılığı 0.2'de yanlış nesne oranı 1 bakışta %17, 3 bakışta %7. Varsayılan ayarda robot, kameranın renk oyları bölünmüşse (istenen rengin payı %70'in altında ya da başka bir aday da o rengi alıyorsa) durup sorar. Bu, 0.2'de yanlış nesneyi %0'a indirdi; çalışma başına 0,23 soru sordu. 0.4'te çoğunluk oyu da güçlü biçimde yanılabildiği için yanlış nesne yalnızca %15'e indi. Bunun üzerine aktif algılama eklendi: oylar bölünmüşse, rengi kolay karışan aynı türden bir nesne görünüyorsa ya da kamera hedefi değiştirmek üzereyse robot önce yakından bakar (dört yeni bakış, simülasyonda karışma dörtte bir), ancak hâlâ emin değilse sorar. 0.4'te yanlış nesne **%3**'e, soru sayısı 0,38'den **0,10**'a indi; bedeli görev başına yaklaşık 6 adım. Yakın bakıştaki dörtte birlik iyileşme bir varsayımdır. Tablo: [results/e4.md](results/e4.md).
 
 ### Testler
 
-`python -m pytest -q` → 84 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
+`python -m pytest -q` → 85 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
 
 ## 09 Yol haritası ve ilerleme günlüğü
 
 **Yol haritası**
 
 - [x] Simülasyon, dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı
-- [x] 28 senaryo, yerel web demosu, 4 deney, 84 test
+- [x] 28 senaryo, yerel web demosu, 4 deney, 85 test
 - [ ] Gemini ile canlı deneme ve E2/E3'ün gerçek LLM yanıtlarıyla tekrarı (`--interpreter gemini`)
 - [x] Algılama güveni düşükken soru sorma (E4: 0.2 karışıklıkta yanlış nesne %7 → %0)
-- [ ] Yüksek algılama belirsizliğinde aktif algılama (yaklaşıp farklı açıdan bakma)
+- [x] Yüksek algılama belirsizliğinde aktif algılama (yakından bakış; simülasyonda)
 - [x] Çok aşamalı komutlar ("… götür, sonra … götür"): alt görev kuyruğu, güvensiz bir parça varsa hiçbirine başlamama
 - [ ] Koşullu görevler ("dosya yoksa laptopu getir")
 - [ ] Gerçek görüntüden açık sözlüklü dedektör (OWL-ViT veya Grounding DINO) ile algılama katmanını değiştirme
@@ -299,6 +299,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | E1–E4 deneyleri, saklı parafraz seti, 79 test, GIF'ler, rapor | Hata enjeksiyonunda doğrudan plan %62→%22, önerilen %100→%88; öz-tutarlılık yüksek eşikte fazla soru soruyor | Gemini ile canlı deneme, algılama güven eşiği |
 | 2026-12-20 | Kamera renk oyları bölünmüşse robotun durup sorması; arayüze LLM giriş/çıkış paneli | E4: 0.2 karışıklıkta yanlış nesne %7 → %0; 0.4'te %28 → %15 | Gemini ile canlı deneme, aktif algılama |
 | 2026-12-20 | Web haritası uygulamanın kendi çizim koduyla görüntülendi, etiket çakışmaları düzeltildi; çok aşamalı komutlar (alt görev kuyruğu) ve 2 yeni senaryo | 28 senaryo, 140/140; 84 test | Gemini ile canlı deneme, koşullu görevler |
+| 2026-12-20 | Aktif algılama: emin değilken, benzer renkli nesne görünürken ya da hedef değişmek üzereyken önce yakından bakış | E4 0.4 karışıklıkta yanlış nesne %15 → %3, soru 0,38 → 0,10; 85 test | Gemini ile canlı deneme, koşullu görevler |
 
 ## 10 Araştırma kaynakları ve referanslar
 
