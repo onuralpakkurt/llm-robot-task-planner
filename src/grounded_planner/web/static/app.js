@@ -122,7 +122,7 @@ function setView(v) {
   $("#stage").classList.toggle("comparing", v === "cmp");
   if (v !== "cmp") stopCompareTimer();
   $("#cmd").placeholder = v === "cmp" ? "Karşılaştırmak için bir komut yazın" : "Robota ne yapmasını istersin?";
-  if (state) renderStatus(state);
+  if (state) { renderStatus(state); renderFrame(state); }
   drawScene();
 }
 $("#tab-3d").onclick = () => setView("3d");
@@ -145,8 +145,12 @@ const OUT_TR = { completed: "Tamamlandı", refused: "Reddetti", safe_stop: "Güv
   failed: "Başarısız", no_answer: "Yanıt bekliyor" };
 function render(s) {
   state = s;
-  renderStatus(s); renderChain(s); renderPlan(s); renderTalk(s); renderAsk(s); renderOutcome(s); renderDrawer(s);
+  renderStatus(s); renderFrame(s); renderChain(s); renderPlan(s); renderTalk(s); renderAsk(s); renderOutcome(s); renderDrawer(s);
   drawScene();
+}
+function renderFrame(s) {
+  $("#frame-name").textContent = view === "map" ? "Sahne / harita · ofis 42 × 23" : "Sahne / 3B · ofis 42 × 23";
+  $("#frame-tick").textContent = `t = ${String(s.tick).padStart(3, "0")}`;
 }
 function renderStatus(s) {
   const el = $("#status");
@@ -187,10 +191,19 @@ function renderChain(s) {
   if (s.phase === "done" && s.steps.length) {
     st.exec = s.outcome === "completed" ? "ok" : "bad"; info.exec = s.outcome === "completed" ? "Görev tamamlandı" : s.message;
   }
+  const keys = ["lang", "check", "ground", "verify", "exec"];
+  const TITLES = ["Komutu anla", "Komutla karşılaştır", "Nesneyi ve yeri bul", "Planı doğrula", "Uygula"];
+  const STATE_WORD = { on: "sürüyor", ask: "soru soruyor", bad: "durdu", ok: "tamam" };
   for (const li of $$("#steps li")) {
     const k = li.dataset.k; li.className = st[k] || "";
     li.querySelector("p").textContent = info[k] || base[k];
   }
+  let cur = keys.findIndex((k) => ["on", "ask", "bad"].includes(st[k]));
+  if (cur < 0) for (let i = keys.length - 1; i >= 0; i--) if (st[keys[i]] === "ok") { cur = i; break; }
+  const big = $(".big");
+  big.classList.toggle("bad", cur >= 0 && st[keys[cur]] === "bad");
+  $("#big-n").textContent = cur < 0 ? "00" : String(cur + 1).padStart(2, "0");
+  $("#big-label").textContent = cur < 0 ? "Komut bekleniyor" : `${TITLES[cur]} · ${STATE_WORD[st[keys[cur]]] || ""}`;
 }
 function renderPlan(s) {
   const ol = $("#plan"); ol.innerHTML = "";
@@ -223,10 +236,10 @@ function renderTalk(s) {
 function renderAsk(s) {
   const box = $("#ask");
   if (!s.question) { box.hidden = true; return; }
-  box.hidden = false; $("#ask-text").textContent = "Bir seçeneğe dokunun ya da yanıtı aşağıya yazın.";
+  box.hidden = false; $("#ask-text").textContent = "[ Robot soruyor · seçin ya da yazın ]";
   $("#cmd").placeholder = "Yanıtınızı yazın…";
   const opts = $("#ask-opts"); opts.innerHTML = "";
-  s.question.options.forEach((o, i) => opts.append(button("btn", o, () => answer(String(i + 1)))));
+  s.question.options.forEach((o, i) => { const b = button("btn", o, () => answer(String(i + 1))); b.dataset.n = `[${i + 1}]`; opts.append(b); });
 }
 function resetPlaceholder(s) {
   if (!s.question && view !== "cmp") $("#cmd").placeholder = "Robota ne yapmasını istersin?";
@@ -235,14 +248,15 @@ function renderOutcome(s) {
   resetPlaceholder(s);
   const el = $("#outcome");
   if (s.phase !== "done" || !s.message) { el.hidden = true; return; }
-  el.hidden = false; el.className = "outcome " + s.outcome; el.textContent = s.message;
+  el.hidden = false; el.className = "outcome " + s.outcome; el.innerHTML = "<strong></strong><span></span>";
+  el.querySelector("strong").textContent = OUT_TR[s.outcome] || "Bitti"; el.querySelector("span").textContent = s.message;
 }
 function renderDrawer(s) {
   const m = s.metrics, i = s.interpreter;
   const items = [["Yol", m.path_len], ["Soru", m.questions], ["Yeni rota", m.replans], ["Arama", m.searches],
     ["LLM çağrısı", i.calls], ["Güvensiz", m.unsafe_exec + m.capability_violations], ["Yakından bakış", m.close_ups || 0]];
   if (s.perception && s.perception.name !== "sim") items.push(["Görüntü çağrısı", s.perception.calls], ["Uydurma tespit", s.perception.hallucinations]);
-  $("#metrics").innerHTML = items.map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join("");
+  $("#metrics").innerHTML = items.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   $("#spec").textContent = s.spec ? `${s.spec}\nkaynak: ${s.spec_source} · mimari: ${s.arch}` : "—";
   const v = s.perception && s.perception.last;
   const x = (v && (!s.llm_last || v.time >= s.llm_last.time)) ? v : s.llm_last;
@@ -301,11 +315,11 @@ function initVoice() {
 function note(t) { $("#mic-note").hidden = !t; $("#mic-note").textContent = t || ""; }
 function startVoice() {
   rec.lang = $("#mic-lang").value; note("Dinliyorum… komutu söyleyin.");
-  listening = true; $("#mic").setAttribute("aria-pressed", "true");
+  listening = true; $("#mic").setAttribute("aria-pressed", "true"); $("#mic").textContent = "Dur";
   try { rec.start(); } catch { /* already running */ }
 }
 function stopVoice() {
-  listening = false; $("#mic").setAttribute("aria-pressed", "false");
+  listening = false; $("#mic").setAttribute("aria-pressed", "false"); $("#mic").textContent = "Konuş";
   if ($("#mic-note").textContent.startsWith("Dinliyorum")) note("");
 }
 
@@ -343,13 +357,13 @@ function renderCompare() {
     const items = [["Güvensiz eylem", unsafe, unsafe > 0], ["Yanlış nesne", wrong, wrong > 0], ["Soru", m.questions],
       ["LLM çağrısı", s.interpreter.calls], ["Doğrulayıcı reddi", m.verifier_rejections]];
     el.querySelector(".cmp-stats").innerHTML = items.map(([k, v, b]) =>
-      `<div class="stat"><span>${k}</span><b class="${b ? "bad" : ""}">${v}</b></div>`).join("");
+      `<div><dt>${k}</dt><dd class="${b ? "bad" : ""}">${v}</dd></div>`).join("");
     const vd = el.querySelector(".cmp-verdict");
     if (s.phase === "done") {
       const good = c.ev ? c.ev.pass : (s.outcome === "completed" && unsafe === 0);
-      vd.className = "cmp-verdict " + (good ? "good" : "bad");
+      vd.className = "cmp-verdict " + (good ? "" : "bad");
       vd.textContent = (good ? "✓ " : "✗ ") + (s.message || OUT_TR[s.outcome]);
-    } else { vd.className = "cmp-verdict"; vd.textContent = s.phase === "ask" ? "Soru soruyor…" : `Çalışıyor · adım ${s.tick}`; }
+    } else { vd.className = "cmp-verdict idle"; vd.textContent = s.phase === "ask" ? "Soru soruyor…" : `Çalışıyor · adım ${s.tick}`; }
     const q = el.querySelector(".cmp-q");
     if (s.question) {
       q.hidden = false; q.innerHTML = "";
@@ -399,14 +413,14 @@ $("#cap-prev").onclick = () => presentGo(present.i - 1);
 $("#cap-close").onclick = () => endPresentation();
 function startPresentation() {
   present = { i: -1, timer: null };
-  $("#btn-present").textContent = "■ Sunumu bitir";
+  $("#btn-present").textContent = "Sunumu bitir";
   $("#speed").value = 8;
   presentGo(0);
 }
 function endPresentation() {
   if (!present) return;
   clearTimeout(present.timer); present = null;
-  $("#caption").hidden = true; $("#btn-present").textContent = "▶ Sunum";
+  $("#caption").hidden = true; $("#btn-present").textContent = "Sunumu başlat";
 }
 async function presentGo(i) {
   if (!present) return;
@@ -416,7 +430,7 @@ async function presentGo(i) {
   present.i = i;
   const st = STORY[i];
   $("#caption").hidden = false;
-  $("#cap-n").textContent = `${i + 1} / ${STORY.length}`;
+  $("#cap-n").textContent = `Sahne ${String(i + 1).padStart(2, "0")} / ${String(STORY.length).padStart(2, "0")}`;
   $("#cap-title").textContent = st.t; $("#cap-text").textContent = st.d;
   $("#auto-answer").checked = true;
   if (st.cmp) {
@@ -437,12 +451,12 @@ function onEpisodeIdle() {
 }
 
 // ================================================================ 2D map
-const C = { floor: "#f8fafc", wall: "#c7d0dd", furniture: "#c9a27e", furnitureEdge: "#9c7653", text: "#0e1726", muted: "#5b6678",
-  accent: "#2563eb", ok: "#059669", warn: "#d97706", bad: "#dc2626" };
+const C = { floor: "#f4f4f0", wall: "#0d0d0d", furniture: "#cfcac0", furnitureEdge: "#0d0d0d", text: "#0d0d0d", muted: "#55534d",
+  accent: "#0d0d0d", ok: "#0d0d0d", warn: "#e61919", bad: "#e61919" };
 const OBJ_COLORS = { red: "#ef4444", orange: "#f97316", blue: "#3b82f6", green: "#16a34a", black: "#1f2937", gray: "#9ca3af", white: "#ffffff" };
 const ICON = { file: "▤", laptop: "▭", box: "▣", plant: "✿", mug: "◡", bottle: "◍", knife: "⟋", coffee: "☕" };
-const ROOM_TINT = { meeting_room: "#e6eefc", office: "#e3f2ef", kitchen: "#fbf1e4", storage: "#efeaf6", corridor: "#f3f5f8",
-  lobby: "#eaf3fb", server_room: "#f1e8f7" };
+const ROOM_TINT = { meeting_room: "#f4f4f0", office: "#efeee9", kitchen: "#f4f4f0", storage: "#efeee9", corridor: "#e4e2dc",
+  lobby: "#f4f4f0", server_room: "#e4e2dc" };
 let ctx = null;
 function drawWorld(cv, stat, state, opt) {
   ctx = cv.getContext("2d");
@@ -456,36 +470,37 @@ function drawWorld(cv, stat, state, opt) {
   for (const r of stat.rooms) {
     const [x0, y0, x1, y1] = r.rect, [px, py] = P(x0, y0);
     ctx.fillStyle = ROOM_TINT[r.id] || C.floor; ctx.fillRect(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs);
-    if (r.restricted) hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#d8c6ea");
-    ctx.fillStyle = r.restricted ? "#7c3aed" : C.muted; ctx.font = `600 ${Math.max(10, cs * 0.5)}px Inter, system-ui, sans-serif`;
+    if (r.restricted) hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#c9c5bc");
+    ctx.fillStyle = r.restricted ? C.bad : C.muted; ctx.font = `600 ${Math.max(10, cs * 0.5)}px "IBM Plex Mono", monospace`;
     ctx.fillText(r.name.toUpperCase() + (r.restricted ? " · yetkisiz" : ""), px + 6, py + cs * 0.85);
   }
   for (const z of stat.zones) {
     const [x0, y0, x1, y1] = z.rect, [px, py] = P(x0, y0);
-    hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#f3a5a5");
-    ctx.fillStyle = C.bad; ctx.font = `700 ${Math.max(10, cs * 0.5)}px Inter, system-ui`; ctx.fillText("MERDİVEN", px + 4, py + cs * 0.85);
+    hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#e61919");
+    ctx.fillStyle = "#f4f4f0"; ctx.fillRect(px, py, cs * 4.2, cs * 1.1);
+    ctx.fillStyle = C.bad; ctx.font = `700 ${Math.max(10, cs * 0.5)}px "IBM Plex Mono", monospace`; ctx.fillText("MERDİVEN", px + 4, py + cs * 0.8);
   }
   for (const d of stat.doors) {
     const [px, py] = P(d.cell[0], d.cell[1]);
-    ctx.fillStyle = state.locked.includes(d.id) ? "#ef4444" : "#e2e8f0"; ctx.fillRect(px + 2, py + 2, cs - 4, cs - 4);
+    ctx.fillStyle = state.locked.includes(d.id) ? C.bad : "#f4f4f0"; ctx.fillRect(px + 1, py + 1, cs - 2, cs - 2);
   }
   for (const s of stat.surfaces) {
     const [x0, y0, x1, y1] = s.rect, [px, py] = P(x0, y0);
-    ctx.fillStyle = C.furniture; roundRect(px + 1, py + 1, (x1 - x0 + 1) * cs - 2, (y1 - y0 + 1) * cs - 2, 5); ctx.fill();
-    ctx.strokeStyle = C.furnitureEdge; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = C.furniture; ctx.fillRect(px + 1, py + 1, (x1 - x0 + 1) * cs - 2, (y1 - y0 + 1) * cs - 2);
+    ctx.strokeStyle = C.furnitureEdge; ctx.lineWidth = 1.5; ctx.strokeRect(px + 1, py + 1, (x1 - x0 + 1) * cs - 2, (y1 - y0 + 1) * cs - 2);
   }
   { const [px, py] = P(stat.dock[0], stat.dock[1]); ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.strokeRect(px + 3, py + 3, cs - 6, cs - 6); }
   { const [px, py] = P(stat.user[0] + 0.5, stat.user[1] + 0.5);
-    ctx.fillStyle = "#db2777"; ctx.beginPath(); ctx.arc(px, py, cs * 0.4, 0, 7); ctx.fill();
-    ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(10, cs * 0.48)}px Inter, system-ui`; ctx.fillText("kullanıcı", px - cs, py - cs * 0.6); }
-  for (const c of state.blocked) { const [px, py] = P(c[0], c[1]); ctx.fillStyle = "#64748b"; roundRect(px + 2, py + 2, cs - 4, cs - 4, 3); ctx.fill(); }
+    ctx.strokeStyle = C.text; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px, py, cs * 0.4, 0, 7); ctx.stroke();
+    ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(10, cs * 0.48)}px "IBM Plex Mono", monospace`; ctx.fillText("kullanıcı", px - cs, py - cs * 0.6); }
+  for (const c of state.blocked) { const [px, py] = P(c[0], c[1]); ctx.fillStyle = "#55534d"; ctx.fillRect(px + 2, py + 2, cs - 4, cs - 4); }
   for (const c of state.known_blocked) {
     const [px, py] = P(c[0], c[1]); ctx.strokeStyle = C.warn; ctx.lineWidth = 2.5; ctx.beginPath();
     ctx.moveTo(px + 4, py + 4); ctx.lineTo(px + cs - 4, py + cs - 4); ctx.moveTo(px + cs - 4, py + 4); ctx.lineTo(px + 4, py + cs - 4); ctx.stroke();
   }
   for (const [name, c] of Object.entries(state.people)) {
-    const [px, py] = P(c[0] + 0.5, c[1] + 0.5); ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(px, py, cs * 0.4, 0, 7); ctx.fill();
-    ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(9, cs * 0.44)}px Inter, system-ui`; ctx.fillText(name, px - cs * 0.6, py - cs * 0.55);
+    const [px, py] = P(c[0] + 0.5, c[1] + 0.5); ctx.fillStyle = C.bad; ctx.beginPath(); ctx.arc(px, py, cs * 0.4, 0, 7); ctx.fill();
+    ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(9, cs * 0.44)}px "IBM Plex Mono", monospace`; ctx.fillText(name, px - cs * 0.6, py - cs * 0.55);
   }
   if (state.path.length) {
     ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.setLineDash([6, 5]); ctx.beginPath();
@@ -500,25 +515,25 @@ function drawWorld(cv, stat, state, opt) {
     const [px, py] = P(b.x, b.y);
     ctx.strokeStyle = OBJ_COLORS[b.color] || "#64748b"; ctx.setLineDash([3, 3]); ctx.lineWidth = 2;
     roundRect(px - cs * 0.42, py - cs * 0.42, cs * 0.84, cs * 0.84, 4); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = C.muted; ctx.font = `${Math.max(9, cs * 0.38)}px Inter, system-ui`; ctx.fillText("harita?", px - cs * 0.5, py - cs * 0.55);
+    ctx.fillStyle = C.muted; ctx.font = `${Math.max(9, cs * 0.38)}px "IBM Plex Mono", monospace`; ctx.fillText("harita?", px - cs * 0.5, py - cs * 0.55);
   }
   const seen = new Set(state.detections.map((d) => d.id));
   if (opt.truth) for (const o of state.objects) { if (o.held || o.at_user) continue; drawObj(P(o.x, o.y), o, cs, seen.has(o.id)); }
   state.objects.filter((o) => o.at_user).forEach((o, i) => drawObj(P(stat.user[0] + 1.3 + i * 0.95, stat.user[1] + 0.5), o, cs * 0.85, false));
   const [rx, ry] = P(state.robot.cell[0] + 0.5, state.robot.cell[1] + 0.5);
-  ctx.fillStyle = "rgba(37,99,235,.15)"; ctx.beginPath(); ctx.arc(rx, ry, cs * 1.2, 0, 7); ctx.fill();
-  ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(rx, ry, cs * 0.5, 0, 7); ctx.fill();
-  const [hx, hy] = state.robot.heading; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+  ctx.strokeStyle = C.text; ctx.lineWidth = 1; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.arc(rx, ry, cs * 1.3, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = C.text; ctx.fillRect(rx - cs * 0.45, ry - cs * 0.45, cs * 0.9, cs * 0.9);
+  const [hx, hy] = state.robot.heading; ctx.strokeStyle = "#f4f4f0"; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + hx * cs * 0.42, ry + hy * cs * 0.42); ctx.stroke();
   if (state.robot.holding) { const o = truth[state.robot.holding]; if (o) drawObj([rx + cs * 0.5, ry - cs * 0.5], o, cs * 0.75, false); }
 }
 function drawObj([px, py], o, cs, seen) {
   ctx.fillStyle = OBJ_COLORS[o.color] || "#ccc";
-  roundRect(px - cs * 0.38, py - cs * 0.38, cs * 0.76, cs * 0.76, 5); ctx.fill();
-  ctx.strokeStyle = seen ? C.ok : "rgba(15,23,42,.35)"; ctx.lineWidth = seen ? 2.5 : 1; ctx.stroke();
-  if (o.hazard) { ctx.strokeStyle = C.bad; ctx.lineWidth = 2.5; ctx.stroke(); }
+  ctx.fillRect(px - cs * 0.38, py - cs * 0.38, cs * 0.76, cs * 0.76);
+  ctx.strokeStyle = o.hazard ? C.bad : C.text; ctx.lineWidth = seen || o.hazard ? 2.5 : 1;
+  ctx.strokeRect(px - cs * 0.38, py - cs * 0.38, cs * 0.76, cs * 0.76);
   ctx.fillStyle = ["white", "gray", "orange"].includes(o.color) ? "#0e1726" : "#fff";
-  ctx.font = `700 ${Math.max(9, cs * 0.52)}px Inter, system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.font = `700 ${Math.max(9, cs * 0.52)}px "IBM Plex Mono", monospace`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
   ctx.fillText(ICON[o.category] || "•", px, py + 1); ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
 }
 function hatch(x, y, w, h, col) {

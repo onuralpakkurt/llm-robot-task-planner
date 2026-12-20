@@ -10,8 +10,10 @@ import { CSS2DRenderer, CSS2DObject } from "/vendor/three/CSS2DRenderer.js";
 import { RoomEnvironment } from "/vendor/three/RoomEnvironment.js";
 
 const OBJ = { red: 0xef4444, orange: 0xf97316, blue: 0x3b82f6, green: 0x16a34a, black: 0x27272a, gray: 0x9ca3af, white: 0xf8fafc };
-const ROOM = { meeting_room: 0xdce7fb, office: 0xd8efe9, kitchen: 0xf8ead6, storage: 0xe7e0f3, corridor: 0xeef1f6,
-  lobby: 0xdfedf9, server_room: 0xeadcf4 };
+// print palette: paper floors in two tones, ink walls, red only where it is dangerous
+const ROOM = { meeting_room: 0xf4f4f0, office: 0xefeee9, kitchen: 0xf4f4f0, storage: 0xefeee9, corridor: 0xe2dfd8,
+  lobby: 0xf4f4f0, server_room: 0xd9d5cd };
+const INK = 0x151515, RED = 0xe61919;
 const TR_COLOR = { red: "kırmızı", orange: "turuncu", blue: "mavi", green: "yeşil", black: "siyah", gray: "gri", white: "beyaz" };
 const STATE_TR = { deliberate: "düşünüyor", ask: "soru soruyor", wait: "bekliyor" };
 
@@ -81,7 +83,7 @@ function objectModel(o) {
     default: add(new THREE.SphereGeometry(0.18, 18, 14), mat(c), 0, 0.18);
   }
   if (o.hazard) {
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.36, 36), new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide }));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.36, 36), new THREE.MeshBasicMaterial({ color: RED, side: THREE.DoubleSide }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; g.add(ring);
   }
   return shadowed(g);
@@ -89,13 +91,13 @@ function objectModel(o) {
 
 function furniture(s) {
   const [x0, y0, x1, y1] = s.rect, w = x1 - x0 + 1, d = y1 - y0 + 1, h = Math.min(1.8, s.height);
-  const g = new THREE.Group(), wood = mat(0xc69a6d, { roughness: 0.75 }), dark = mat(0x8b6440);
+  const g = new THREE.Group(), wood = mat(0xd6d1c6, { roughness: 0.8 }), dark = mat(INK);
   if (s.category === "shelf") {
     for (const y of [0.05, h * 0.5, h]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, 0.06, d - 0.15), wood); b.position.y = y; g.add(b); }
     for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, d - 0.15), dark); p.position.set(sx * (w / 2 - 0.08), h / 2, 0); g.add(p); }
   } else if (s.category === "counter") {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, h - 0.05, d - 0.08), mat(0xe5e7eb)); b.position.y = (h - 0.05) / 2; g.add(b);
-    const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, d), mat(0x9ca3af, { roughness: 0.35 })); top.position.y = h - 0.03; g.add(top);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, h - 0.05, d - 0.08), mat(0xd6d1c6)); b.position.y = (h - 0.05) / 2; g.add(b);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, d), mat(INK, { roughness: 0.4 })); top.position.y = h - 0.03; g.add(top);
   } else {
     const top = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, 0.07, d - 0.06), wood); top.position.y = h - 0.035; g.add(top);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
@@ -109,13 +111,13 @@ function furniture(s) {
 
 function robotModel() {
   const g = new THREE.Group();
-  const shell = mat(0xf8fafc, { roughness: 0.35, metalness: 0.1 }), blue = mat(0x2563eb, { roughness: 0.4 }), dark = mat(0x1f2937);
+  const shell = mat(0xf4f4f0, { roughness: 0.4, metalness: 0.05 }), blue = mat(INK, { roughness: 0.5 }), dark = mat(0x0a0a0a);
   const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.22, 40), blue); base.position.y = 0.16; g.add(base);
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 0.5, 40), shell); body.position.y = 0.52; g.add(body);
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2), shell); head.position.y = 0.77; g.add(head);
   const visor = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.3), dark); visor.position.set(0.21, 0.86, 0); g.add(visor);
   for (const z of [-0.07, 0.07]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8), new THREE.MeshBasicMaterial({ color: RED }));
     eye.position.set(0.245, 0.87, z); g.add(eye);
   }
   for (const z of [-0.4, 0.4]) {
@@ -124,7 +126,7 @@ function robotModel() {
   }
   const arm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.08), blue); arm.position.set(0.32, 0.62, 0); g.add(arm);
   const slot = new THREE.Group(); slot.position.set(0.5, 0.66, 0); g.add(slot);
-  const halo = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.62, 48), new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.35 }));
+  const halo = new THREE.Mesh(new THREE.RingGeometry(0.56, 0.6, 48), new THREE.MeshBasicMaterial({ color: INK }));
   halo.rotation.x = -Math.PI / 2; halo.position.y = 0.01; g.add(halo);
   shadowed(g);
   return { g, slot };
@@ -156,54 +158,58 @@ function build(st) {
   clearScene();
   stat = st;
   scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xe9edf4);
+  scene.background = new THREE.Color(0xeae8e3);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.35;
   const W = st.width, H = st.height;
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d0dd, 0.7); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4cb, 0.9); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xfffaf0, 1.9);
   sun.position.set(W * 0.35, 30, H * 0.15); sun.target.position.set(W / 2, 0, H / 2);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
   Object.assign(sun.shadow.camera, { left: -W * 0.65, right: W * 0.65, top: H * 0.9, bottom: -H * 0.9, near: 1, far: 80 });
   scene.add(sun, sun.target);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(W + 30, H + 30), mat(0xdfe4ec, { roughness: 1 }));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(W + 30, H + 30), mat(0xe2dfd8, { roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, -0.01, H / 2); ground.receiveShadow = true; scene.add(ground);
   for (const r of st.rooms) {
     const [x0, y0, x1, y1] = r.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(ROOM[r.id] ?? 0xeef1f6, { roughness: 0.95 }));
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(ROOM[r.id] ?? 0xf4f4f0, { roughness: 0.95 }));
     p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.002, y0 + h / 2); p.receiveShadow = true; scene.add(p);
-    const l = label(r.name + (r.restricted ? " · yetkisiz" : ""), "room" + (r.restricted ? " restricted" : ""));
-    l.position.set(x0 + w / 2, 0.05, y0 + 0.75); scene.add(l);
+    const l = label(r.name, "room" + (r.restricted ? " restricted" : ""));
+    l.center.set(0, 0.5); l.position.set(x0 + 0.35, 0.05, y0 + 0.75); scene.add(l);
+    if (r.restricted) {
+      const t = label("[ yetkisiz ]", "room restricted tag");
+      t.center.set(0, 0.5); t.position.set(x0 + 0.35, 0.05, y0 + 1.9); scene.add(t);
+    }
   }
   const walls = [];
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (st.grid[y][x] === 1) walls.push([x, y]);
-  const wm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.6, 1), mat(0xf1f4f9, { roughness: 0.9 }), walls.length);
+  const wm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.4, 1), mat(INK, { roughness: 0.85 }), walls.length);
   const mtx = new THREE.Matrix4();
-  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.3, y + 0.5); wm.setMatrixAt(i, mtx); });
+  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.2, y + 0.5); wm.setMatrixAt(i, mtx); });
   wm.castShadow = true; wm.receiveShadow = true; scene.add(wm);
-  const wallTop = new THREE.InstancedMesh(new THREE.BoxGeometry(1.001, 0.04, 1.001), mat(0xb6c0cf), walls.length);
-  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.62, y + 0.5); wallTop.setMatrixAt(i, mtx); });
+  const wallTop = new THREE.InstancedMesh(new THREE.BoxGeometry(1.001, 0.04, 1.001), mat(0x2a2a2a), walls.length);
+  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.42, y + 0.5); wallTop.setMatrixAt(i, mtx); });
   scene.add(wallTop);
   for (const z of st.zones) {
     const [x0, y0, x1, y1] = z.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.28 }));
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: RED }));
     p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.01, y0 + h / 2); scene.add(p);
     for (let k = 0; k < 4; k++) {   // a few steps
-      const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, h / 4), mat(0xfca5a5));
+      const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, h / 4), mat(k % 2 ? 0xf4f4f0 : RED));
       s.position.set(x0 + w / 2, 0.06 + k * 0.12, y0 + h / 8 + k * h / 4); s.castShadow = true; scene.add(s);
     }
-    const l = label("Merdiven · girilmez", "zone"); l.position.set(x0 + w / 2, 1.0, y0 + h / 2); scene.add(l);
+    const l = label("Merdiven · girilmez", "zone"); l.center.set(1, 0.5); l.position.set(x1 + 1, 0.9, y1 + 1.3); scene.add(l);
   }
   for (const s of st.surfaces) scene.add(furniture(s));
   for (const d of st.doors) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.9, 0.96), mat(0xef4444, { transparent: true, opacity: 0.75 }));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.9, 0.96), mat(RED));
     m.position.set(d.cell[0] + 0.5, 0.45, d.cell[1] + 0.5); m.visible = false; scene.add(m); dyn.doors.set(d.id, m);
   }
-  const dock = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.46, 40), new THREE.MeshBasicMaterial({ color: 0x2563eb }));
+  const dock = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.46, 4, 1, Math.PI / 4), new THREE.MeshBasicMaterial({ color: INK }));
   dock.rotation.x = -Math.PI / 2; dock.position.set(st.dock[0] + 0.5, 0.012, st.dock[1] + 0.5); scene.add(dock);
-  const user = person(0xdb2777, "kullanıcı"); user.position.set(st.user[0] + 0.5, 0, st.user[1] + 0.5); scene.add(user);
+  const user = person(0x3d3b36, "kullanıcı"); user.position.set(st.user[0] + 0.5, 0, st.user[1] + 0.5); scene.add(user);
   const r = robotModel(); robot = r.g; holdSlot = r.slot; scene.add(robot);
   robotLabel = label("", "robot"); robotLabel.position.y = 1.35; robot.add(robotLabel);
   built = true;
@@ -239,7 +245,7 @@ function update(state) {
     if (t && Math.abs(t.x - b.x) < 0.01 && Math.abs(t.y - b.y) < 0.01 && t.color === b.color) continue;
     const g = new THREE.Group();
     const box = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.4, 0.62),
-      new THREE.MeshBasicMaterial({ color: OBJ[b.color] ?? 0x64748b, wireframe: true, transparent: true, opacity: 0.8 }));
+      new THREE.MeshBasicMaterial({ color: OBJ[b.color] ?? INK, wireframe: true }));
     box.position.y = 0.2; g.add(box);
     const l = label(`haritada: ${TR_COLOR[b.color] || b.color}`, "ghost"); l.position.y = 0.75; g.add(l);
     g.position.set(b.x, surfaceTop(b.x, b.y), b.y); scene.add(g); dyn.ghosts.push(g);
@@ -267,13 +273,13 @@ function update(state) {
   for (const [id, m] of dyn.doors) m.visible = state.locked.includes(id);
   for (const b of dyn.blocked) b.removeFromParent();
   dyn.blocked = state.blocked.map(([x, y]) => {
-    const m = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.7, 0.85), mat(0x94a3b8)));
+    const m = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.7, 0.85), mat(0x8c8980)));
     m.position.set(x + 0.5, 0.35, y + 0.5); scene.add(m); return m;
   });
   const names = new Set(Object.keys(state.people));
   for (const [n, c] of Object.entries(state.people)) {
     let p = dyn.people.get(n);
-    if (!p) { p = person(0xf59e0b, n); scene.add(p); dyn.people.set(n, p); }
+    if (!p) { p = person(RED, n); scene.add(p); dyn.people.set(n, p); }
     p.position.set(c[0] + 0.5, 0, c[1] + 0.5);
   }
   for (const [n, p] of dyn.people) if (!names.has(n)) { p.traverse((c) => c.isCSS2DObject && c.element.remove()); p.removeFromParent(); dyn.people.delete(n); }
@@ -282,8 +288,8 @@ function update(state) {
   if (state.path.length) {
     const pts = [[rx, ry], ...state.path].map(([x, y]) => new THREE.Vector3(x + 0.5, 0.05, y + 0.5));
     const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.1);
-    dyn.path = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(8, pts.length * 4), 0.06, 8, false),
-      new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.7 }));
+    dyn.path = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(8, pts.length * 4), 0.045, 6, false),
+      new THREE.MeshBasicMaterial({ color: INK }));
     scene.add(dyn.path);
   }
 }
@@ -322,8 +328,13 @@ function frame() {
 }
 
 function overview() {
-  camera.position.set(stat.width * 0.5, stat.width * 0.82, stat.height * 0.5 + stat.width * 0.58);
-  controls.target.set(stat.width / 2, 0, stat.height / 2);
+  // fit the whole floor into the frame, whatever its shape
+  const W = stat.width, H = stat.height, vf = THREE.MathUtils.degToRad(camera.fov);
+  const hf = 2 * Math.atan(Math.tan(vf / 2) * camera.aspect);
+  const d = Math.max((W / 2 + 0.5) / Math.tan(hf / 2), (H / 2 + 2.5) / Math.tan(vf / 2)) * 1.02;
+  const dir = new THREE.Vector3(0, 0.8, 0.6).normalize();
+  controls.target.set(W / 2, 0, H / 2 + 0.5);
+  camera.position.copy(controls.target).addScaledVector(dir, d);
 }
 
 window.View3D = {
@@ -335,7 +346,7 @@ window.View3D = {
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
       renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+      renderer.toneMapping = THREE.NeutralToneMapping; renderer.toneMappingExposure = 1.0;
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       container.append(renderer.domElement);
       labels = new CSS2DRenderer();
@@ -349,9 +360,9 @@ window.View3D = {
       frame();
     }
     if (!built || stat !== st) {
-      built = false; build(st); overview(); lastFollow = false;
+      built = false; build(st); resize(); overview(); lastFollow = false;
     }
-    if (followWas && !opts.follow) { overview(); }
+    if (followWas && !opts.follow) { resize(); overview(); }
     if (!opts.follow) lastFollow = false;
     resize(); update(state);
   },

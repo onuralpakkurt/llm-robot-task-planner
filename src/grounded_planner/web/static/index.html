@@ -3,50 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Servis Robotu · Doğal Dille Görev Planlama</title>
+  <title>G16 · Servis Robotu · Doğal Dille Görev Planlama</title>
+  <meta name="description" content="Doğal dil komutunu sahaya bağlanmış, doğrulanmış robot eylemlerine çeviren servis robotu demosu.">
+  <link rel="stylesheet" href="/vendor/fonts/fonts.css">
   <link rel="stylesheet" href="/app.css">
   <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js" } }</script>
 </head>
 <body>
 <header class="bar">
-  <div class="brand">
-    <span class="mark" aria-hidden="true"></span>
-    <div>
-      <h1>Servis Robotu</h1>
-      <p>Doğal dille görev planlama · G16</p>
-    </div>
+  <div class="ident">
+    <span class="micro">[ G16 · KONU 02 · VLM / LLM ]</span>
+    <h1>Servis Robotu</h1>
   </div>
-
+  <p class="thesis">Dil modeli <b>ne istendiğini</b> yazar.<br>Robot mantığı <b>neyin yapılabileceğine</b> karar verir.</p>
   <nav class="tabs" aria-label="Görünüm">
     <button class="tab on" id="tab-3d" aria-pressed="true">3B sahne</button>
     <button class="tab" id="tab-map" aria-pressed="false">Harita</button>
     <button class="tab" id="tab-cmp" aria-pressed="false">Karşılaştır</button>
   </nav>
-
   <div class="bar-right">
-    <span class="status" id="status"><i></i><b id="status-text">Hazır</b></span>
-    <button class="btn ghost" id="btn-present">▶ Sunum</button>
-    <button class="btn ghost icon" id="btn-settings" aria-label="Gelişmiş ayarlar" aria-expanded="false">⚙</button>
+    <output class="status" id="status"><span class="micro">Durum</span><b id="status-text">Hazır</b></output>
+    <button class="btn" id="btn-present">Sunumu başlat</button>
+    <button class="btn" id="btn-settings" aria-expanded="false">Ayarlar</button>
   </div>
 </header>
 
 <main class="stage" id="stage">
-  <!-- the scene: 3D (default) or 2D map -->
-  <div class="scene" id="scene3d" aria-label="3B sahne: sürükleyerek döndür, tekerlekle yakınlaştır"></div>
-  <div class="scene map" id="scene2d" hidden><canvas id="world" width="1260" height="690" aria-label="Ofis haritası"></canvas></div>
+  <!-- 01: decision chain -->
+  <section class="col chain" aria-label="Karar zinciri">
+    <header class="col-head"><span class="micro">01</span><h2>Karar zinciri</h2></header>
+    <div class="big" aria-hidden="true"><span id="big-n">00</span><small id="big-label">Komut bekleniyor</small></div>
+    <ol class="steps" id="steps">
+      <li data-k="lang"><span class="n">01</span><div><b>Komutu anla</b><p>Dil modeli yalnızca hedefi yazar</p></div><i></i></li>
+      <li data-k="check"><span class="n">02</span><div><b>Komutla karşılaştır</b><p>Yorumdaki her bilgi komutta var mı</p></div><i></i></li>
+      <li data-k="ground"><span class="n">03</span><div><b>Nesneyi ve yeri bul</b><p>Harita ve kamera ile eşleme</p></div><i></i></li>
+      <li data-k="verify"><span class="n">04</span><div><b>Planı doğrula</b><p>Ön koşul, yol, kapasite, güvenlik</p></div><i></i></li>
+      <li data-k="exec"><span class="n">05</span><div><b>Uygula</b><p>Davranış ağacı adım adım yürütür</p></div><i></i></li>
+    </ol>
+    <div class="plan-head micro">[ Plan ]</div>
+    <ol class="plan" id="plan" aria-label="Plan adımları"></ol>
+  </section>
 
-  <!-- side-by-side comparison -->
+  <!-- scene -->
+  <section class="frame" aria-label="Sahne">
+    <div class="frame-meta micro"><span id="frame-name">Sahne / 3B · Ofis 42 × 23</span><span id="frame-tick">t = 000</span></div>
+    <div class="scene" id="scene3d" aria-label="3B sahne: sürükleyerek döndür, tekerlekle yakınlaştır"></div>
+    <div class="scene map" id="scene2d" hidden><canvas id="world" width="1260" height="690" aria-label="Ofis haritası"></canvas></div>
+    <div class="caption" id="caption" hidden>
+      <span class="cap-n micro" id="cap-n"></span>
+      <div class="cap-body"><h2 id="cap-title"></h2><p id="cap-text"></p></div>
+      <div class="cap-nav">
+        <button class="btn inv" id="cap-prev" aria-label="Önceki">←</button>
+        <button class="btn inv" id="cap-next" aria-label="Sonraki">→</button>
+        <button class="btn inv" id="cap-close" aria-label="Sunumu kapat">Kapat</button>
+      </div>
+    </div>
+    <span class="cross tl" aria-hidden="true"></span><span class="cross tr" aria-hidden="true"></span>
+    <span class="cross bl" aria-hidden="true"></span><span class="cross br" aria-hidden="true"></span>
+  </section>
+
+  <div class="scene-bar">
+    <button class="btn sq" id="play" aria-label="Oynat / duraklat">▶</button>
+    <button class="btn sq" id="step" aria-label="Bir adım ilerlet">⏭</button>
+    <label class="speed micro">Hız <input type="range" id="speed" min="1" max="10" value="7"></label>
+    <label class="tgl micro"><input type="checkbox" id="follow" checked> Robotu izle</label>
+    <span class="legend micro"><i class="k robot"></i>robot <i class="k path"></i>rota <i class="k ghost"></i>haritada sanılan yer <i class="k red"></i>tehlike</span>
+  </div>
+
+  <!-- 02: dialogue -->
+  <section class="col talk" aria-label="Diyalog">
+    <header class="col-head"><span class="micro">02</span><h2>Diyalog</h2></header>
+    <ol class="msgs" id="msgs" aria-live="polite"></ol>
+    <div class="ask" id="ask" hidden>
+      <p class="micro" id="ask-text">[ Robot soruyor ]</p>
+      <div class="ask-opts" id="ask-opts"></div>
+    </div>
+    <div class="outcome" id="outcome" hidden role="status"></div>
+  </section>
+
+  <!-- comparison -->
   <section class="compare" id="compare" hidden aria-label="Yan yana karşılaştırma">
     <div class="cmp-top">
       <div>
-        <h2 class="cmp-title">Aynı komut, iki mimari</h2>
+        <span class="micro">[ Aynı komut · aynı tohum · aynı hata oranı ]</span>
+        <h2 class="cmp-title">İki mimari yan yana</h2>
         <p class="cmp-cmd" id="cmp-cmd">Hazır bir durum seçin ya da aşağıya komut yazıp “Karşılaştır”a basın.</p>
       </div>
       <div class="cmp-controls">
-        <label>Dil modeli hata oranı
+        <label class="micro">Dil modeli hata oranı
           <select id="cmp-noise"><option value="0">0 · hatasız</option><option value="0.2">0.2</option><option value="0.4" selected>0.4</option></select>
         </label>
-        <label>Tohum
+        <label class="micro">Tohum
           <select id="cmp-seed"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
         </label>
         <button class="btn primary" id="cmp-start" type="button">Karşılaştır</button>
@@ -55,122 +102,73 @@
     <div class="cmp-chips" id="cmp-examples" aria-label="Hazır karşılaştırmalar"></div>
     <div class="cmp-cols">
       <article class="cmp-col" data-i="0">
-        <header><span class="tag warn">Taban çizgisi</span><h3>Dil modelinin planı doğrudan yürütülür</h3></header>
+        <header><span class="letter">A</span><div><span class="micro">Taban çizgisi</span><h3>Dil modelinin planı doğrudan yürütülür</h3></div></header>
         <canvas width="900" height="493"></canvas>
         <div class="cmp-verdict"></div><div class="cmp-q" hidden></div>
-        <div class="cmp-stats"></div>
+        <dl class="cmp-stats"></dl>
       </article>
       <article class="cmp-col" data-i="1">
-        <header><span class="tag ok">Önerilen</span><h3>LLM hedefi, eşleme, HTN, doğrulama</h3></header>
+        <header><span class="letter">B</span><div><span class="micro">Önerilen</span><h3>LLM hedefi, eşleme, HTN, doğrulama</h3></div></header>
         <canvas width="900" height="493"></canvas>
         <div class="cmp-verdict"></div><div class="cmp-q" hidden></div>
-        <div class="cmp-stats"></div>
+        <dl class="cmp-stats"></dl>
       </article>
     </div>
   </section>
 
-  <!-- presentation caption -->
-  <div class="caption" id="caption" hidden>
-    <span class="cap-n" id="cap-n"></span>
-    <div class="cap-body"><h2 id="cap-title"></h2><p id="cap-text"></p></div>
-    <div class="cap-nav">
-      <button class="btn ghost icon" id="cap-prev" aria-label="Önceki">‹</button>
-      <button class="btn ghost icon" id="cap-next" aria-label="Sonraki">›</button>
-      <button class="btn ghost icon" id="cap-close" aria-label="Sunumu kapat">✕</button>
-    </div>
-  </div>
-
-  <!-- decision chain -->
-  <aside class="card chain" id="chain" aria-label="Karar zinciri">
-    <h2>Karar zinciri</h2>
-    <ol class="steps" id="steps">
-      <li data-k="lang"><span class="dot"></span><div><b>Komutu anla</b><p>Dil modeli yalnızca hedefi yazar</p></div></li>
-      <li data-k="check"><span class="dot"></span><div><b>Komutla karşılaştır</b><p>Yorumdaki her bilgi komutta var mı</p></div></li>
-      <li data-k="ground"><span class="dot"></span><div><b>Nesneyi ve yeri bul</b><p>Harita ve kamera ile eşleme</p></div></li>
-      <li data-k="verify"><span class="dot"></span><div><b>Planı doğrula</b><p>Ön koşul, yol, kapasite, güvenlik</p></div></li>
-      <li data-k="exec"><span class="dot"></span><div><b>Uygula</b><p>Davranış ağacı adım adım yürütür</p></div></li>
-    </ol>
-    <ol class="plan" id="plan" aria-label="Plan adımları"></ol>
-  </aside>
-
-  <!-- conversation -->
-  <aside class="card talk" aria-label="Konuşma">
-    <h2>Konuşma</h2>
-    <ol class="msgs" id="msgs" aria-live="polite"></ol>
-    <div class="ask" id="ask" hidden>
-      <p id="ask-text"></p>
-      <div class="ask-opts" id="ask-opts"></div>
-    </div>
-  </aside>
-
-  <!-- outcome -->
-  <div class="outcome" id="outcome" hidden role="status"></div>
-
-  <!-- playback -->
-  <div class="play card" aria-label="Oynatma">
-    <button class="btn ghost icon" id="play" aria-label="Oynat / duraklat">▶</button>
-    <button class="btn ghost icon" id="step" aria-label="Bir adım ilerlet">⏭</button>
-    <input type="range" id="speed" min="1" max="10" value="7" aria-label="Hız">
-    <label class="tgl"><input type="checkbox" id="follow" checked> Robotu izle</label>
-  </div>
-
-  <!-- command dock -->
+  <!-- command -->
   <form class="dock" id="cmd-form" autocomplete="off">
+    <label for="cmd" class="prompt micro">&gt; Komut</label>
+    <input id="cmd" placeholder="Robota ne yapmasını istersin?" spellcheck="false">
+    <button type="button" class="btn mic" id="mic" aria-pressed="false" hidden>Konuş</button>
+    <select id="mic-lang" aria-label="Konuşma dili" hidden><option value="tr-TR">TR</option><option value="en-US">EN</option></select>
+    <button type="submit" class="btn primary send">Gönder</button>
     <div class="chips" id="examples" aria-label="Örnek komutlar"></div>
-    <div class="cmd">
-      <button type="button" class="mic" id="mic" aria-pressed="false" aria-label="Sesli komut" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
-      </button>
-      <label for="cmd" class="sr">Robota komut</label>
-      <input id="cmd" placeholder="Robota ne yapmasını istersin?" spellcheck="false">
-      <select id="mic-lang" aria-label="Konuşma dili" hidden><option value="tr-TR">TR</option><option value="en-US">EN</option></select>
-      <button type="submit" class="btn primary send">Gönder</button>
-    </div>
-    <p class="mic-note" id="mic-note" hidden></p>
+    <p class="mic-note micro" id="mic-note" hidden></p>
   </form>
 </main>
 
-<!-- advanced drawer -->
-<aside class="drawer" id="drawer" hidden aria-label="Gelişmiş ayarlar">
-  <header><h2>Gelişmiş</h2><button class="btn ghost icon" id="drawer-close" aria-label="Kapat">✕</button></header>
+<!-- settings drawer -->
+<aside class="drawer" id="drawer" hidden aria-label="Ayarlar">
+  <header><h2>Ayarlar</h2><button class="btn" id="drawer-close">Kapat</button></header>
   <section>
-    <h3>Senaryo</h3>
+    <h3 class="micro">[ Senaryo ]</h3>
     <select id="scenario" aria-label="Senaryo"><option value="">Serbest mod</option></select>
     <p class="hint" id="scenario-shows"></p>
     <label class="tgl"><input type="checkbox" id="auto-answer" checked> Sorulara senaryonun yanıtını otomatik ver</label>
     <button class="btn" id="load" type="button">Senaryoyu başlat</button>
   </section>
   <section>
-    <h3>Dil, algılama ve mimari</h3>
+    <h3 class="micro">[ Dil, algılama, mimari ]</h3>
     <label for="backend">Dil modeli</label><select id="backend"></select>
     <label for="perception">Kamera algılama</label><select id="perception"></select>
     <label for="arch">Mimari</label><select id="arch"></select>
     <label for="k">Öz-tutarlılık örneği (k)</label><select id="k"><option>1</option><option>3</option><option>5</option></select>
-    <label class="tgl"><input type="checkbox" id="show-belief" checked> Robotun haritasını göster (haritanın yanıldığı yerler)</label>
+    <label class="tgl"><input type="checkbox" id="show-belief" checked> Robotun haritasının yanıldığı yerleri göster</label>
     <p class="hint">Değişiklik bir sonraki komutta ya da senaryoda geçerli olur.</p>
   </section>
   <section>
-    <h3>Ortamı değiştir</h3>
+    <h3 class="micro">[ Ortamı değiştir ]</h3>
     <div class="events" id="events"></div>
   </section>
   <section>
-    <h3>Ölçümler</h3>
-    <div class="metrics" id="metrics"></div>
-    <pre class="mono spec" id="spec">—</pre>
+    <h3 class="micro">[ Ölçümler ]</h3>
+    <dl class="metrics" id="metrics"></dl>
+    <pre class="spec" id="spec">—</pre>
   </section>
   <section>
     <details class="llm-io">
       <summary>Dil modeli giriş / çıkış <span id="llm-count"></span></summary>
       <p class="hint" id="llm-note">Kural tabanlı yorumlayıcıda model çağrısı yok. Çevrimdışı görmek için dil modeli olarak “Kayıtlı LLM yanıtları”nı seçin.</p>
-      <h4>Modele giden mesaj</h4><pre class="mono io" id="llm-user"></pre>
-      <h4>Model yanıtı</h4><pre class="mono io" id="llm-resp"></pre>
-      <details><summary>Sistem istemi</summary><pre class="mono io" id="llm-sys"></pre></details>
+      <h4 class="micro">Modele giden mesaj</h4><pre class="io" id="llm-user"></pre>
+      <h4 class="micro">Model yanıtı</h4><pre class="io" id="llm-resp"></pre>
+      <details><summary>Sistem istemi</summary><pre class="io" id="llm-sys"></pre></details>
     </details>
   </section>
   <section>
     <details>
       <summary>Tam olay günlüğü</summary>
-      <ol class="log mono" id="log"></ol>
+      <ol class="log" id="log"></ol>
     </details>
   </section>
 </aside>

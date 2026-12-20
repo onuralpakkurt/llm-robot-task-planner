@@ -156,7 +156,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
             return
         ctype = {".html": "text/html", ".js": "application/javascript", ".css": "text/css",
-                 ".svg": "image/svg+xml", ".png": "image/png"}.get(f.suffix, "application/octet-stream")
+                 ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2",
+                 ".txt": "text/plain"}.get(f.suffix, "application/octet-stream")
         data = f.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", ctype + ("; charset=utf-8" if ctype.startswith("text") or "javascript" in ctype else ""))
