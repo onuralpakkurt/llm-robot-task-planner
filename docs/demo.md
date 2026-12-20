@@ -15,7 +15,7 @@ tabanlı yorumlayıcıyla devam eder ve olay günlüğüne bunu yazar.
 ## Ekran
 
 - **Üst şerit:** proje adı, `[ 3B SAHNE ]` `[ HARİTA ]` `[ KARŞILAŞTIR ]` sekmeleri, robotun durumu, **Sunumu başlat** ve **Ayarlar**.
-- **Orta:** 3B sahne. Sürükleyerek döndür, tekerlekle yakınlaştır. "Robotu izle" açıkken kamera robotun peşinden gider. Robotun üstündeki siyah etiket ne yaptığını söyler; robot soru sorarken etiket kırmızıya döner. Nesnelerin üstündeki etiket kameranın o an gördüğü renk ve güvendir; kırmızı çerçeveliyse kamera nesneyi gerçek renginden farklı görüyordur. Kesikli tel kafes kutu, robotun haritasının gerçekten farklı olduğu yeri gösterir. Kırmızı blok kilitli kapı, kırmızı basamaklar merdivendir. **Harita** sekmesi aynı dünyayı 2B gösterir.
+- **Orta:** 3B sahne. Sürükleyerek döndür, tekerlekle yakınlaştır. "Robotu izle" açıkken kamera robotun peşinden gider. Robotun üstündeki siyah etiket ne yaptığını söyler; robot soru sorarken etiket kırmızıya döner. Nesnelerin üstündeki etiket kameranın o an gördüğü renk ve güvendir; kırmızı çerçeveliyse kamera nesneyi gerçek renginden farklı görüyordur. Kesikli tel kafes kutu, robotun haritasının gerçekten farklı olduğu yeri gösterir. Kapalı kırmızı kapı kilitli kapıdır; merdivenin önündeki kırmızı-siyah şerit girilmez bölgeyi gösterir. Koridordaki yük arabası ya da kişi canlı engeldir. **Harita** sekmesi aynı dünyayı 2B gösterir.
 - **Alt:** `> KOMUT` satırı. Enter ile gönder. **Konuş** düğmesi tarayıcının konuşma tanımasını kullanır (Chrome ya da Edge; ilk seferde mikrofon izni ister, TR/EN seçimi yanında). Konuşma bitince metin gönderilir. Robot soru sorarken bu satıra yazılan yanıt olarak gider. Altındaki düğmeler örnek komutları doldurur.
 - **Sol:** karar zinciri. Beş adım (komutu anla → komutla karşılaştır → nesneyi ve yeri bul → planı doğrula → uygula) sırayla işaretlenir; üstteki büyük numara o anki adımdır. Her adımın altında sonucu düz Türkçe yazar. Altında `[ PLAN ]` adımları ✓ ile ilerler.
 - **Sağ:** diyalog. Senin komutların, robotun yanıtları ve önemli olaylar (kapı kapandı, yakından bakıyorum …). Robot emin olmadığında numaralı seçenekli bir soru çıkar; sonuç büyük harfle (TAMAMLANDI, REDDETTİ …) kutuda görünür.
@@ -55,4 +55,5 @@ En kolayı üstteki **Sunumu başlat** düğmesidir: aşağıdaki 1–7. adımla
 | Gemini listede kapalı | `.env` dosyası repo kökünde mi, `GEMINI_API_KEY=` satırı dolu mu? Sunucuyu yeniden başlat. |
 | Konuş düğmesi görünmüyor | Tarayıcı konuşma tanımayı desteklemiyor (Firefox, Safari'nin bazı sürümleri); Chrome ya da Edge kullan. |
 | 3B boş görünüyor | Tarayıcıda WebGL kapalı olabilir; üstteki Harita sekmesi her durumda çalışır. |
+| 3B akıcı değil | Ekran kartı yavaşsa ortam gölgesi birkaç saniye sonra kendiliğinden kapanır. Pencereyi küçültmek de yardımcı olur. |
 | Gemini cevap vermiyor | Günlükte "kural tabanlı yoruma geçiyorum" satırı görünür; `logs/llm_calls.jsonl` içindeki hata mesajına bak. |

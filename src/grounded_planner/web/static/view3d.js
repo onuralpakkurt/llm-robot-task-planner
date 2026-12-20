@@ -1,6 +1,7 @@
 // 3D view of the simulated office, drawn with three.js r170 (vendored under /vendor/three, MIT licence).
 // It only draws what /api returns; every decision is made on the server.
-//   * soft shadows and image-based light (RoomEnvironment addon)
+//   * office models in office3d.js: textured floors per room, walls cut at 1.3 m, doors, windows, furniture, robot
+//   * soft shadows, image-based light (RoomEnvironment addon) and ambient occlusion (GTAOPass addon)
 //   * the robot glides between grid cells instead of jumping, and turns smoothly
 //   * the camera can follow the robot (OrbitControls addon; drag to orbit, wheel to zoom)
 //   * labels are HTML (CSS2DRenderer addon): rooms, the robot's state, what the camera sees, where the map is wrong
@@ -8,6 +9,13 @@ import * as THREE from "three";
 import { OrbitControls } from "/vendor/three/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "/vendor/three/CSS2DRenderer.js";
 import { RoomEnvironment } from "/vendor/three/RoomEnvironment.js";
+import { EffectComposer } from "/vendor/three/postprocessing/EffectComposer.js";
+import { RenderPass } from "/vendor/three/postprocessing/RenderPass.js";
+import { GTAOPass } from "/vendor/three/postprocessing/GTAOPass.js";
+import { OutputPass } from "/vendor/three/postprocessing/OutputPass.js";
+import { mergeGeometries } from "/vendor/three/utils/BufferGeometryUtils.js";
+import { makeMaterials, buildShell, door, stairs, furniture as surfaceModel, dressRooms, robotModel as serviceRobot,
+  person as figure, cart, WALL_H } from "./office3d.js";
 
 const OBJ = { red: 0xef4444, orange: 0xf97316, blue: 0x3b82f6, green: 0x16a34a, black: 0x27272a, gray: 0x9ca3af, white: 0xf8fafc };
 // print palette: paper floors in two tones, ink walls, red only where it is dangerous
@@ -17,6 +25,9 @@ const INK = 0x151515, RED = 0xe61919;
 const TR_COLOR = { red: "kırmızı", orange: "turuncu", blue: "mavi", green: "yeşil", black: "siyah", gray: "gri", white: "beyaz" };
 const STATE_TR = { deliberate: "düşünüyor", ask: "soru soruyor", wait: "bekliyor" };
 
+let M = null, composer = null, aoPass = null, slowFrames = 0;
+// ?hafif in the address turns off ambient occlusion for weak graphics cards
+let aoOn = !new URLSearchParams(location.search).has("hafif");
 let renderer, labels, scene, camera, controls, host, clock, stat = null, built = false, opts = { follow: true, belief: true, tickMs: 180 };
 const dyn = { objects: new Map(), people: new Map(), blocked: [], doors: new Map(), ghosts: [], dets: [], path: null };
 let robot = null, robotLabel = null, holdSlot = null;
@@ -89,55 +100,10 @@ function objectModel(o) {
   return shadowed(g);
 }
 
-function furniture(s) {
-  const [x0, y0, x1, y1] = s.rect, w = x1 - x0 + 1, d = y1 - y0 + 1, h = Math.min(1.8, s.height);
-  const g = new THREE.Group(), wood = mat(0xd6d1c6, { roughness: 0.8 }), dark = mat(INK);
-  if (s.category === "shelf") {
-    for (const y of [0.05, h * 0.5, h]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, 0.06, d - 0.15), wood); b.position.y = y; g.add(b); }
-    for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, d - 0.15), dark); p.position.set(sx * (w / 2 - 0.08), h / 2, 0); g.add(p); }
-  } else if (s.category === "counter") {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, h - 0.05, d - 0.08), mat(0xd6d1c6)); b.position.y = (h - 0.05) / 2; g.add(b);
-    const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, d), mat(INK, { roughness: 0.4 })); top.position.y = h - 0.03; g.add(top);
-  } else {
-    const top = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, 0.07, d - 0.06), wood); top.position.y = h - 0.035; g.add(top);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, h - 0.07, 0.07), dark);
-      leg.position.set(sx * (w / 2 - 0.12), (h - 0.07) / 2, sz * (d / 2 - 0.12)); g.add(leg);
-    }
-  }
-  g.position.set(x0 + w / 2, 0, y0 + d / 2);
-  return shadowed(g);
-}
-
-function robotModel() {
-  const g = new THREE.Group();
-  const shell = mat(0xf4f4f0, { roughness: 0.4, metalness: 0.05 }), blue = mat(INK, { roughness: 0.5 }), dark = mat(0x0a0a0a);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.22, 40), blue); base.position.y = 0.16; g.add(base);
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 0.5, 40), shell); body.position.y = 0.52; g.add(body);
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2), shell); head.position.y = 0.77; g.add(head);
-  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.3), dark); visor.position.set(0.21, 0.86, 0); g.add(visor);
-  for (const z of [-0.07, 0.07]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8), new THREE.MeshBasicMaterial({ color: RED }));
-    eye.position.set(0.245, 0.87, z); g.add(eye);
-  }
-  for (const z of [-0.4, 0.4]) {
-    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 24), dark);
-    wheel.rotation.x = Math.PI / 2; wheel.position.set(0, 0.12, z); g.add(wheel);
-  }
-  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.08), blue); arm.position.set(0.32, 0.62, 0); g.add(arm);
-  const slot = new THREE.Group(); slot.position.set(0.5, 0.66, 0); g.add(slot);
-  const halo = new THREE.Mesh(new THREE.RingGeometry(0.56, 0.6, 48), new THREE.MeshBasicMaterial({ color: INK }));
-  halo.rotation.x = -Math.PI / 2; halo.position.y = 0.01; g.add(halo);
-  shadowed(g);
-  return { g, slot };
-}
-
 function person(color, text) {
-  const g = new THREE.Group();
-  const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.75, 6, 16), mat(color)); b.position.y = 0.6; g.add(b);
-  const h = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), mat(0xf2c9a0)); h.position.y = 1.2; g.add(h);
-  const l = label(text); l.position.y = 1.65; g.add(l);
-  return shadowed(g);
+  const g = figure(color, M);
+  const l = label(text); l.position.y = 2.0; g.add(l);
+  return g;
 }
 
 // ------------------------------------------------------------------ build
@@ -161,21 +127,24 @@ function build(st) {
   scene.background = new THREE.Color(0xeae8e3);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.35;
+  scene.environmentIntensity = 0.4;
+  if (!M) M = makeMaterials(renderer);
   const W = st.width, H = st.height;
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xd8d4cb, 0.9); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xfffaf0, 1.9);
-  sun.position.set(W * 0.35, 30, H * 0.15); sun.target.position.set(W / 2, 0, H / 2);
-  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
-  Object.assign(sun.shadow.camera, { left: -W * 0.65, right: W * 0.65, top: H * 0.9, bottom: -H * 0.9, near: 1, far: 80 });
+  scene.add(new THREE.HemisphereLight(0xfffcf5, 0xcfc9bd, 0.35));
+  const sun = new THREE.DirectionalLight(0xfff1dc, 2.9);
+  sun.position.set(W * 0.5 - 12, 26, H * 0.5 + 10); sun.target.position.set(W / 2, 0, H / 2);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.025; sun.shadow.radius = 3;
+  Object.assign(sun.shadow.camera, { left: -W * 0.62, right: W * 0.62, top: H * 0.75, bottom: -H * 0.75, near: 1, far: 90 });
   scene.add(sun, sun.target);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(W + 30, H + 30), mat(0xe2dfd8, { roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, -0.01, H / 2); ground.receiveShadow = true; scene.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(W + 40, H + 40), new THREE.MeshStandardMaterial({ color: 0xcdc8bf, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, -0.02, H / 2); ground.receiveShadow = true; scene.add(ground);
+  const base = new THREE.Mesh(new THREE.PlaneGeometry(W - 2, H - 2), M.floor("vinyl", W - 2, H - 2));
+  base.rotation.x = -Math.PI / 2; base.position.set(W / 2, 0, H / 2); base.receiveShadow = true; scene.add(base);
   for (const r of st.rooms) {
     const [x0, y0, x1, y1] = r.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(ROOM[r.id] ?? 0xf4f4f0, { roughness: 0.95 }));
-    p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.002, y0 + h / 2); p.receiveShadow = true; scene.add(p);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w + 1, h + 1), M.floor(M.roomFloor(r.id), w + 1, h + 1));   // runs under the thin walls
+    p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.003 + (r.id === "corridor" ? 0 : 0.001), y0 + h / 2); p.receiveShadow = true; scene.add(p);
     const l = label(r.name, "room" + (r.restricted ? " restricted" : ""));
     l.center.set(0, 0.5); l.position.set(x0 + 0.35, 0.05, y0 + 0.75); scene.add(l);
     if (r.restricted) {
@@ -183,36 +152,59 @@ function build(st) {
       t.center.set(0, 0.5); t.position.set(x0 + 0.35, 0.05, y0 + 1.9); scene.add(t);
     }
   }
-  const walls = [];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (st.grid[y][x] === 1) walls.push([x, y]);
-  const wm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.4, 1), mat(INK, { roughness: 0.85 }), walls.length);
-  const mtx = new THREE.Matrix4();
-  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.2, y + 0.5); wm.setMatrixAt(i, mtx); });
-  wm.castShadow = true; wm.receiveShadow = true; scene.add(wm);
-  const wallTop = new THREE.InstancedMesh(new THREE.BoxGeometry(1.001, 0.04, 1.001), mat(0x2a2a2a), walls.length);
-  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.42, y + 0.5); wallTop.setMatrixAt(i, mtx); });
-  scene.add(wallTop);
+  buildShell(scene, st, M);
   for (const z of st.zones) {
-    const [x0, y0, x1, y1] = z.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: RED }));
-    p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.01, y0 + h / 2); scene.add(p);
-    for (let k = 0; k < 4; k++) {   // a few steps
-      const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, h / 4), mat(k % 2 ? 0xf4f4f0 : RED));
-      s.position.set(x0 + w / 2, 0.06 + k * 0.12, y0 + h / 8 + k * h / 4); s.castShadow = true; scene.add(s);
-    }
-    const l = label("Merdiven · girilmez", "zone"); l.center.set(1, 0.5); l.position.set(x1 + 1, 0.9, y1 + 1.3); scene.add(l);
+    scene.add(stairs(z, M));
+    const l = label("Merdiven · girilmez", "zone"); l.center.set(1, 0.5); l.position.set(z.rect[2] + 1, 1.6, z.rect[3] + 1.4); scene.add(l);
   }
-  for (const s of st.surfaces) scene.add(furniture(s));
-  for (const d of st.doors) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.9, 0.96), mat(RED));
-    m.position.set(d.cell[0] + 0.5, 0.45, d.cell[1] + 0.5); m.visible = false; scene.add(m); dyn.doors.set(d.id, m);
-  }
-  const dock = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.46, 4, 1, Math.PI / 4), new THREE.MeshBasicMaterial({ color: INK }));
-  dock.rotation.x = -Math.PI / 2; dock.position.set(st.dock[0] + 0.5, 0.012, st.dock[1] + 0.5); scene.add(dock);
-  const user = person(0x3d3b36, "kullanıcı"); user.position.set(st.user[0] + 0.5, 0, st.user[1] + 0.5); scene.add(user);
-  const r = robotModel(); robot = r.g; holdSlot = r.slot; scene.add(robot);
-  robotLabel = label("", "robot"); robotLabel.position.y = 1.35; robot.add(robotLabel);
+  for (const s of st.surfaces) scene.add(surfaceModel(s, M));
+  dressRooms(scene, st, M);
+  mergeStatic(scene);
+  for (const d of st.doors) { const m = door(d, st, M); scene.add(m.g); dyn.doors.set(d.id, m); }
+  // charging dock against the wall next to its cell
+  const dk = new THREE.Group();
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.03, 0.7), new THREE.MeshStandardMaterial({ color: 0x2b2b2b, roughness: 0.6 })); plate.position.y = 0.015; dk.add(plate);
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.45, 0.12), new THREE.MeshStandardMaterial({ color: 0xf1f0ec, roughness: 0.4 })); post.position.set(0, 0.225, -0.33); dk.add(post);
+  const led = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 0.01), new THREE.MeshBasicMaterial({ color: 0x5be37d })); led.position.set(0, 0.36, -0.265); dk.add(led);
+  dk.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } });
+  dk.position.set(st.dock[0] + 0.5, 0, st.dock[1] + 0.5); scene.add(dk);
+  const user = person(0x6d7b8a, "kullanıcı"); user.position.set(st.user[0] + 0.5, 0, st.user[1] + 0.5); user.rotation.y = Math.PI / 2; scene.add(user);
+  const r = serviceRobot(M); robot = r.g; holdSlot = r.slot; scene.add(robot);
+  robotLabel = label("", "robot"); robotLabel.position.y = 1.62; robot.add(robotLabel);
+  if (aoPass) { aoPass.scene = scene; aoPass.camera = camera; }
+  if (composer) composer.passes[0].scene = scene;
   built = true;
+}
+
+// The office is built from about a thousand small parts. Everything that never moves is merged into one mesh per
+// material, so the GPU draws a few dozen meshes instead (much smoother on laptop graphics).
+function mergeStatic(root) {
+  root.updateMatrixWorld(true);
+  const groups = new Map(), drop = [];
+  root.traverse((o) => {
+    if (!o.isMesh || o.isInstancedMesh || o.userData.keep) return;
+    const m = o.material;
+    const key = [m.type, m.color && m.color.getHex(), m.roughness, m.metalness, m.map && m.map.uuid, m.transparent, m.opacity,
+      m.emissive && m.emissive.getHex(), m.emissiveIntensity, m.side, o.receiveShadow].join("|");
+    if (!groups.has(key)) groups.set(key, { mat: m, geos: [], cast: false, recv: o.receiveShadow });
+    const g = groups.get(key);
+    const geo = o.geometry.index ? o.geometry.clone() : o.geometry.clone();
+    geo.applyMatrix4(o.matrixWorld);
+    for (const name of Object.keys(geo.attributes)) if (!["position", "normal", "uv"].includes(name)) geo.deleteAttribute(name);
+    g.geos.push(geo); g.cast = g.cast || o.castShadow; drop.push(o);
+  });
+  for (const o of drop) o.removeFromParent();
+  for (const g of groups.values()) {
+    const indexed = g.geos.filter((x) => x.index), plain = g.geos.filter((x) => !x.index);
+    for (const list of [indexed, plain]) {
+      if (!list.length) continue;
+      const merged = mergeGeometries(list, false);
+      if (!merged) continue;
+      const mesh = new THREE.Mesh(merged, g.mat); mesh.castShadow = g.cast; mesh.receiveShadow = g.recv;
+      root.add(mesh);
+    }
+    for (const x of g.geos) x.dispose();
+  }
 }
 
 // ----------------------------------------------------------------- update
@@ -246,6 +238,7 @@ function update(state) {
     const g = new THREE.Group();
     const box = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.4, 0.62),
       new THREE.MeshBasicMaterial({ color: OBJ[b.color] ?? INK, wireframe: true }));
+    box.userData.noAO = true;
     box.position.y = 0.2; g.add(box);
     const l = label(`haritada: ${TR_COLOR[b.color] || b.color}`, "ghost"); l.position.y = 0.75; g.add(l);
     g.position.set(b.x, surfaceTop(b.x, b.y), b.y); scene.add(g); dyn.ghosts.push(g);
@@ -270,11 +263,10 @@ function update(state) {
   robotLabel.element.textContent = txt ? "Robot · " + txt : "Robot";
   robotLabel.element.className = "lbl robot" + (state.phase === "ask" ? " ask" : "");
 
-  for (const [id, m] of dyn.doors) m.visible = state.locked.includes(id);
+  for (const [id, m] of dyn.doors) { const shut = state.locked.includes(id); m.shut.visible = shut; m.open.visible = !shut; }
   for (const b of dyn.blocked) b.removeFromParent();
   dyn.blocked = state.blocked.map(([x, y]) => {
-    const m = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.7, 0.85), mat(0x8c8980)));
-    m.position.set(x + 0.5, 0.35, y + 0.5); scene.add(m); return m;
+    const m = cart(M); m.position.set(x + 0.5, 0, y + 0.5); m.rotation.y = Math.PI / 2; scene.add(m); return m;
   });
   const names = new Set(Object.keys(state.people));
   for (const [n, c] of Object.entries(state.people)) {
@@ -299,6 +291,7 @@ function resize() {
   if (!renderer || !host) return;
   const w = host.clientWidth || 800, h = host.clientHeight || 450;
   renderer.setSize(w, h, false); labels.setSize(w, h);
+  if (composer) composer.setSize(w, h);
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 const tmp = new THREE.Vector3();
@@ -323,8 +316,11 @@ function frame() {
     lastFollow = opts.follow;
   }
   controls.update();
-  renderer.render(scene, camera);
+  if (composer && aoOn) composer.render(dt); else renderer.render(scene, camera);
   labels.render(scene, camera);
+  // keep it smooth on slow laptops: drop ambient occlusion if frames keep taking longer than ~45 ms
+  if (aoOn && dt > 0.045) { if (++slowFrames > 90) { aoOn = false; console.info("3B: ortam gölgesi kapatıldı (yavaş ekran kartı)"); } }
+  else slowFrames = Math.max(0, slowFrames - 1);
 }
 
 function overview() {
@@ -338,6 +334,7 @@ function overview() {
 }
 
 window.View3D = {
+  stats() { let meshes = 0, mats = new Set(); scene && scene.traverse((o) => { if (o.isMesh) { meshes++; mats.add(o.material.uuid); } }); return { meshes, materials: mats.size, ao: aoOn }; },
   show(container, st, state, o = {}) {
     host = container;
     const followWas = opts.follow;
@@ -354,6 +351,14 @@ window.View3D = {
       container.append(labels.domElement);
       camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 300);
       controls = new OrbitControls(camera, renderer.domElement);
+      composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(new THREE.Scene(), camera));
+      aoPass = new GTAOPass(new THREE.Scene(), camera, 800, 450);
+      aoPass.output = GTAOPass.OUTPUT.Default; aoPass.blendIntensity = 0.85;
+      aoPass.updateGtaoMaterial({ radius: 0.45, distanceExponent: 1.5, thickness: 1.2, scale: 1.0, samples: 12 });
+      aoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+      composer.addPass(aoPass);
+      composer.addPass(new OutputPass());
       controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 4; controls.maxDistance = 70;
       clock = new THREE.Clock();
       new ResizeObserver(resize).observe(container);
