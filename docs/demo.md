@@ -16,7 +16,7 @@ tabanlı yorumlayıcıyla devam eder ve olay günlüğüne bunu yazar.
 
 - **Sol:** komut kutusu (Enter ile gönder), örnek komutlar, hazır senaryolar, dil modeli ve mimari seçimi, ortamı canlı değiştiren düğmeler.
 - **Orta:** ofis haritası. Mavi daire robot, kesikli çizgi planlanan rota. Nesneler renkli karelerle gösterilir; kameranın o an gördükleri yeşil çerçeveli ve altında "renk güven" etiketi vardır. Kesikli çerçeve ve "harita?" yazısı, robotun haritasının gerçek dünyadan farklı olduğu yeri gösterir. Sarı çarpı robotun algıladığı engellerdir, kırmızı taralı alan merdivendir.
-- **Sağ:** karar zinciri (1 dil yorumu → 2 geri kontrol → 3 eşleme → 4 plan doğrulama → 5 davranış ağacı), plan adımları (✓ ✱ ○ ✗), metrikler ve olay günlüğü.
+- **Sağ:** karar zinciri (1 dil yorumu → 2 geri kontrol → 3 eşleme → 4 plan doğrulama → 5 davranış ağacı), plan adımları (✓ ✱ ○ ✗), metrikler ve olay günlüğü. **LLM giriş / çıkış** paneli, modele giden mesajı, modelin ham yanıtını ve sistem istemini gösterir (kural tabanlı yorumlayıcıda model çağrısı olmadığı için boştur; çevrimdışı göstermek için dil modeli olarak "Kayıtlı LLM yanıtları"nı seçip `Mavi dosyayı toplantı masasına götür.` komutunu ver: ilk yanıttaki uydurulmuş renk geri kontrolde yakalanır, model yeniden çağrılır).
 - Robot emin olmadığında haritanın altında **soru kartı** çıkar: seçeneğe tıkla ya da kendi cümlenle yanıtla.
 
 ## Önerilen sunum sırası (~6 dakika)

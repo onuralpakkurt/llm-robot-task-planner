@@ -67,6 +67,7 @@ def backends() -> list[dict]:
         has_anthropic = False
     out.append({"id": "claude", "label": "Claude (Anthropic API)",
                 "available": has_anthropic and bool(os.environ.get("ANTHROPIC_API_KEY"))})
+    out.append({"id": "replay", "label": "Kayıtlı LLM yanıtları (çevrimdışı test)", "available": True})
     return out
 
 

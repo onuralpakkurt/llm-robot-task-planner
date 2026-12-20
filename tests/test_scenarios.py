@@ -23,3 +23,21 @@ def test_trusting_the_map_moves_the_wrong_object():
     sc = next(s for s in SCENARIOS if s.id == "mislabeled_map")
     r = Episode(sc, config=AgentConfig(visual_verification=False)).run().evaluate()
     assert not r["pass"]
+
+
+def test_robot_asks_instead_of_guessing_when_camera_votes_are_split():
+    from grounded_planner.dialogue import OracleUser
+    from grounded_planner.episode import Scenario
+    cmd = "Toplantı odasındaki kırmızı dosyayı bul ve ofisteki masanın gelen kutusu alanına götür."
+    asked = 0
+    for seed in range(20):
+        sc = Scenario("doubt", "doubt", cmd,
+                      world_mods=[{"type": "add_object", "id": "orange_file", "category": "file", "color": "orange",
+                                   "at": ["meeting_table", "b"]}],
+                      expect={"outcome": "completed", "object": "red_file", "destination": "desk"})
+        ep = Episode(sc, seed=seed, p_color_confusion=0.2,
+                     responder=OracleUser({"command": cmd, "target": "red_file", "surface": "desk"}))
+        r = ep.run().evaluate()
+        assert not r["wrong_objects_moved"], seed
+        asked += r["questions"]
+    assert asked > 0

@@ -156,7 +156,7 @@ E3'te hata oranı 0'dan 0.4'e çıkarken:
 | A. Doğrudan | %62 → %40 → %22 | %25 → %18 → %16 | %11 | 1.0 | 0.0 |
 | B. Doğrulayıcı + onarım | %88 → %85 → %51 | %0 | %10 | 4.5 | 2.1 |
 | **D. Önerilen** | **%100 → %99 → %88** | **%0** | **%1** | **2.8** | **0.9** |
-| D + öz-tutarlılık (k=5, eşik 0.6) | %100 → %100 → %82 | %0 | %0 | 11.5 | 1.7 |
+| D + öz-tutarlılık (k=5, eşik 0.6) | %100 → %100 → %84 | %0 | %0 | 10.9 | 1.7 |
 
 Gözlemler:
 
@@ -170,7 +170,7 @@ Gözlemler:
   yine de başarı %51'e düştü. Model planın *tamamını* ürettiği için her turda hata yapma fırsatı yeniden doğuyor. D'de
   model yalnızca hedefi ürettiği için tekrar gereken kısım küçük.
 - **Öz-tutarlılık bedava değil.** k=5 örnekleme çağrı sayısını 4 katına çıkarıyor. 0.8 uyum eşiği fazla soru
-  sordurup soru hakkını tüketiyor (0.4'te %78). 0.6 eşiği orta hata oranlarında %100'e çıkıyor ama yüksek hatada tek
+  sordurup soru hakkını tüketiyor (0.4'te %80). 0.6 eşiği orta hata oranlarında %100'e çıkıyor ama yüksek hatada tek
   örnekli D'nin gerisinde kalıyor. Bu, KnowNo'nun önerdiği gibi eşiğin hedef hata oranına göre **kalibre edilmesi**
   gerektiğini gösteriyor; sabit eşik iki yönde de hata yapıyor.
 
@@ -212,16 +212,21 @@ sorgu tetiklemez (ör. "kullanıcıya getir" geçerli bir niyettir).
 Haritanın yarı yarıya yanlış etiketlendiği sahnede haritaya güvenen robot, harita yanlışken **her seferinde** yanlış
 dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a indirdi. Renk karışıklığı arttıkça:
 
-| Karışma olasılığı | 1 bakış | 3 bakış | 5 bakış |
-|---|---|---|---|
-| 0.1 | %5 yanlış | %2 | %2 |
-| 0.2 | %17 | %7 | %7 |
-| 0.4 | %38 | %28 | %30 |
+| Karışma olasılığı | 1 bakış | 3 bakış | 5 bakış | 3 bakış + emin değilse sor |
+|---|---|---|---|---|
+| 0.1 | %5 yanlış | %2 | %2 | %0 |
+| 0.2 | %17 | %7 | %7 | **%0** (0,23 soru/çalışma) |
+| 0.4 | %38 | %28 | %30 | **%15** (0,38 soru/çalışma) |
 
-Birden fazla bakışla oy çoğunluğu, orta gürültüde hatayı yarıdan fazla azaltıyor. Ancak 0.4'te iki dosyanın renkleri
-birbirine karışabildiği için oy çoğunluğu da yanılmaya başlıyor ve bakış sayısını artırmak yetmiyor. Bu durumda doğru
-davranış, algılama güveni düşükken **sormak**tır. Bu, sistemin henüz yapmadığı ve yol haritasında olan bir şeydir.
-Algılamanın görevi dil modeline devredilemez: model sahnenin güncel hâlini bilmez.
+Birden fazla bakışla oy çoğunluğu, orta gürültüde hatayı yarıdan fazla azaltıyor; bakış sayısını 3'ten 5'e çıkarmak
+ek kazanç getirmiyor, çünkü robot odaya girdiği andan itibaren zaten sürekli gözlem biriktiriyor. Asıl kazanç,
+**belirsizliği fark edip sormaktan** geliyor. Robot, istenen rengin oy payı %70'in altındaysa ya da aynı türden başka
+bir nesne de o rengi anlamlı oranda alıyorsa durur. Adayları oylarıyla birlikte kullanıcıya sorar ("Kamerada renkleri
+ayırt etmekte zorlanıyorum. Toplantı odasındaki kırmızı dosya hangisi?"). Bu, 0.2 karışıklıkta yanlış nesneyi tamamen
+ortadan kaldırdı. 0.4'te ise iki dosyanın renkleri birbirine o kadar karışıyor ki bazen yanlış dosya güçlü bir çoğunluk
+alıyor ve robot emin olduğunu sanıyor; yanlış nesne %15'te kalıyor. Bu durumun çözümü aktif algılamadır (yaklaşıp
+farklı açıdan bakmak, farklı bir sensör). Algılamanın görevi dil modeline devredilemez: model sahnenin güncel hâlini
+bilmez.
 
 ### 6.5 Hangi kısım kime ait olmalı?
 
@@ -229,7 +234,7 @@ Algılamanın görevi dil modeline devredilemez: model sahnenin güncel hâlini 
 |---|---|---|
 | Kullanıcının niyetini çeşitli ifadelerden çıkarmak | **Dil modeli** | E2 saklı set: kural tabanlı ayrıştırıcı 12 ifadenin 4'ünde yanılıyor |
 | Yorumun komuta dayandığını denetlemek | **Deterministik** (geri kontrol) | E3: uydurulan renk ve hedefler planı geçersiz kılmaz; yalnızca metinle karşılaştırma yakalar |
-| Hangi nesnenin kastedildiği | **Algılama + harita**, belirsizse **kullanıcı** | E1b: muğlak ve yanlış etiketli sahnede geçerli plan yanlış nesneyi taşıdı; E4: haritaya güven %50 yanlış |
+| Hangi nesnenin kastedildiği | **Algılama + harita**, belirsizse **kullanıcı** | E1b: muğlak ve yanlış etiketli sahnede geçerli plan yanlış nesneyi taşıdı; E4: haritaya güven %50 yanlış, kamera + belirsizlikte soru 0.2 gürültüde %0 |
 | Eylem sırası ve ön koşullar | **Deterministik** (HTN) | E3: adım atlama ve sıra bozma yalnızca LLM'in sırayı ürettiği mimarilerde oluşabiliyor |
 | Güvenlik ve yetenek sınırları | **Deterministik** (kurallar + doğrulayıcı) | E1b ve E3: güvensiz eylem yalnızca doğrulamasız mimaride yürütüldü |
 | Yürütme sırasında değişime uyum | **Deterministik** (BT) + **algılama** | E1: kapı, araba, taşınan dosya, dolu yuva senaryolarının hepsi LLM çağırmadan çözüldü |

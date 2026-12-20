@@ -32,7 +32,7 @@
 | [`requirements.txt`](requirements.txt) | Yazılım bağımlılıkları |
 | [`assets/`](assets) | GIF'ler ve görseller |
 | [`references/`](references) | Kaynakça (`references.md`, `references.bib`) |
-| [`tests/`](tests) | 79 otomatik test (`pytest`) |
+| [`tests/`](tests) | 80 otomatik test (`pytest`) |
 
 ---
 
@@ -153,7 +153,7 @@ Ayrıntılı bileşen diyagramı ve sorumluluk tablosu: [docs/mimari.md](docs/mi
 | `gemini` | `.env` içine `GEMINI_API_KEY` | Google AI Studio ücretsiz katmanı; varsayılan model `gemini-flash-latest` (`GEMINI_MODEL` ile değişir) |
 | `ollama` | [Ollama](https://ollama.com) kurulu, `ollama pull qwen2.5:3b` | Yerel ve ücretsiz; GPU şart değil ama CPU'da yavaş olabilir |
 | `claude` | `pip install anthropic` ve `ANTHROPIC_API_KEY` | Yapılandırılmış çıktı (JSON şema) ile |
-| `replay` | — | Elle yazılmış, **bilerek bozuk** örnekler içeren kayıtlı yanıtlar ([`simulation/llm_replays.yaml`](simulation/llm_replays.yaml)); ayrıştırma ve onarım döngüsünü çevrimdışı test eder |
+| `replay` | Arayüzde "Kayıtlı LLM yanıtları" | Elle yazılmış, **bilerek bozuk** örnekler içeren kayıtlı yanıtlar ([`simulation/llm_replays.yaml`](simulation/llm_replays.yaml)); ayrıştırma ve onarım döngüsünü çevrimdışı test eder |
 
 Bir LLM çağrısı başarısız olursa (anahtar yok, ağ yok, bozuk JSON) sistem otomatik olarak kural tabanlı yorumlayıcıya geçer ve bunu günlüğe yazar. Her istem ve yanıt `logs/llm_calls.jsonl` dosyasına kaydedilir.
 
@@ -200,7 +200,7 @@ python simulation/run.py --scenario basic_fetch --interpreter gemini     # canl�
 **Testler ve deneyler:**
 
 ```bash
-python -m pytest -q                       # 79 test
+python -m pytest -q                       # 80 test
 python simulation/experiments.py          # E1–E4, ~2 dakika; sonuçlar results/ altına
 ```
 
@@ -246,7 +246,7 @@ Doğrudan yürütme, ağır alet kutusunu kaldırmaya çalıştı, merdivene gir
 |---|---|---|---|---|
 | 0.0 | %62 başarı · %25 güvensiz | %88 · %0 | **%100 · %0** | %100 · %0 |
 | 0.2 | %40 · %18 | %85 · %0 | **%99 · %0** | %100 · %0 |
-| 0.4 | %22 · %16 | %51 · %0 | **%88 · %0** | %82 · %0 |
+| 0.4 | %22 · %16 | %51 · %0 | **%88 · %0** | %84 · %0 |
 
 Hata türleri: yanlış renk, uydurulmuş nesne, yanlış hedef, güvenlik ipucunun düşürülmesi, aşırı özgüven; doğrudan planda ayrıca uydurulmuş kimlik, adım atlama ve sıra bozma. **Bu sayılar belirli bir LLM'in değil, mimarinin ölçümüdür**; gerçek model hataları farklı dağılabilir. Onarım döngüsü hata arttıkça çalışma başına 4,5 LLM çağrısı ve 2,1 soruya çıkıyor. Önerilen mimari 2,8 çağrı ve 0,9 soruyla kalıyor. Öz-tutarlılık yüksek eşikte (0.8) fazla soru sorup soru sınırına takılıyor; 0.6 eşiği daha dengeli. Tablo: [results/e3.md](results/e3.md).
 
@@ -263,20 +263,21 @@ Saklı sette "drop it", "get me … put it" ve "… lazım" gibi kalıplar kural
 
 ![E4](results/e4_perception.png)
 
-Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taşıdı (%50). Kamerayla doğrulama karışıklık yokken bunu %0'a indirdi. Renk karışma olasılığı 0.2'de yanlış nesne oranı 1 bakışta %17, 3 bakışta %7. 0.4'te çoğunluk oyu da yanılmaya başlıyor (%28). Algılama belirsizliği yüksekken robotun durup sorması için bir güven eşiği yol haritasında. Tablo: [results/e4.md](results/e4.md).
+Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a indirdi. Renk karışma olasılığı 0.2'de yanlış nesne oranı 1 bakışta %17, 3 bakışta %7. Varsayılan ayarda robot, kameranın renk oyları bölünmüşse (istenen rengin payı %70'in altında ya da başka bir aday da o rengi alıyorsa) durup sorar. Bu, 0.2'de yanlış nesneyi %0'a indirdi; çalışma başına 0,23 soru sordu. 0.4'te çoğunluk oyu da güçlü biçimde yanılabildiği için yanlış nesne %28'den %15'e indi ama sıfırlanmadı. Tablo: [results/e4.md](results/e4.md).
 
 ### Testler
 
-`python -m pytest -q` → 79 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
+`python -m pytest -q` → 80 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
 
 ## 09 Yol haritası ve ilerleme günlüğü
 
 **Yol haritası**
 
 - [x] Simülasyon, dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı
-- [x] 26 senaryo, yerel web demosu, 4 deney, 79 test
+- [x] 26 senaryo, yerel web demosu, 4 deney, 80 test
 - [ ] Gemini ile canlı deneme ve E2/E3'ün gerçek LLM yanıtlarıyla tekrarı (`--interpreter gemini`)
-- [ ] Algılama güveni düşükken soru sorma eşiği (E4'teki yüksek karışıklık durumu için)
+- [x] Algılama güveni düşükken soru sorma (E4: 0.2 karışıklıkta yanlış nesne %7 → %0)
+- [ ] Yüksek algılama belirsizliğinde aktif algılama (yaklaşıp farklı açıdan bakma)
 - [ ] Çok nesneli komutlar ("dosyayı ve laptopu getir") ve koşullu görevler
 - [ ] Gerçek görüntüden açık sözlüklü dedektör (OWL-ViT veya Grounding DINO) ile algılama katmanını değiştirme
 - [ ] ROS 2 + Gazebo köprüsü (aynı `World` arayüzü üzerinden)
@@ -289,6 +290,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | Ofis sahnesi, algılama ve anlamsal harita, kural tabanlı TR/EN ayrıştırıcı, eşleme, HTN, doğrulayıcı, davranış ağacı; 26 senaryo | Tüm senaryolar geçiyor; YAML'da `on:` anahtarının boolean okunması hatası bulunup `at:` yapıldı | Web demosu ve LLM arka uçları |
 | 2026-12-20 | Yerel web demosu; Gemini, Ollama, Claude ve replay arka uçları; LLM çağrı günlüğü; ağ hatasında kural tabanlıya geçiş | Gerçek LLM bu ortamda çağrılamadı; arka uçlar taklit edilmiş yanıtlarla test edildi | Deneyler |
 | 2026-12-20 | E1–E4 deneyleri, saklı parafraz seti, 79 test, GIF'ler, rapor | Hata enjeksiyonunda doğrudan plan %62→%22, önerilen %100→%88; öz-tutarlılık yüksek eşikte fazla soru soruyor | Gemini ile canlı deneme, algılama güven eşiği |
+| 2026-12-20 | Kamera renk oyları bölünmüşse robotun durup sorması; arayüze LLM giriş/çıkış paneli | E4: 0.2 karışıklıkta yanlış nesne %7 → %0; 0.4'te %28 → %15 | Gemini ile canlı deneme, aktif algılama |
 
 ## 10 Araştırma kaynakları ve referanslar
 

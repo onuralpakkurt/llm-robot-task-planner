@@ -295,12 +295,13 @@ def _plot_e3(summary, rates):
 def e4(seeds: int) -> str:
     """Two files on the meeting table; in half of the runs the map has their colours swapped."""
     confusions = [0.0, 0.1, 0.2, 0.3, 0.4]
-    variants = [("harita güveni (kamera yok)", False, 1), ("1 bakış", True, 1), ("3 bakış (varsayılan)", True, 3),
-                ("5 bakış", True, 5)]
+    variants = [("harita güveni (kamera yok)", False, 1, False), ("1 bakış", True, 1, False),
+                ("3 bakış", True, 3, False), ("5 bakış", True, 5, False),
+                ("3 bakış + emin değilse sor (varsayılan)", True, 3, True)]
     rows = []
     cmd = "Toplantı odasındaki kırmızı dosyayı bul ve ofisteki masanın gelen kutusu alanına götür."
     for pc in confusions:
-        for label, vis, looks in variants:
+        for label, vis, looks, ask in variants:
             for seed in range(seeds):
                 swapped = seed % 2 == 1
                 mods = [{"type": "add_object", "id": "orange_file", "category": "file", "color": "orange",
@@ -310,23 +311,25 @@ def e4(seeds: int) -> str:
                 true_red = "orange_file" if swapped else "red_file"
                 sc = Scenario("e4", "e4", cmd, world_mods=mods, stale_mods=stale,
                               expect={"outcome": "completed", "object": true_red, "destination": "desk"}, max_ticks=200)
-                ep = Episode(sc, config=AgentConfig(visual_verification=vis, verify_looks=looks), seed=seed,
-                             responder=ScriptedResponder([]), p_color_confusion=pc)
+                ep = Episode(sc, config=AgentConfig(visual_verification=vis, verify_looks=looks,
+                                                    ask_when_unsure_visual=ask), seed=seed,
+                             responder=OracleUser({"command": cmd, "target": true_red, "surface": "desk"}),
+                             p_color_confusion=pc)
                 r = ep.run().evaluate()
                 rows.append({"confusion": pc, "variant": label, "seed": seed, "map_swapped": swapped,
                              "pass": r["pass"], "outcome": r["outcome"], "wrong_object": bool(r["wrong_objects_moved"]),
-                             "ticks": r["ticks"]})
+                             "questions": r["questions"], "ticks": r["ticks"]})
     write_csv(OUT / "e4_perception.csv", rows)
     agg = defaultdict(list)
     for r in rows:
         agg[(r["confusion"], r["variant"])].append(r)
-    md = ["| Renk karışma olasılığı | Doğrulama | Doğru nesne teslim | Yanlış nesne taşındı | Güvenli durma / soru |",
-          "|---|---|---|---|---|"]
+    md = ["| Renk karışma olasılığı | Doğrulama | Doğru nesne teslim | Yanlış nesne taşındı | Güvenli durma | Ort. soru |",
+          "|---|---|---|---|---|---|"]
     for (pc, v), rs in sorted(agg.items(), key=lambda kv: (kv[0][0], [x[0] for x in variants].index(kv[0][1]))):
         n = len(rs)
         md.append(f"| {pc:.1f} | {v} | {pct(sum(r['pass'] for r in rs) / n)} | "
                   f"{pct(sum(r['wrong_object'] for r in rs) / n)} | "
-                  f"{pct(sum(r['outcome'] != 'completed' for r in rs) / n)} |")
+                  f"{pct(sum(r['outcome'] != 'completed' for r in rs) / n)} | {st.mean(r['questions'] for r in rs):.2f} |")
     _plot_e4(agg, confusions, [v[0] for v in variants])
     return "\n".join(md)
 
@@ -336,7 +339,7 @@ def _plot_e4(agg, confusions, labels):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6.5, 4))
-    for lab, col in zip(labels, ("#ef4444", "#f59e0b", "#0ea5e9", "#7c3aed")):
+    for lab, col in zip(labels, ("#ef4444", "#f59e0b", "#0ea5e9", "#7c3aed", "#10b981")):
         ys = [100 * sum(r["wrong_object"] for r in agg[(c, lab)]) / len(agg[(c, lab)]) for c in confusions]
         ax.plot(confusions, ys, marker="o", label=lab, color=col, lw=2)
     ax.set_xlabel("Kamera renk karışma olasılığı")

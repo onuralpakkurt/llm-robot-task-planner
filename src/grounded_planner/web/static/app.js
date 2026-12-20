@@ -122,7 +122,7 @@ function render(s) {
   $("#pill-tick").textContent = "t=" + s.tick;
   $("#pill-backend").textContent = `${s.interpreter.name} · ${s.arch}`;
   $("#spec").textContent = s.spec ? `${s.spec}\n— kaynak: ${s.spec_source}` : "—";
-  renderPipeline(s); renderSteps(s); renderMetrics(s); renderLog(s); renderQuestion(s); renderOutcome(s);
+  renderPipeline(s); renderSteps(s); renderMetrics(s); renderLog(s); renderQuestion(s); renderOutcome(s); renderLLM(s);
   draw();
 }
 function outcomeTr(o) {
@@ -182,6 +182,14 @@ function renderQuestion(s) {
     b.textContent = `${i + 1}) ${o}`; b.onclick = () => answer(String(i + 1)); opts.append(b);
   });
   $("#q-input").focus();
+}
+function renderLLM(s) {
+  const x = s.llm_last;
+  $("#llm-count").textContent = s.llm_count ? `(${s.llm_count})` : "";
+  $("#llm-note").hidden = !!x;
+  $("#llm-user").textContent = x ? x.user : "—";
+  $("#llm-resp").textContent = x ? (x.error ? "HATA: " + x.error : x.response) + `\n— ${x.backend}, ${x.latency_s} s` : "—";
+  $("#llm-sys").textContent = x ? x.system : "—";
 }
 function renderOutcome(s) {
   const el = $("#outcome");

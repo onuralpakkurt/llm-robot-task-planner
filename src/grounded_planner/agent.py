@@ -51,6 +51,8 @@ class AgentConfig:
     max_questions: int = 4
     wait_ticks_blocked: int = 8          # how long to wait for a person to move away
     text_backcheck: bool = True
+    ask_when_unsure_visual: bool = True  # ask the user when camera colour votes are split
+    visual_min_share: float = 0.7        # below this share of votes for the asked colour we are "unsure"
 
 
 @dataclass
@@ -115,6 +117,8 @@ class Agent:
         self.wait_left = 0
         self.unsafe_zones_entered: set[str] = set()
         self.picked_actual: list[str] = []
+        self.confirmed_targets: set[str] = set()   # chosen by the user: no more visual doubt
+        self.last_verify_reason = ""
 
     # ================================================================ API
     def say(self, kind: str, text: str) -> None:
@@ -480,6 +484,7 @@ class Agent:
         if opt.payload.get("abort"):
             return self._finish("cancelled", "Tamam, görevi bıraktım.")
         self.bound_target = opt.payload["target_id"]
+        self.confirmed_targets.add(self.bound_target)
         o = self.belief.objects[self.bound_target]
         if self.spec.target is None:
             self.spec.target = ObjectRef(category=o.category, color=o.color)
@@ -602,6 +607,18 @@ class Agent:
             name = ref.describe_tr() if ref else "nesneyi"
             return self._ask(Question("open", f"{name.capitalize()} hiçbir yerde göremedim. Nerede olduğunu söyler misin?",
                                       [], "search"), on)
+        if reason.startswith("visual_unsure"):
+            ids = [i for i in reason.split(":", 1)[1].split(",") if i in self.belief.objects]
+            opts = []
+            for oid in ids:
+                o = self.belief.objects[oid]
+                votes = ", ".join(f"{TR_NAMES['color'].get(c, c)} {n}" for c, n in o.votes.most_common())
+                slot = f"{o.surface}.{o.slot}" if o.surface else "?"
+                opts.append(Option(f"{slot} üzerindeki ({votes})", {"target_id": oid, "category": o.category}))
+            opts.append(Option("Hiçbiri / vazgeç", {"abort": True}))
+            name = self.spec.target.describe_tr() if self.spec and self.spec.target else "nesne"
+            return self._ask(Question("choose", f"Kamerada renkleri ayırt etmekte zorlanıyorum. {name.capitalize()} "
+                                                "hangisi?", opts, "target"), self._apply_target_choice)
         if reason.startswith("slot_occupied") or reason.startswith("surface_full"):
             return self._ask_destination("Bırakacağım yer dolu. Başka bir yer söyler misin?")
         return self._finish("safe_stop", f"Beklenmeyen bir durum oldu ({reason}); güvenli durumda durdum.")
@@ -715,6 +732,7 @@ class VerifyLeaf(Leaf):
 
     def start(self, ag: Agent):
         self.t0, self.looks = ag.tick_no, 0
+        ag.last_verify_reason = ""
         if not ag.cfg.visual_verification:
             return Status.SUCCESS
         return None
@@ -739,7 +757,21 @@ class VerifyLeaf(Leaf):
                 return False
             return c not in (ref.exclude_colors or [])
 
+        def share(o):
+            tot = sum(o.votes.values())
+            return (o.votes.get(ref.color, 0) / tot) if (ref and ref.color and tot) else 1.0
+
         if bo is not None and bo.last_seen >= self.t0 and fits(bo):
+            rivals = [o for o in seen if o.id != self.obj and ref and o.category == ref.category
+                      and sum(o.votes.values()) >= 2 and share(o) >= 1 - ag.cfg.visual_min_share]
+            unsure = ref is not None and ref.color and self.obj not in ag.confirmed_targets and \
+                ag.cfg.ask_when_unsure_visual and (share(bo) < ag.cfg.visual_min_share or rivals)
+            if unsure:
+                cands = [bo] + rivals
+                ag.say("warn", "Kamerada renkten emin değilim: " + ", ".join(
+                    f"{o.id} {dict(o.votes)}" for o in cands))
+                ag.last_verify_reason = "visual_unsure:" + ",".join(o.id for o in cands)
+                return self.fail(ag.last_verify_reason)
             ag.say("check", f"Görsel doğrulama ✓ {self.obj} (renk oyları {dict(bo.votes)})")
             return Status.SUCCESS
         alts = [o for o in seen if fits(o) and o.id != self.obj]
@@ -767,6 +799,8 @@ class SearchLeaf(Leaf):
         self.linger = 0
 
     def start(self, ag: Agent):
+        if ag.last_verify_reason.startswith("visual_unsure"):
+            return self.fail(ag.last_verify_reason)
         ag.metrics.searches += 1
         self.t0 = ag.tick_no
         here = ag.world.room_of(ag.world.robot.cell)

@@ -103,6 +103,15 @@
       <ol class="steps mono" id="steps"></ol>
     </section>
     <section class="metrics" id="metrics"></section>
+    <section>
+      <details class="llm-io">
+        <summary>LLM giriş / çıkış <span class="mono" id="llm-count"></span></summary>
+        <p class="hint" id="llm-note">Kural tabanlı yorumlayıcı kullanılıyor: model çağrısı yok.</p>
+        <h3>Kullanıcı mesajı (istem)</h3><pre class="mono io" id="llm-user"></pre>
+        <h3>Model yanıtı</h3><pre class="mono io" id="llm-resp"></pre>
+        <details><summary>Sistem istemi</summary><pre class="mono io" id="llm-sys"></pre></details>
+      </details>
+    </section>
     <section class="log-wrap">
       <h2>Olay günlüğü</h2>
       <ol class="log" id="log" aria-live="polite"></ol>

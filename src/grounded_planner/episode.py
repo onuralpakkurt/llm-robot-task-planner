@@ -279,4 +279,6 @@ class Episode:
                             "tokens_in": ag.interpreter.tokens_in, "tokens_out": ag.interpreter.tokens_out,
                             "latency_s": round(ag.interpreter.latency_s, 2)},
             "arch": ag.cfg.arch,
+            "llm_last": (ag.interpreter.transcript[-1] if ag.interpreter.transcript else None),
+            "llm_count": len(ag.interpreter.transcript),
         }

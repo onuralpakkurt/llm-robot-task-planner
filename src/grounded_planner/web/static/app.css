@@ -121,3 +121,8 @@ canvas { width: 100%; height: auto; max-height: 100%; aspect-ratio: 42 / 23; bor
 
 @media (max-width: 1200px) { .layout { grid-template-columns: 260px 1fr; height: auto; } .right { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.llm-io summary { cursor: pointer; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+.llm-io h3 { font-size: 11px; color: var(--llm); margin: 10px 0 4px; font-weight: 600; }
+.io { background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 0;
+  white-space: pre-wrap; word-break: break-word; font-size: 11.5px; max-height: 220px; overflow: auto; }
