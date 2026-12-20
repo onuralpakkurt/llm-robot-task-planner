@@ -26,7 +26,7 @@
 |---|---|
 | [`src/grounded_planner/`](src/grounded_planner) | Kaynak kod: dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı, algılama, web arayüzü |
 | [`simulation/`](simulation) | Çalışan simülasyon: ofis sahnesi, 31 senaryo, komut satırı çalıştırıcı, deney betiği |
-| [`docs/`](docs) | [Teorik rapor](docs/rapor.md), [mimari ve diyagramlar](docs/mimari.md), [demo kılavuzu](docs/demo.md) |
+| [`docs/`](docs) | [Teorik rapor](docs/rapor.md), [mimari ve diyagramlar](docs/mimari.md), [demo kılavuzu](docs/demo.md), [sunum dosyası ve yedek demo videosu](docs/sunum), [soru-cevap hazırlığı](docs/soru-cevap.md) |
 | [`results/`](results) | Deney çıktıları: tablolar (`.md`), ham veriler (`.csv`), grafikler (`.png`) |
 | [`cv/`](cv) | Grup üyesinin CV'si |
 | [`requirements.txt`](requirements.txt) | Yazılım bağımlılıkları |
@@ -190,7 +190,7 @@ cd src
 python -m grounded_planner.web
 ```
 
-Demo adımları ve sunum için önerilen sıra: [docs/demo.md](docs/demo.md).
+Demo adımları ve sunum için önerilen sıra: [docs/demo.md](docs/demo.md). Ders duyurusundaki altı başlığa göre hazırlanmış sunum (16 slayt, konuşma notlarıyla), canlı demo çalışmazsa oynatılacak yedek video ve olası teknik sorular: [docs/sunum](docs/sunum), [docs/soru-cevap.md](docs/soru-cevap.md).
 
 Arayüz bir sunumda kullanılmak üzere tasarlandı: ortada büyük 3B sahne, altta tek komut satırı ve mikrofon, solda karar zincirinin beş adımı ve o anki adımın büyük numarası, sağda robotla diyalog. Mimari, tohum, hata oranı, dil modeli giriş/çıkışı ve olay günlüğü **Ayarlar** çekmecesinde. Üstteki **Sunumu başlat** düğmesi en önemli 9 durumu açıklamalarıyla sırayla oynatır.
 
@@ -339,6 +339,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | Gemini ile görüntüden algılama (kamera karesi), web'de yan yana karşılaştırma, three.js ile 3B görünüm, sesli komut; renk benzerse hedef değiştirmeden ya da vazgeçmeden önce yakından bakış | 100 test; arayüz başsız Chromium'da hatasız; E4 0.4'te yanlış nesne %2. Gemini (dil ve görüntü) canlı denenmedi: bu ortamda anahtar yok | Gemini ile canlı deneme, sunum provası |
 | 2026-12-20 | Arayüz sunum için baştan tasarlandı: büyük 3B sahne (gölgeler, kayan robot, robotu izleyen kamera, etiketler), tek komut kutusu ve mikrofon, adım adım karar zinciri, konuşma paneli, ayarlar çekmecede, tek tıkla sunum; Gemini ücretsiz katman sınırına karşı bekleme ve yeniden deneme | 101 test; arayüz başsız Chromium'da hatasız | Gemini ile canlı deneme, sunum provası |
 | 2026-12-20 | Görsel dil değiştirildi: "yapay zekâ paneli" görünümü yerine Taste Skill `industrial-brutalist-ui` (İsviçre baskı kipi) ile kâğıt/mürekkep/tek kırmızı palet, gömülü yazı tipleri, ızgara düzen; 3B sahne ve 2B harita aynı paletle | 101 test; sunum modunun 9 durumu başsız Chromium'da beklenen sonuçlarla bitti, sayfa hatası yok | Gemini ile canlı deneme, sunum provası |
+| 2026-12-20 | Ders duyurusundaki sunum başlıklarına göre gözden geçirme: sunum dosyası (16 slayt, konuşma notları), sunum modunun yedek videosu, raporda literatür karşılaştırma tablosu, karşılaşılan problemler ve geliştirme önerileri bölümleri, soru-cevap hazırlığı | 101 test; sunum dosyası doğrulandı ve slaytlar görüntü olarak kontrol edildi | Sunum provası, Gemini ile canlı deneme |
 
 ## 10 Araştırma kaynakları ve referanslar
 

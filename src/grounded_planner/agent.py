@@ -568,7 +568,7 @@ class Agent:
             self.spec.target.room = None
         if "target" in self.spec.missing:
             self.spec.missing.remove("target")
-        self.say("info", f"Seçilen nesne: {self.bound_target}")
+        self.say("info", f"Seçilen nesne: {describe(self.belief, self.bound_target)}")
 
     def _ask_destination(self, text: str = "Nereye götürmemi istersin?") -> None:
         opts = [Option("Çalışma masasına", {"surface": "desk", "surface_cat": "desk", "room": "office"}),

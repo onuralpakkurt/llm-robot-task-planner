@@ -4,7 +4,7 @@
 **Hazırlayan:** Şinasi Onuralp Akkurt
 
 > Bu rapordaki tüm sayılar depodaki kodla üretilmiştir (`python simulation/experiments.py`). Dil modeli hataları
-> kontrollü bir **hata enjeksiyonu** ile simüle edilmiştir; deney koşulları ve sınırlılıklar Bölüm 6 ve 8'de açıklanmıştır.
+> kontrollü bir **hata enjeksiyonu** ile simüle edilmiştir; deney koşulları ve sınırlılıklar Bölüm 6 ve 9'da açıklanmıştır.
 
 ## 1. Problem
 
@@ -277,14 +277,49 @@ Algılamanın görevi dil modeline devredilemez: model sahnenin güncel hâlini 
 | Yürütme sırasında değişime uyum | **Deterministik** (BT) + **algılama** | E1: kapı, araba, taşınan dosya, dolu yuva senaryolarının hepsi LLM çağırmadan çözüldü |
 | Ne zaman sorulacağı | **Deterministik politika**, LLM'in belirsizlik sinyaliyle birlikte | E3: öz-tutarlılık eşiği kalibrasyon gerektiriyor |
 
-## 7. Aynı konudaki diğer yaklaşımlarla ilişki
+## 7. Literatürdeki ve aynı konudaki yaklaşımlarla ilişki
+
+### 7.1 Literatürle karşılaştırma
+
+| Çalışma | Dil modeli ne üretir | Sahaya bağlama | Doğrulama ve güvenlik | Bu projeyle farkı |
+|---|---|---|---|---|
+| SayCan (Ahn vd. 2022) | Her adımda beceri seçimi | Beceri başarı olasılığı (affordance) ile çarpılır | Ayrı bir doğrulayıcı yok | Burada beceri seçimi yok; sıra HTN'den gelir, uygulanabilirlik kesin kurallarla sınanır |
+| Inner Monologue (Huang vd. 2022) | Her adımda karar, geri bildirimle | Ortam geri bildirimi metin olarak modele döner | Model geri bildirime göre düzeltir | Burada geri bildirime davranış ağacı tepki verir; model her adımda çağrılmaz (daha ucuz, tekrarlanabilir) |
+| ProgPrompt (Singh vd. 2023), Code as Policies (Liang vd. 2023) | Program ya da kod | Nesne listesi istemde verilir | Kodun içine yazılan kontroller | Burada model kod yazmaz; kapalı sözlüklü JSON üretir, kimlik uyduramaz |
+| LLM+P (Liu vd. 2023) | PDDL problem tanımı | Alan modeli elle yazılır | Klasik planlayıcı | Benzer ayrım, ama PDDL yerine küçük bir HTN; kurulum gerektirmez |
+| SayPlan (Rana vd. 2023) | 3B sahne grafiğinde plan | Sahne grafiği araması | Simülatörde deneyip yeniden planlama | Burada sahne bilgisi robotun inancında; kamera kanıtıyla güncellenir |
+| KnowNo (Ren vd. 2023) | Seçenekler ve güven | Seçenek kümesi | Emin değilse sorar | "Emin değilsen sor" ilkesi öz-tutarlılık ve eşleme durumlarıyla uygulandı |
+| LLM-Modulo (Kambhampati vd. 2024) | Aday plan | Dış doğrulayıcılar | Dış eleştirmenler döngüsü | Aynı ilke; model plan değil yalnızca hedef ürettiği için döngü kısa kalır |
+
+Ortak nokta, bu çalışmaların çoğunun planı ya da programı dil modeline yazdırması ve sahaya bağlamayı sonradan
+eklemesidir. Bu projede dil modelinin işi bilerek daraltıldı: yalnızca kullanıcının ne istediği. Bunun bedeli
+esneklik kaybıdır (yeni görev türleri için HTN yöntemi yazmak gerekir); karşılığında hata yapılabilecek alan
+küçülür ve her karar açıklanabilir hâle gelir.
+
+### 7.2 Aynı konuyu seçen gruplar
 
 Aynı konuyu seçen gruplar (Webots ve AI2-THOR üzerinde) LLM'den adım listesi alıp bunu doğrulayan bir mimari (B)
 izliyor. Bu çalışma, LLM'in plan değil yalnızca hedef ürettiği ve sıralamanın HTN'e bırakıldığı bir alternatifi (D)
 öneriyor. İkisinin farkını, aynı hata koşullarında yan yana ölçüyor: B'nin güvenliği sağladığını, ama yanlış nesneyi
 ve yüksek hata oranını önleyemediğini gösteriyor.
 
-## 8. Sınırlılıklar
+## 8. Karşılaşılan problemler ve çözümler
+
+Geliştirme sırasında karşılaşılan her problem mimaride bir parçaya dönüştü:
+
+| Problem | Nasıl görüldü | Çözüm |
+|---|---|---|
+| Dil modeli komutta olmayan bir rengi ya da nesneyi yorumuna yazdı | Hata enjeksiyonunda doğrulayıcılı taban çizgisi yanlış nesneyi taşıdı | Komutla geri kontrol: yorumdaki her bilgi komuttaki bir kelimeye dayanmalı; dayanmıyorsa model yeniden çağrılır, yine olmazsa sorulur |
+| Plan doğrulayıcı "geçerli ama yanlış" planları geçirdi | E1b: muğlak ve eski harita senaryolarında yanlış dosya taşındı | Eşleme durumları (tekil, muğlak, yakın, yok) ve belirsizlikte soru; nesneyi almadan önce kamerayla doğrulama |
+| Kamera renkleri karıştırınca robot yanlış dosyayı aldı | E4: üç bakış oylamasında bile 0.4 karışıklıkta %28 yanlış nesne | Oylar bölünmüşse ya da benzer renkli bir eş görünüyorsa önce yakından bakış, sonra soru (%2) |
+| Robot haritada olmayan nesneyi bulamadı | Eski harita senaryosu | Davranış ağacında `Fallback[GörselDoğrulama, Arama]`: komşu yüzeylerde arama |
+| Kapı yolda kapandı, koridorda engel çıktı | Canlı ortam değişikliği | Algılanan engelle A* yeniden planlama, geçici engelde bekleme, yol yoksa güvenli durma ve soru |
+| Bir komutta iki görev ya da "yoksa onun yerine" gibi koşul | İlk sürüm yalnızca tek görev anlıyordu | Komutu alt görevlere ve alternatiflere bölme; her alt görev ayrı doğrulanır, güvensiz kısım tüm komutu durdurur |
+| Kural tabanlı ayrıştırıcı yeni kalıplarda yanıldı | E2 saklı set: 8/12 | Dil çeşitliliği için LLM arka uçları eklendi; LLM çıktısı aynı geri kontrolden geçer |
+| Gemini ücretsiz katmanında istek sınırı (429) | Arka arkaya çağrılarda hata | İstekler arası bekleme, sunucunun önerdiği süre kadar yeniden deneme, olmazsa kural tabanlı yoruma geçiş |
+| Görüntü modeli sahnede olmayan nesne bildirebilir | Tasarım aşamasında öngörüldü | Model nesne adını değil etiketli yeri döndürür; boş bir yere işaret eden yanıt uydurma sayılıp atılır |
+
+## 9. Sınırlılıklar
 
 - **Gerçek LLM ölçümü yok.** E3'teki hatalar enjekte edildi; gerçek modellerin hata dağılımı farklı olabilir
   (örneğin daha az kimlik uydurma, daha fazla aşırı yorum). Gemini, Ollama ve Claude arka uçları kodda hazır ve
@@ -300,7 +335,20 @@ ve yüksek hata oranını önleyemediğini gösteriyor.
   olduğu için bu bilinçli bir sadeleştirmedir.
 - **Parafraz seti** küçüktür (28 ifade) ve tek bir görev türünü kapsar.
 
-## 9. Sonuç
+## 10. Geliştirme önerileri
+
+1. **Gerçek modelle ölçüm.** Gemini'nin dil ve görüntü tarafını E1–E4 deneylerinde canlı çalıştırıp enjekte edilmiş
+   hatalarla karşılaştırmak. Kod ve kayıt altyapısı hazır (`logs/llm_calls.jsonl`).
+2. **Gerçekçi simülasyon.** Aynı `World` arayüzü üzerinden ROS 2 + Gazebo köprüsü; gezinmeyi Nav2'ye bırakmak.
+3. **Gerçek algılama.** Benzetim dedektörün yerine OWL-ViT ya da Grounding DINO gibi açık sözlüklü bir dedektör;
+   yakından bakışın gerçek kamerada ne kazandırdığını ölçmek.
+4. **Daha geniş dil seti.** Farklı kişilerin yazdığı, birden fazla görev türünü kapsayan büyük bir parafraz seti.
+5. **Manipülasyon.** Kol ile kavrama ve yerleştirme; kavrama başarısızlığını davranış ağacına yeni bir kurtarma dalı
+   olarak eklemek.
+6. **Öğrenen eşik.** Sorma eşiğini sabit değil, kullanıcı geri bildirimine göre ayarlamak (KnowNo'daki gibi
+   kalibrasyon).
+
+## 11. Sonuç
 
 Dil modeline yalnızca "kullanıcı ne istiyor?" sorusunu bırakıp nesne seçimini algılamaya, sıralamayı HTN'e,
 uygulanabilirliği ve güvenliği deterministik doğrulayıcıya, yürütmeyi davranış ağacına vermek, aynı dil modeli hata
