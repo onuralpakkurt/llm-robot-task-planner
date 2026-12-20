@@ -37,11 +37,7 @@ ARCH_LABEL = {"direct": "LLM planı doğrudan", "direct_verified": "LLM planı +
 
 
 def truth_from(sc: Scenario) -> dict:
-    exp = sc.expect
-    dest = exp.get("destination") or ""
-    return {"command": sc.command, "target": exp.get("object"), "to_user": dest == "user",
-            "surface": dest.split(".")[0] if dest and dest != "user" else None,
-            "on_blocked": "wait" if any("bekle" in a for a in sc.answers) else "abort"}
+    return sc.truth()
 
 
 def write_csv(path: Path, rows: list[dict]) -> None:

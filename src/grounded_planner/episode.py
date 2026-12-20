@@ -39,6 +39,14 @@ class Scenario:
     shows: str = ""
     max_ticks: int = 400
 
+    def truth(self) -> dict:
+        """What a simulated user who knows the intended task would answer (see dialogue.OracleUser)."""
+        exp = self.expect
+        dest = exp.get("destination") or ""
+        return {"command": self.command, "target": exp.get("object"), "to_user": dest == "user",
+                "surface": dest.split(".")[0] if dest and dest != "user" else None,
+                "on_blocked": "wait" if any("bekle" in a for a in self.answers) else "abort"}
+
 
 def load_scenarios(path: str | Path | None = None) -> list[Scenario]:
     path = Path(path) if path else ROOT / "simulation" / "scenarios" / "scenarios.yaml"
@@ -294,4 +302,10 @@ class Episode:
             "arch": ag.cfg.arch,
             "llm_last": (ag.interpreter.transcript[-1] if ag.interpreter.transcript else None),
             "llm_count": len(ag.interpreter.transcript),
+            "perception": {"name": getattr(self.detector, "name", "sim"),
+                           "calls": getattr(self.detector, "calls", 0),
+                           "hallucinations": getattr(self.detector, "hallucinations", 0),
+                           "fallback": bool(getattr(self.detector, "disabled", False)),
+                           "last": (self.detector.transcript[-1] if getattr(self.detector, "transcript", None)
+                                    else None)},
         }

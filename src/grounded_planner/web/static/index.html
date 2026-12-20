@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Görev Planlayıcı · Doğal Dille Yönlendirilen Servis Robotu</title>
   <link rel="stylesheet" href="/app.css">
+  <script type="importmap">{ "imports": { "three": "/vendor/three/three.module.min.js" } }</script>
 </head>
 <body>
 <header class="top">
@@ -30,7 +31,12 @@
       <form id="cmd-form" class="cmd">
         <label for="cmd" class="sr">Robota komut</label>
         <textarea id="cmd" rows="3" placeholder="Örn. Toplantı odasındaki kırmızı dosyayı bul ve ofisteki masanın gelen kutusu alanına götür."></textarea>
-        <button type="submit" class="btn primary">Gönder <kbd>⏎</kbd></button>
+        <div class="cmd-actions">
+          <button type="button" class="btn mic" id="mic" hidden aria-pressed="false" title="Sesli komut (tarayıcının konuşma tanıma özelliği)">🎙 Konuş</button>
+          <select id="mic-lang" class="mic-lang" hidden aria-label="Konuşma dili"><option value="tr-TR">TR</option><option value="en-US">EN</option></select>
+          <button type="submit" class="btn primary">Gönder <kbd>⏎</kbd></button>
+        </div>
+        <p class="hint" id="mic-note" hidden></p>
       </form>
       <div class="chips" id="examples" aria-label="Örnek komutlar"></div>
     </section>
@@ -45,13 +51,26 @@
     </section>
 
     <section>
-      <h2>Dil katmanı ve mimari</h2>
+      <h2>Dil, algılama ve mimari</h2>
       <label for="backend">Dil modeli</label>
       <select id="backend"></select>
+      <label for="perception">Kamera algılama</label>
+      <select id="perception"></select>
       <label for="arch">Mimari</label>
       <select id="arch"></select>
       <label for="k">Öz-tutarlılık örneği (k)</label>
       <select id="k"><option>1</option><option>3</option><option>5</option></select>
+    </section>
+
+    <section>
+      <h2>Yan yana karşılaştır</h2>
+      <p class="hint">Aynı komut, aynı tohum: solda dil modelinin yazdığı plan doğrudan yürütülür, sağda önerilen mimari çalışır. Senaryo seçiliyse soruları, görevin amacını bilen benzetim kullanıcı yanıtlar; serbest komutta soruları siz yanıtlarsınız.</p>
+      <label for="cmp-noise">Dil modeli hata oranı (enjeksiyon)</label>
+      <select id="cmp-noise"><option value="0">0 (hatasız)</option><option value="0.2">0.2</option><option value="0.4" selected>0.4</option></select>
+      <label for="cmp-seed">Tohum</label>
+      <select id="cmp-seed"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <button class="btn" id="cmp-start">Karşılaştırmayı başlat</button>
+      <div class="chips" id="cmp-examples" aria-label="Karşılaştırma için senaryolar"></div>
     </section>
 
     <section>
@@ -68,10 +87,30 @@
       <label class="speed">Hız <input type="range" id="speed" min="1" max="10" value="6"></label>
       <label class="check"><input type="checkbox" id="show-belief" checked> Robotun haritası</label>
       <label class="check"><input type="checkbox" id="show-truth" checked> Gerçek dünya</label>
+      <span class="seg" role="group" aria-label="Görünüm">
+        <button class="btn seg-b on" id="v2d" aria-pressed="true">2B</button><button class="btn seg-b" id="v3d" aria-pressed="false">3B</button>
+      </span>
       <span class="spacer"></span>
       <span class="legend"><i class="sw robot"></i>robot <i class="sw path"></i>rota <i class="sw ghost"></i>haritadaki yer <i class="sw stairs"></i>yasak</span>
     </div>
-    <div class="canvas-wrap"><canvas id="world" width="1050" height="575" aria-label="Ofis haritası"></canvas></div>
+    <div class="canvas-wrap" id="wrap2d"><canvas id="world" width="1050" height="575" aria-label="Ofis haritası"></canvas></div>
+    <div class="canvas-wrap view3d" id="view3d" hidden aria-label="3B görünüm (fareyle döndür, tekerlekle yakınlaştır)"></div>
+
+    <div class="compare" id="compare" hidden>
+      <div class="cmp-head">
+        <p class="mono" id="cmp-cmd"></p>
+        <button class="btn icon" id="cmp-play" aria-label="Oynat/duraklat">⏸</button>
+        <button class="btn" id="cmp-exit">Karşılaştırmadan çık</button>
+      </div>
+      <div class="cmp-cols">
+        <article class="cmp-col" data-i="0"><header><h3></h3><span class="pill"></span></header>
+          <canvas width="640" height="352"></canvas><div class="cmp-q" hidden></div><div class="cmp-out"></div>
+          <div class="cmp-metrics"></div><ol class="cmp-log mono"></ol></article>
+        <article class="cmp-col" data-i="1"><header><h3></h3><span class="pill"></span></header>
+          <canvas width="640" height="352"></canvas><div class="cmp-q" hidden></div><div class="cmp-out"></div>
+          <div class="cmp-metrics"></div><ol class="cmp-log mono"></ol></article>
+      </div>
+    </div>
 
     <div class="question" id="question" hidden aria-live="assertive">
       <div class="q-head"><span class="q-icon" aria-hidden="true">?</span><p id="q-text"></p></div>
@@ -119,5 +158,6 @@
   </aside>
 </main>
 <script src="/app.js"></script>
+<script type="module" src="/view3d.js"></script>
 </body>
 </html>

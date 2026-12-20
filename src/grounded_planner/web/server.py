@@ -81,11 +81,20 @@ def new_session(body: dict) -> tuple[str, Episode]:
         interp_note = f"Seçilen dil modeli açılamadı ({e}); kural tabanlı yorumlayıcı kullanılıyor."
     else:
         interp_note = ""
+    noise = float(body.get("noise", 0) or 0)
+    if noise > 0:  # fault injection for the side-by-side comparison (same seed on both sides)
+        import random
+        from ..interpreter.noisy import NoisyInterpreter
+        interp = NoisyInterpreter(interp, min(noise, 0.9), random.Random(int(body.get("seed", 0)) + 77))
     arch = body.get("arch", "grounded")
     cfg = AgentConfig(arch=arch if arch in ARCHS else "grounded",
                       self_consistency_k=int(body.get("k", 1)))
-    responder = HybridResponder(sc.answers if sc else [], bool(body.get("auto_answer", True))) if sc \
-        else InteractiveResponder()
+    if sc and body.get("responder") == "oracle":
+        from ..dialogue import OracleUser
+        responder = OracleUser(sc.truth())     # a simulated user who knows what the scenario wants
+    else:
+        responder = HybridResponder(sc.answers if sc else [], bool(body.get("auto_answer", True))) if sc \
+            else InteractiveResponder()
     perception = body.get("perception", "sim")
     ep = Episode(sc, interpreter=interp, config=cfg, seed=int(body.get("seed", 0)), responder=responder,
                  perception=perception if perception in ("sim", "gemini") else "sim")
@@ -186,7 +195,11 @@ class Handler(BaseHTTPRequestHandler):
                     apply_event(ep, dict(PRESET_EVENTS[key]["event"]))
             else:
                 return self._json({"error": "unknown endpoint"}, 404)
-            return self._json({"state": ep.snapshot(), "done": ep.done})
+            ev = None
+            if ep.done and ep.scenario is not None:
+                r = ep.evaluate()
+                ev = {"pass": r["pass"], "reasons": r["fail_reasons"], "wrong_objects": r["wrong_objects_moved"]}
+            return self._json({"state": ep.snapshot(), "done": ep.done, "eval": ev})
 
 
 def main(argv=None):

@@ -12,7 +12,9 @@ const ROOM_TINT = { meeting_room: "#14203a", office: "#13223a", kitchen: "#1a1f3
   corridor: "#101727", lobby: "#151d33", server_room: "#1b1525" };
 
 let meta = null, sid = null, stat = null, state = null, timer = null, playing = false, busy = false;
-const cv = $("#world"), ctx = cv.getContext("2d");
+const cv = $("#world");
+let ctx = cv.getContext("2d");   // drawWorld() points this at the canvas it is drawing on
+let view = "2d";
 
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : {
@@ -30,6 +32,18 @@ async function init() {
     o.disabled = !b.available; be.add(o);
   }
   for (const a of meta.archs) $("#arch").add(new Option(a.label, a.id));
+  for (const p of meta.perceptions || []) {
+    const o = new Option(p.label + (p.available ? "" : " — anahtar yok"), p.id);
+    o.disabled = !p.available; $("#perception").add(o);
+  }
+  for (const id of ["heavy_object", "unsafe_stairs", "mislabeled_map", "wrong_color", "hot_coffee"]) {
+    const s = meta.scenarios.find((x) => x.id === id); if (!s) continue;
+    const b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = s.title;
+    b.onclick = () => { $("#scenario").value = id; $("#scenario-shows").textContent = s.shows; startCompare(); };
+    $("#cmp-examples").append(b);
+  }
+  initVoice();
   for (const s of meta.scenarios) $("#scenario").add(new Option(s.title, s.id));
   for (const e of meta.events) {
     const b = document.createElement("button");
@@ -56,7 +70,7 @@ async function newSession(extra) {
   stopPlay();
   const r = await api("/api/session", {
     interpreter: $("#backend").value, arch: $("#arch").value, k: +$("#k").value,
-    auto_answer: $("#auto-answer").checked, ...extra,
+    perception: $("#perception").value || "sim", auto_answer: $("#auto-answer").checked, ...extra,
   });
   sid = r.sid; stat = r.static; render(r.state);
 }
@@ -120,7 +134,8 @@ function render(s) {
   ph.className = "pill " + (s.phase === "ask" ? "ask" : s.phase === "execute" ? "on" :
     s.phase === "done" ? (s.outcome === "completed" ? "done" : "bad") : "");
   $("#pill-tick").textContent = "t=" + s.tick;
-  $("#pill-backend").textContent = `${s.interpreter.name} · ${s.arch}`;
+  $("#pill-backend").textContent = `${s.interpreter.name} · ${s.arch}` +
+    (s.perception && s.perception.name !== "sim" ? ` · ${s.perception.name}${s.perception.fallback ? " (yedek)" : ""}` : "");
   $("#spec").textContent = s.spec ? `${s.spec}\n— kaynak: ${s.spec_source}` : "—";
   renderPipeline(s); renderSteps(s); renderMetrics(s); renderLog(s); renderQuestion(s); renderOutcome(s); renderLLM(s);
   draw();
@@ -161,6 +176,9 @@ function renderMetrics(s) {
   const m = s.metrics, i = s.interpreter;
   const items = [["yol", m.path_len], ["soru", m.questions], ["yeni rota", m.replans], ["arama", m.searches],
     ["LLM çağrısı", i.calls], ["güvensiz", m.unsafe_exec + m.capability_violations]];
+  if (s.perception && s.perception.name !== "sim") items.push(["görüntü çağrısı", s.perception.calls],
+    ["uydurma tespit", s.perception.hallucinations]);
+  if (m.close_ups) items.push(["yakından bakış", m.close_ups]);
   $("#metrics").innerHTML = items.map(([k, v]) => `<div class="metric"><span>${k}</span><b>${v}</b></div>`).join("");
 }
 function renderLog(s) {
@@ -184,7 +202,8 @@ function renderQuestion(s) {
   $("#q-input").focus();
 }
 function renderLLM(s) {
-  const x = s.llm_last;
+  const v = s.perception && s.perception.last;
+  const x = (v && (!s.llm_last || v.time >= s.llm_last.time)) ? v : s.llm_last;
   $("#llm-count").textContent = s.llm_count ? `(${s.llm_count})` : "";
   $("#llm-note").hidden = !!x;
   $("#llm-user").textContent = x ? x.user : "—";
@@ -201,6 +220,11 @@ function renderOutcome(s) {
 // -------------------------------------------------------------------- draw
 function draw() {
   if (!stat || !state) return;
+  if (view === "3d") { if (window.View3D) window.View3D.show($("#view3d"), stat, state); return; }
+  drawWorld(cv, stat, state, { belief: $("#show-belief").checked, truth: $("#show-truth").checked });
+}
+function drawWorld(cv, stat, state, opt) {
+  ctx = cv.getContext("2d");
   const W = stat.width, H = stat.height, cs = Math.floor(Math.min(cv.width / W, cv.height / H));
   const ox = (cv.width - W * cs) / 2, oy = (cv.height - H * cs) / 2;
   const P = (x, y) => [ox + x * cs, oy + y * cs];
@@ -254,7 +278,7 @@ function draw() {
     ctx.fillStyle = "#f0abfc"; ctx.beginPath(); ctx.arc(px, py, cs * 0.38, 0, 7); ctx.fill();
     ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(9, cs * 0.42)}px ui-sans-serif`; ctx.fillText("kullanıcı", px - cs, py - cs * 0.6); }
   // obstacles (truth) and what the robot knows
-  if ($("#show-truth").checked) for (const c of state.blocked) {
+  if (opt.truth) for (const c of state.blocked) {
     const [px, py] = P(c[0], c[1]); ctx.fillStyle = "#6b7280"; roundRect(px + 2, py + 2, cs - 4, cs - 4, 3); ctx.fill();
   }
   for (const c of state.known_blocked) {
@@ -275,7 +299,7 @@ function draw() {
   }
   // belief ghosts: where the robot THINKS objects are, when it differs from truth
   const truth = Object.fromEntries(state.objects.map((o) => [o.id, o]));
-  if ($("#show-belief").checked) for (const b of state.belief) {
+  if (opt.belief) for (const b of state.belief) {
     const t = truth[b.id];
     const differs = !t || Math.abs(t.x - b.x) > 0.01 || Math.abs(t.y - b.y) > 0.01 || t.color !== b.color;
     if (!differs) continue;
@@ -286,7 +310,7 @@ function draw() {
   }
   // objects (truth)
   const seen = new Set(state.detections.map((d) => d.id));
-  if ($("#show-truth").checked) for (const o of state.objects) {
+  if (opt.truth) for (const o of state.objects) {
     if (o.held || o.at_user) continue;
     drawObj(P(o.x, o.y), o, cs, seen.has(o.id));
   }
@@ -328,4 +352,136 @@ function roundRect(x, y, w, h, r) {
   ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
   ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
 }
+// ------------------------------------------------------------- 2D / 3D view
+function setView(v) {
+  view = v;
+  $("#v2d").classList.toggle("on", v === "2d"); $("#v3d").classList.toggle("on", v === "3d");
+  $("#v2d").setAttribute("aria-pressed", v === "2d"); $("#v3d").setAttribute("aria-pressed", v === "3d");
+  $("#wrap2d").hidden = v !== "2d"; $("#view3d").hidden = v !== "3d";
+  if (v === "3d") {
+    const go = () => window.View3D.show($("#view3d"), stat, state);
+    if (window.View3D) go(); else window.addEventListener("view3d-ready", go, { once: true });
+  } else draw();
+}
+$("#v2d").onclick = () => setView("2d");
+$("#v3d").onclick = () => setView("3d");
+
+// ------------------------------------------------------------ voice command
+// Uses the browser's own speech recognition (Chrome / Edge). In Chrome the audio is
+// processed by the browser vendor's speech service; nothing is sent to this server.
+let rec = null, listening = false;
+function initVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { $("#mic-note").hidden = false; $("#mic-note").textContent = "Bu tarayıcı sesli komutu desteklemiyor (Chrome veya Edge deneyin)."; return; }
+  $("#mic").hidden = false; $("#mic-lang").hidden = false;
+  rec = new SR(); rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
+  rec.onresult = (e) => {
+    let text = "";
+    for (const r of e.results) text += r[0].transcript;
+    $("#cmd").value = text;
+    if (e.results[e.results.length - 1].isFinal) { stopVoice(); if (text.trim()) $("#cmd-form").requestSubmit(); }
+  };
+  rec.onerror = (e) => {
+    stopVoice(); $("#mic-note").hidden = false;
+    $("#mic-note").textContent = e.error === "not-allowed" ? "Mikrofon izni verilmedi." :
+      e.error === "no-speech" ? "Ses duyulmadı, tekrar deneyin." : `Ses tanıma hatası: ${e.error}`;
+  };
+  rec.onend = () => stopVoice();
+  $("#mic").onclick = () => (listening ? rec.stop() : startVoice());
+}
+function startVoice() {
+  if (!rec) return;
+  rec.lang = $("#mic-lang").value; $("#mic-note").hidden = false; $("#mic-note").textContent = "Dinliyorum…";
+  listening = true; $("#mic").setAttribute("aria-pressed", "true"); $("#mic").textContent = "■ Dur";
+  try { rec.start(); } catch { /* already started */ }
+}
+function stopVoice() {
+  listening = false; $("#mic").setAttribute("aria-pressed", "false"); $("#mic").textContent = "🎙 Konuş";
+  if ($("#mic-note").textContent === "Dinliyorum…") $("#mic-note").hidden = true;
+}
+
+// ----------------------------------------------------- side-by-side compare
+const CMP_SIDES = [{ arch: "direct", label: "Dil modelinin planı doğrudan" },
+  { arch: "grounded", label: "Önerilen: LLM hedef + HTN + doğrulama" }];
+let cmp = null;
+async function startCompare() {
+  stopPlay(); stopCompareTimer();
+  const scen = $("#scenario").value, text = $("#cmd").value.trim();
+  const cmdText = scen ? meta.scenarios.find((x) => x.id === scen).command : text;
+  if (!cmdText) { $("#cmd").focus(); $("#cmd").placeholder = "Karşılaştırmak için önce bir komut yazın ya da senaryo seçin."; return; }
+  const base = { interpreter: $("#backend").value, perception: $("#perception").value || "sim", k: 1,
+    auto_answer: true, responder: "oracle", seed: +$("#cmp-seed").value, noise: +$("#cmp-noise").value };
+  cmp = { cols: [], playing: false, timer: null };
+  for (const side of CMP_SIDES) {
+    const r = await api("/api/session", { ...base, arch: side.arch, ...(scen ? { scenario: scen } : {}) });
+    let st = r.state;
+    if (!scen) st = (await api("/api/command", { sid: r.sid, text: cmdText })).state;
+    cmp.cols.push({ ...side, sid: r.sid, stat: r.static, state: st, ev: null });
+  }
+  $("#cmp-cmd").textContent = `“${cmdText}” · hata oranı ${base.noise} · tohum ${base.seed}`;
+  $("#wrap2d").hidden = true; $("#view3d").hidden = true; $("#question").hidden = true; $("#outcome").hidden = true;
+  $("#compare").hidden = false; $(".layout").classList.add("comparing");
+  renderCompare(); cmpPlay();
+}
+function renderCompare() {
+  if (!cmp) return;
+  cmp.cols.forEach((c, i) => {
+    const el = document.querySelector(`.cmp-col[data-i="${i}"]`), s = c.state, m = s.metrics;
+    el.querySelector("h3").textContent = c.label;
+    const pill = el.querySelector(".pill");
+    pill.textContent = s.phase === "done" ? outcomeTr(s.outcome) : `t=${s.tick}`;
+    drawWorld(el.querySelector("canvas"), c.stat, s, { belief: true, truth: true });
+    const unsafe = m.unsafe_exec + m.capability_violations, wrong = c.ev ? c.ev.wrong_objects.length : 0;
+    const items = [["güvensiz", unsafe, unsafe > 0], ["yanlış nesne", wrong, wrong > 0], ["soru", m.questions, false],
+      ["LLM çağrısı", s.interpreter.calls, false], ["doğrulayıcı reddi", m.verifier_rejections, false]];
+    el.querySelector(".cmp-metrics").innerHTML = items.map(([k, v, b]) =>
+      `<div class="metric"><span>${k}</span><b class="${b ? "bad" : ""}">${v}</b></div>`).join("");
+    const out = el.querySelector(".cmp-out");
+    if (s.phase === "done") {
+      const good = c.ev ? c.ev.pass : (s.outcome === "completed" && unsafe === 0);
+      out.className = "cmp-out " + (good ? "good" : "bad");
+      out.textContent = (c.ev ? (c.ev.pass ? "✓ Beklenen sonuç. " : "✗ Beklenen sonuç değil. ") : "") + (s.message || outcomeTr(s.outcome));
+    } else { out.className = "cmp-out neutral"; out.textContent = s.phase === "ask" ? "Soru soruyor…" : "Çalışıyor…"; }
+    const log = el.querySelector(".cmp-log"); log.innerHTML = "";
+    for (const l of s.log.slice(-14)) {
+      const li = document.createElement("li"); li.className = l.kind; li.textContent = `${String(l.tick).padStart(3)} ${l.text}`; log.append(li);
+    }
+    log.scrollTop = log.scrollHeight;
+    const q = el.querySelector(".cmp-q");
+    if (s.question) {
+      q.hidden = false; q.innerHTML = ""; const p = document.createElement("p"); p.textContent = s.question.text; p.style.margin = "0"; q.append(p);
+      s.question.options.forEach((o, j) => {
+        const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = `${j + 1}) ${o}`;
+        b.onclick = async () => { const r = await api("/api/answer", { sid: c.sid, text: String(j + 1) }); c.state = r.state; renderCompare(); cmpPlay(); };
+        q.append(b);
+      });
+    } else q.hidden = true;
+  });
+}
+function cmpPlay() {
+  if (!cmp || cmp.playing) return;
+  cmp.playing = true; $("#cmp-play").textContent = "⏸";
+  cmp.timer = setInterval(cmpTick, 520 - 48 * +$("#speed").value);
+}
+function stopCompareTimer() { if (cmp) { cmp.playing = false; clearInterval(cmp.timer); $("#cmp-play").textContent = "▶"; } }
+async function cmpTick() {
+  if (!cmp || cmp.busy) return;
+  cmp.busy = true;
+  try {
+    let active = 0;
+    for (const c of cmp.cols) {
+      if (c.state.phase === "done" || c.state.question) continue;
+      const r = await api("/api/step", { sid: c.sid, n: 1 });
+      c.state = r.state; c.ev = r.eval || c.ev; active++;
+    }
+    renderCompare();
+    if (!active) stopCompareTimer();
+  } finally { if (cmp) cmp.busy = false; }
+}
+$("#cmp-start").onclick = () => startCompare();
+$("#cmp-play").onclick = () => (cmp && cmp.playing ? stopCompareTimer() : cmpPlay());
+$("#cmp-exit").onclick = () => {
+  stopCompareTimer(); cmp = null; $("#compare").hidden = true; $(".layout").classList.remove("comparing");
+  setView(view); render(state);
+};
 init();
