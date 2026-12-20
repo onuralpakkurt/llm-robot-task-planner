@@ -35,6 +35,7 @@ def main(argv=None) -> int:
     ap.add_argument("--interactive", action="store_true", help="soruları terminalden yanıtla")
     ap.add_argument("--interpreter", default="rule_based", help="rule_based | gemini | ollama | claude | replay")
     ap.add_argument("--arch", default="grounded", help="grounded | direct_verified | direct")
+    ap.add_argument("--perception", default="sim", help="sim (benzetim algılayıcı) | gemini (kamera karesi Gemini'ye gider)")
     ap.add_argument("--k", type=int, default=1, help="öz-tutarlılık örnek sayısı")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--gif", help="çalışmayı GIF olarak kaydet")
@@ -56,7 +57,8 @@ def main(argv=None) -> int:
         sc.answers = args.answers
     responder = TerminalResponder() if args.interactive else ScriptedResponder(sc.answers)
     ep = Episode(sc, interpreter=make_interpreter(args.interpreter),
-                 config=AgentConfig(arch=args.arch, self_consistency_k=args.k), seed=args.seed, responder=responder)
+                 config=AgentConfig(arch=args.arch, self_consistency_k=args.k), seed=args.seed, responder=responder,
+                 perception=args.perception)
 
     printed = 0
     frames = []
@@ -72,7 +74,8 @@ def main(argv=None) -> int:
             from grounded_planner.render import draw_frame
             frames.append(draw_frame(stat, e.snapshot(), sc.title))
 
-    print(f"\n▶ {sc.title}\n  komut: {sc.command}\n  dil katmanı: {ep.agent.interpreter.name} · mimari: {args.arch}\n")
+    print(f"\n▶ {sc.title}\n  komut: {sc.command}\n  dil katmanı: {ep.agent.interpreter.name} · mimari: {args.arch}"
+          f" · algılama: {args.perception}\n")
     on_tick(ep)
     ep.run(on_tick=on_tick)
     r = ep.evaluate()

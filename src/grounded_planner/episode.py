@@ -100,7 +100,7 @@ class Episode:
     def __init__(self, scenario: Scenario | None = None, interpreter: Interpreter | None = None,
                  config: AgentConfig | None = None, seed: int = 0, responder: Responder | None = None,
                  scene_path: str | Path | None = None, p_detect: float = 0.97, p_color_confusion: float = 0.05,
-                 world: World | None = None):
+                 world: World | None = None, perception: str = "sim"):
         self.scenario = scenario
         self.seed = seed
         self.rng = random.Random(seed)
@@ -114,7 +114,11 @@ class Episode:
             for m in scenario.stale_mods:
                 apply_mod(self.world, m)
         belief = Belief(self.world, prior_objects=prior)
-        self.detector = Detector(random.Random(seed + 1000), p_detect, p_color_confusion)
+        if perception == "sim":
+            self.detector = Detector(random.Random(seed + 1000), p_detect, p_color_confusion)
+        else:
+            from .vlm_perception import make_detector
+            self.detector = make_detector(perception, seed, p_detect, p_color_confusion)
         resp = responder if responder is not None else ScriptedResponder(scenario.answers if scenario else [])
         self.agent = Agent(self.world, interpreter or RuleBasedInterpreter(), config or AgentConfig(),
                            rng=self.rng, responder=resp, detector=self.detector, belief=belief)

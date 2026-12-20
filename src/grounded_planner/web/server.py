@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import threading
 import uuid
 import webbrowser
@@ -85,7 +86,9 @@ def new_session(body: dict) -> tuple[str, Episode]:
                       self_consistency_k=int(body.get("k", 1)))
     responder = HybridResponder(sc.answers if sc else [], bool(body.get("auto_answer", True))) if sc \
         else InteractiveResponder()
-    ep = Episode(sc, interpreter=interp, config=cfg, seed=int(body.get("seed", 0)), responder=responder)
+    perception = body.get("perception", "sim")
+    ep = Episode(sc, interpreter=interp, config=cfg, seed=int(body.get("seed", 0)), responder=responder,
+                 perception=perception if perception in ("sim", "gemini") else "sim")
     if interp_note:
         ep.agent.say("warn", interp_note)
     if not sc and body.get("command"):
@@ -130,6 +133,9 @@ class Handler(BaseHTTPRequestHandler):
                 "archs": [{"id": "grounded", "label": "Önerilen: LLM hedef + HTN + doğrulama"},
                           {"id": "direct_verified", "label": "LLM plan + doğrulayıcı + onarım"},
                           {"id": "direct", "label": "Taban çizgisi: LLM planı doğrudan"}],
+                "perceptions": [{"id": "sim", "label": "Benzetim algılayıcı (çevrimdışı)", "available": True},
+                                {"id": "gemini", "label": "Gemini görüntü modeli (kamera karesi)",
+                                 "available": bool(os.environ.get("GEMINI_API_KEY"))}],
                 "scenarios": [{"id": s.id, "title": s.title, "command": s.command, "shows": s.shows}
                               for s in STATE.scenarios.values()],
                 "events": [{"id": k, "label": v["label"]} for k, v in PRESET_EVENTS.items()],

@@ -214,6 +214,8 @@ class Agent:
         self.belief.robot_cell = w.robot.cell
         self.belief.holding = w.robot.holding
         dets = self.detector.observe(w, self.tick_no)
+        for note in getattr(self.detector, "drain_notes", lambda: [])():
+            self.say("warn", note)
         self.belief.update_detections(dets, self.tick_no)
         blocked, locked = self.detector.sense_obstacles(w)
         self.belief.update_obstacles(w.robot.cell, w.robot.obstacle_range, blocked, locked)
@@ -902,6 +904,15 @@ class VerifyLeaf(Leaf):
             ag.rebind(self.obj, alts[0].id, "Görsel kanıt haritayla çelişiyor")
             self.obj = alts[0].id
             return Status.SUCCESS
+        if bo is not None and bo.last_seen >= self.t0 and not self.zoomed and ag.cfg.close_looks > 0 and ref \
+                and ref.color and bo.observed_color(min_votes=1) == CONFUSABLE.get(ref.color):
+            # Seen, but in the look-alike colour (orange for red ...): look closer before giving up on it.
+            ag.say("info", f"{self.obj} {dict(bo.votes)} görünüyor; renk karışmış olabilir, yakından bakıyorum.")
+            bo.votes.clear()
+            ag.detector.focus = {bo.id}
+            ag.metrics.close_ups += 1
+            self.zoomed, self.looks, self.need = True, 0, ag.cfg.close_looks
+            return Status.RUNNING
         if bo is not None and bo.last_seen >= self.t0:
             return self.fail(f"visual_mismatch: {self.obj} görüldü ama istenen tarife uymuyor ({dict(bo.votes)})")
         if bo is not None and bo.surface:
