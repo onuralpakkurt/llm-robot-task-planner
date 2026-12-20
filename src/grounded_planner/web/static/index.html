@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Görev Planlayıcı · Doğal Dille Yönlendirilen Servis Robotu</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">◎</span>
+    <div>
+      <h1>Doğal Dille Yönlendirilen Servis Robotu</h1>
+      <p class="sub">Dil modeli <em>ne istendiğini</em> söyler · deterministik katman <em>neyin yapılabileceğine</em> karar verir</p>
+    </div>
+  </div>
+  <div class="status-pills">
+    <span class="pill" id="pill-phase">hazır</span>
+    <span class="pill mono" id="pill-tick">t=0</span>
+    <span class="pill" id="pill-backend">—</span>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- left: setup -->
+  <aside class="panel side" aria-label="Ayarlar">
+    <section>
+      <h2>Komut</h2>
+      <form id="cmd-form" class="cmd">
+        <label for="cmd" class="sr">Robota komut</label>
+        <textarea id="cmd" rows="3" placeholder="Örn. Toplantı odasındaki kırmızı dosyayı bul ve ofisteki masanın gelen kutusu alanına götür."></textarea>
+        <button type="submit" class="btn primary">Gönder <kbd>⏎</kbd></button>
+      </form>
+      <div class="chips" id="examples" aria-label="Örnek komutlar"></div>
+    </section>
+
+    <section>
+      <h2>Senaryo</h2>
+      <label for="scenario" class="sr">Senaryo</label>
+      <select id="scenario"><option value="">— Serbest mod —</option></select>
+      <p class="hint" id="scenario-shows"></p>
+      <label class="check"><input type="checkbox" id="auto-answer" checked> Senaryodaki yanıtları otomatik ver</label>
+      <button class="btn" id="load">Senaryoyu başlat</button>
+    </section>
+
+    <section>
+      <h2>Dil katmanı ve mimari</h2>
+      <label for="backend">Dil modeli</label>
+      <select id="backend"></select>
+      <label for="arch">Mimari</label>
+      <select id="arch"></select>
+      <label for="k">Öz-tutarlılık örneği (k)</label>
+      <select id="k"><option>1</option><option>3</option><option>5</option></select>
+    </section>
+
+    <section>
+      <h2>Ortamı değiştir</h2>
+      <div class="events" id="events"></div>
+    </section>
+  </aside>
+
+  <!-- center: world -->
+  <section class="panel stage" aria-label="Simülasyon">
+    <div class="stage-bar">
+      <button class="btn icon" id="play" aria-label="Oynat/duraklat">▶</button>
+      <button class="btn icon" id="step" aria-label="Bir adım">⏭</button>
+      <label class="speed">Hız <input type="range" id="speed" min="1" max="10" value="6"></label>
+      <label class="check"><input type="checkbox" id="show-belief" checked> Robotun haritası</label>
+      <label class="check"><input type="checkbox" id="show-truth" checked> Gerçek dünya</label>
+      <span class="spacer"></span>
+      <span class="legend"><i class="sw robot"></i>robot <i class="sw path"></i>rota <i class="sw ghost"></i>haritadaki yer <i class="sw stairs"></i>yasak</span>
+    </div>
+    <div class="canvas-wrap"><canvas id="world" width="1050" height="575" aria-label="Ofis haritası"></canvas></div>
+
+    <div class="question" id="question" hidden aria-live="assertive">
+      <div class="q-head"><span class="q-icon" aria-hidden="true">?</span><p id="q-text"></p></div>
+      <div class="q-opts" id="q-opts"></div>
+      <form id="q-form" class="q-free">
+        <label for="q-input" class="sr">Yanıt</label>
+        <input id="q-input" placeholder="ya da kendi cümlenle yanıtla…" autocomplete="off">
+        <button class="btn primary" type="submit">Yanıtla</button>
+      </form>
+    </div>
+    <div class="outcome" id="outcome" hidden></div>
+  </section>
+
+  <!-- right: reasoning -->
+  <aside class="panel side right" aria-label="Karar zinciri">
+    <section>
+      <h2>Karar zinciri</h2>
+      <ol class="pipeline" id="pipeline">
+        <li data-k="lang"><b>1</b> Dil yorumu</li>
+        <li data-k="check"><b>2</b> Komutla geri kontrol</li>
+        <li data-k="ground"><b>3</b> Eşleme (harita + kamera)</li>
+        <li data-k="verify"><b>4</b> Plan doğrulama</li>
+        <li data-k="exec"><b>5</b> Davranış ağacı</li>
+      </ol>
+      <pre class="spec mono" id="spec">—</pre>
+    </section>
+    <section>
+      <h2>Plan</h2>
+      <ol class="steps mono" id="steps"></ol>
+    </section>
+    <section class="metrics" id="metrics"></section>
+    <section class="log-wrap">
+      <h2>Olay günlüğü</h2>
+      <ol class="log" id="log" aria-live="polite"></ol>
+    </section>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
