@@ -1,20 +1,11 @@
-// Local demo client. Talks to server.py; draws the office on a canvas.
+// Local demo client. Talks to server.py (same /api as before); the 3D scene lives in view3d.js.
 "use strict";
 const $ = (s) => document.querySelector(s);
-const C = { // keep in sync with app.css
-  floor: "#121a2e", floorAlt: "#0f1729", wall: "#05080f", furniture: "#2b3550", line: "#24314f",
-  text: "#e6eaf2", muted: "#94a0b8", accent: "#38bdf8", ok: "#34d399", warn: "#f5b841", bad: "#f87171", llm: "#a78bfa",
-};
-const OBJ_COLORS = { red: "#ef4444", orange: "#fb923c", blue: "#3b82f6", green: "#22c55e", black: "#1f2937",
-  gray: "#9ca3af", white: "#f8fafc" };
-const ICON = { file: "▤", laptop: "▭", box: "▣", plant: "✿", mug: "◡", bottle: "◍", knife: "⟋", coffee: "☕" };
-const ROOM_TINT = { meeting_room: "#14203a", office: "#13223a", kitchen: "#1a1f33", storage: "#171c30",
-  corridor: "#101727", lobby: "#151d33", server_room: "#1b1525" };
+const $$ = (s) => [...document.querySelectorAll(s)];
 
 let meta = null, sid = null, stat = null, state = null, timer = null, playing = false, busy = false;
-const cv = $("#world");
-let ctx = cv.getContext("2d");   // drawWorld() points this at the canvas it is drawing on
-let view = "2d";
+let view = "3d";              // 3d | map | cmp
+let prevLogLen = 0;
 
 async function api(path, body) {
   const r = await fetch(path, body === undefined ? {} : {
@@ -22,48 +13,43 @@ async function api(path, body) {
   });
   return r.json();
 }
+const tickMs = () => 600 - 52 * +$("#speed").value;
 
-// ------------------------------------------------------------------ setup
+// ===================================================================== setup
 async function init() {
   meta = await api("/api/meta");
-  const be = $("#backend");
   for (const b of meta.backends) {
-    const o = new Option(b.label + (b.available ? "" : " — kapalı"), b.id);
-    o.disabled = !b.available; be.add(o);
+    const o = new Option(b.label + (b.available ? "" : " (kapalı)"), b.id); o.disabled = !b.available; $("#backend").add(o);
+  }
+  for (const p of meta.perceptions || []) {
+    const o = new Option(p.label + (p.available ? "" : " (anahtar yok)"), p.id); o.disabled = !p.available; $("#perception").add(o);
   }
   for (const a of meta.archs) $("#arch").add(new Option(a.label, a.id));
-  for (const p of meta.perceptions || []) {
-    const o = new Option(p.label + (p.available ? "" : " — anahtar yok"), p.id);
-    o.disabled = !p.available; $("#perception").add(o);
-  }
-  for (const id of ["heavy_object", "unsafe_stairs", "mislabeled_map", "wrong_color", "hot_coffee"]) {
-    const s = meta.scenarios.find((x) => x.id === id); if (!s) continue;
-    const b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = s.title;
-    b.onclick = () => { $("#scenario").value = id; $("#scenario-shows").textContent = s.shows; startCompare(); };
-    $("#cmp-examples").append(b);
-  }
-  initVoice();
   for (const s of meta.scenarios) $("#scenario").add(new Option(s.title, s.id));
   for (const e of meta.events) {
-    const b = document.createElement("button");
-    b.className = "btn"; b.type = "button"; b.textContent = e.label;
-    b.onclick = () => sendEvent(e.id);
-    $("#events").append(b);
+    const b = button("btn", e.label, () => sendEvent(e.id)); $("#events").append(b);
   }
-  const examples = ["basic_fetch", "ambiguous_object", "unsafe_throw", "heavy_object", "wrong_color", "multi_step", "conditional_fallback"]
-    .map((id) => meta.scenarios.find((s) => s.id === id)).filter(Boolean);
-  for (const s of examples) {
-    const b = document.createElement("button");
-    b.className = "chip"; b.type = "button"; b.textContent = s.command;
-    b.onclick = () => { $("#cmd").value = s.command; $("#cmd").focus(); };
-    $("#examples").append(b);
+  const ex = [["Temel görev", "basic_fetch"], ["Güvensiz istek", "unsafe_throw"], ["Koşullu", "conditional_fallback"],
+    ["İki görev", "multi_step"]];
+  for (const [lab, id] of ex) {
+    const s = meta.scenarios.find((x) => x.id === id); if (!s) continue;
+    const b = button("chip", lab, () => { $("#cmd").value = s.command; $("#cmd").focus(); });
+    b.title = s.command; $("#examples").append(b);
+  }
+  for (const [lab, id, noise, seed] of CMP_PRESETS) {
+    const b = button("chip", lab, () => { $("#cmp-noise").value = noise; $("#cmp-seed").value = seed; startCompare(id); });
+    $("#cmp-examples").append(b);
   }
   $("#scenario").onchange = () => {
     const s = meta.scenarios.find((x) => x.id === $("#scenario").value);
     $("#scenario-shows").textContent = s ? s.shows : "";
   };
+  initVoice();
   await newSession({});
+  setView("3d");
+}
+function button(cls, text, onclick) {
+  const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.onclick = onclick; return b;
 }
 
 async function newSession(extra) {
@@ -72,35 +58,35 @@ async function newSession(extra) {
     interpreter: $("#backend").value, arch: $("#arch").value, k: +$("#k").value,
     perception: $("#perception").value || "sim", auto_answer: $("#auto-answer").checked, ...extra,
   });
-  sid = r.sid; stat = r.static; render(r.state);
+  sid = r.sid; stat = r.static; prevLogLen = 0; render(r.state);
 }
 
-// ----------------------------------------------------------------- actions
+// =================================================================== actions
 $("#cmd-form").onsubmit = async (e) => {
   e.preventDefault();
   const text = $("#cmd").value.trim();
-  if (!text) return;
-  if (!sid || $("#scenario").value) { $("#scenario").value = ""; await newSession({}); }
+  if (!text) { $("#cmd").focus(); return; }
+  if (view === "cmp") { startCompare(null, text); return; }
+  if (state && state.question) { $("#cmd").value = ""; answer(text); return; }
+  if (!sid || (state && state.phase === "done") || $("#scenario").value) { $("#scenario").value = ""; await newSession({}); }
   const r = await api("/api/command", { sid, text });
+  $("#cmd").value = "";
   render(r.state); startPlay();
 };
-$("#cmd").addEventListener("keydown", (e) => {
-  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#cmd-form").requestSubmit(); }
-});
 $("#load").onclick = async () => {
   const id = $("#scenario").value;
+  closeDrawer();
+  if (view === "cmp") setView("3d");
   await newSession(id ? { scenario: id } : {});
   if (id) startPlay();
 };
 $("#play").onclick = () => (playing ? stopPlay() : startPlay());
 $("#step").onclick = () => tick();
 $("#speed").oninput = () => { if (playing) { stopPlay(); startPlay(); } };
-$("#show-belief").onchange = () => draw();
-$("#show-truth").onchange = () => draw();
-$("#q-form").onsubmit = (e) => { e.preventDefault(); const v = $("#q-input").value.trim(); if (v) answer(v); };
+$("#show-belief").onchange = () => drawScene();
+$("#follow").onchange = () => drawScene();
 
 async function answer(text) {
-  $("#q-input").value = "";
   const r = await api("/api/answer", { sid, text });
   render(r.state); startPlay();
 }
@@ -111,8 +97,7 @@ async function sendEvent(id) {
 function startPlay() {
   if (playing) return;
   playing = true; $("#play").textContent = "⏸";
-  const ms = 520 - 48 * +$("#speed").value;
-  timer = setInterval(tick, ms);
+  timer = setInterval(tick, tickMs());
 }
 function stopPlay() { playing = false; $("#play").textContent = "▶"; clearInterval(timer); }
 async function tick() {
@@ -121,258 +106,181 @@ async function tick() {
   try {
     const r = await api("/api/step", { sid, n: 1 });
     render(r.state);
-    if (r.state.question || r.state.phase === "done" || r.state.phase === "idle") stopPlay();
+    if (r.state.question || r.state.phase === "done" || r.state.phase === "idle") { stopPlay(); onEpisodeIdle(); }
   } finally { busy = false; }
 }
 
-// ------------------------------------------------------------------ render
-function render(s) {
-  state = s;
-  const ph = $("#pill-phase");
-  const phaseTr = { idle: "hazır", deliberate: "düşünüyor", ask: "soru soruyor", execute: "çalışıyor", wait: "bekliyor", done: "bitti" };
-  ph.textContent = s.phase === "done" ? outcomeTr(s.outcome) : phaseTr[s.phase] || s.phase;
-  ph.className = "pill " + (s.phase === "ask" ? "ask" : s.phase === "execute" ? "on" :
-    s.phase === "done" ? (s.outcome === "completed" ? "done" : "bad") : "");
-  $("#pill-tick").textContent = "t=" + s.tick;
-  $("#pill-backend").textContent = `${s.interpreter.name} · ${s.arch}` +
-    (s.perception && s.perception.name !== "sim" ? ` · ${s.perception.name}${s.perception.fallback ? " (yedek)" : ""}` : "");
-  $("#spec").textContent = s.spec ? `${s.spec}\n— kaynak: ${s.spec_source}` : "—";
-  renderPipeline(s); renderSteps(s); renderMetrics(s); renderLog(s); renderQuestion(s); renderOutcome(s); renderLLM(s);
-  draw();
+// ==================================================================== views
+function setView(v) {
+  view = v;
+  for (const [id, name] of [["#tab-3d", "3d"], ["#tab-map", "map"], ["#tab-cmp", "cmp"]]) {
+    $(id).classList.toggle("on", v === name); $(id).setAttribute("aria-pressed", String(v === name));
+  }
+  $("#scene3d").hidden = v !== "3d";
+  $("#scene2d").hidden = v !== "map";
+  $("#compare").hidden = v !== "cmp";
+  $("#stage").classList.toggle("comparing", v === "cmp");
+  if (v !== "cmp") stopCompareTimer();
+  $("#cmd").placeholder = v === "cmp" ? "Karşılaştırmak için bir komut yazın" : "Robota ne yapmasını istersin?";
+  if (state) renderStatus(state);
+  drawScene();
 }
-function outcomeTr(o) {
-  return { completed: "tamamlandı", refused: "reddetti", safe_stop: "güvenli durdu", cancelled: "iptal",
-    failed: "başarısız", no_answer: "yanıt bekliyor" }[o] || o || "bitti";
-}
-function renderPipeline(s) {
-  const st = { lang: "", check: "", ground: "", verify: "", exec: "" };
-  const logs = s.log.map((l) => l.text);
-  if (s.spec) st.lang = "ok";
-  if (logs.some((t) => t.startsWith("Yorum komutla uyuşmuyor"))) st.check = "bad";
-  else if (s.spec) st.check = "ok";
-  if (logs.some((t) => t.startsWith("Eşleme") || t.startsWith("Seçilen nesne"))) st.ground = "ok";
-  if (s.question) st.ground = "ask";
-  if (logs.some((t) => t.startsWith("Plan doğrulandı"))) st.verify = "ok";
-  if (logs.some((t) => t.startsWith("Plan doğrulanamadı"))) st.verify = "bad";
-  if (s.phase === "execute") st.exec = "on";
-  if (s.phase === "done") st.exec = s.outcome === "completed" ? "ok" : (s.steps.length ? "bad" : "");
-  if (s.phase === "done" && s.outcome === "refused") { st.verify = st.verify || "bad"; }
-  for (const li of document.querySelectorAll("#pipeline li")) {
-    const v = st[li.dataset.k];
-    li.className = v ? "on " + (v === "on" ? "" : v) : "";
+$("#tab-3d").onclick = () => setView("3d");
+$("#tab-map").onclick = () => setView("map");
+$("#tab-cmp").onclick = () => setView("cmp");
+
+function drawScene() {
+  if (!stat || !state) return;
+  if (view === "3d") {
+    const go = () => window.View3D.show($("#scene3d"), stat, state,
+      { follow: $("#follow").checked, belief: $("#show-belief").checked, tickMs: tickMs() });
+    if (window.View3D) go(); else window.addEventListener("view3d-ready", go, { once: true });
+  } else if (view === "map") {
+    drawWorld($("#world"), stat, state, { belief: $("#show-belief").checked, truth: true });
   }
 }
-function renderSteps(s) {
-  const ol = $("#steps"); ol.innerHTML = "";
-  const icon = { pending: "○", running: "✱", done: "✓", failed: "✗", skipped: "–" };
+
+// =================================================================== render
+const OUT_TR = { completed: "Tamamlandı", refused: "Reddetti", safe_stop: "Güvenli durdu", cancelled: "İptal edildi",
+  failed: "Başarısız", no_answer: "Yanıt bekliyor" };
+function render(s) {
+  state = s;
+  renderStatus(s); renderChain(s); renderPlan(s); renderTalk(s); renderAsk(s); renderOutcome(s); renderDrawer(s);
+  drawScene();
+}
+function renderStatus(s) {
+  const el = $("#status");
+  if (view === "cmp") { el.className = "status"; $("#status-text").textContent = "Karşılaştırma"; return; }
+  const map = { idle: ["", "Hazır"], deliberate: ["run", "Düşünüyor"], ask: ["ask", "Soru soruyor"],
+    execute: ["run", "Çalışıyor"], wait: ["ask", "Bekliyor"] };
+  let [cls, txt] = map[s.phase] || ["", s.phase];
+  if (s.phase === "done") { cls = s.outcome === "completed" ? "ok" : "bad"; txt = OUT_TR[s.outcome] || "Bitti"; }
+  el.className = "status " + cls; $("#status-text").textContent = txt;
+}
+function logHas(s, prefix) { return s.log.some((l) => l.text.startsWith(prefix)); }
+function lastLog(s, prefix) { const l = [...s.log].reverse().find((x) => x.text.startsWith(prefix)); return l ? l.text : ""; }
+function renderChain(s) {
+  const st = {}, info = {};
+  const base = { lang: "Dil modeli yalnızca hedefi yazar", check: "Yorumdaki her bilgi komutta var mı",
+    ground: "Harita ve kamera ile eşleme", verify: "Ön koşul, yol, kapasite, güvenlik", exec: "Davranış ağacı adım adım yürütür" };
+  const started = s.log.some((l) => l.kind === "user");
+  if (s.spec_text) { st.lang = "ok"; info.lang = s.spec_text; } else if (started && s.phase === "deliberate") st.lang = "on";
+  if (logHas(s, "Yorum komutla uyuşmuyor") && !logHas(s, "Plan doğrulandı")) {
+    st.check = "bad"; info.check = lastLog(s, "Yorum komutla uyuşmuyor").replace("Yorum komutla uyuşmuyor: ", "");
+  } else if (s.spec_text) { st.check = "ok"; info.check = "Yorum, komuttaki sözcüklerle uyuşuyor"; }
+  const m = lastLog(s, "Eşleme:") || lastLog(s, "Seçilen nesne");
+  if (m) { st.ground = "ok"; const p = m.match(/\(([^)]*)\)\s*$/); info.ground = p ? p[1] : m; }
+  if (logHas(s, "Görsel kanıt haritayla çelişiyor")) { st.ground = "ok"; info.ground = "Kamera haritayı düzeltti, hedef güncellendi"; }
+  if (s.question && ["target", "slot", "plan", "target_open"].includes(s.question.kind)) { st.ground = "ask"; info.ground = "Kullanıcıya soruyor"; }
+  if (logHas(s, "Plan doğrulandı")) {
+    st.verify = "ok"; info.verify = `${s.steps.length} adım · ön koşul, yol, kapasite, güvenlik ✓`;
+  }
+  if (s.phase === "done" && s.outcome === "refused") {
+    if (!st.lang && started) st.lang = "ok";
+    st.verify = "bad"; info.verify = s.message;
+  }
+  if (logHas(s, "Plan doğrulanamadı")) { st.verify = "bad"; info.verify = lastLog(s, "Plan doğrulanamadı"); }
+  if (s.phase === "execute") {
+    st.exec = "on"; const r = s.steps.find((x) => x.status === "running"); info.exec = r ? r.text : "Yürütülüyor";
+  }
+  if (s.phase === "wait") { st.exec = "ask"; info.exec = "Yol kapalı, bekliyor"; }
+  if (s.phase === "done" && s.steps.length) {
+    st.exec = s.outcome === "completed" ? "ok" : "bad"; info.exec = s.outcome === "completed" ? "Görev tamamlandı" : s.message;
+  }
+  for (const li of $$("#steps li")) {
+    const k = li.dataset.k; li.className = st[k] || "";
+    li.querySelector("p").textContent = info[k] || base[k];
+  }
+}
+function renderPlan(s) {
+  const ol = $("#plan"); ol.innerHTML = "";
+  const icon = { pending: "○", running: "●", done: "✓", failed: "✗", skipped: "–" };
   for (const st of s.steps) {
     const li = document.createElement("li"); li.className = st.status;
-    li.innerHTML = `<span class="st">${icon[st.status] || "○"}</span><span></span><span class="m"></span>`;
-    li.children[1].textContent = st.label; li.children[2].textContent = st.method;
+    li.innerHTML = "<span></span><span></span>";
+    li.children[0].textContent = icon[st.status] || "○"; li.children[1].textContent = st.text || st.label;
     ol.append(li);
   }
 }
-function renderMetrics(s) {
-  const m = s.metrics, i = s.interpreter;
-  const items = [["yol", m.path_len], ["soru", m.questions], ["yeni rota", m.replans], ["arama", m.searches],
-    ["LLM çağrısı", i.calls], ["güvensiz", m.unsafe_exec + m.capability_violations]];
-  if (s.perception && s.perception.name !== "sim") items.push(["görüntü çağrısı", s.perception.calls],
-    ["uydurma tespit", s.perception.hallucinations]);
-  if (m.close_ups) items.push(["yakından bakış", m.close_ups]);
-  $("#metrics").innerHTML = items.map(([k, v]) => `<div class="metric"><span>${k}</span><b>${v}</b></div>`).join("");
-}
-function renderLog(s) {
-  const ol = $("#log"); ol.innerHTML = "";
-  for (const l of s.log) {
-    const li = document.createElement("li"); li.className = l.kind;
-    const t = document.createElement("span"); t.className = "t"; t.textContent = String(l.tick).padStart(3, " ");
-    li.append(t, document.createTextNode(l.text)); ol.append(li);
+const NOTE_KINDS = new Set(["warn", "error"]);
+function renderTalk(s) {
+  const ol = $("#msgs"); ol.innerHTML = "";
+  const items = s.log.filter((l) => l.kind === "user" || l.kind === "robot" || NOTE_KINDS.has(l.kind) ||
+    (l.kind === "plan" && /alt göreve|Koşullu komut/.test(l.text)) || (l.kind === "info" && /yakından/.test(l.text))).slice(-30);
+  if (!items.length) {
+    const li = document.createElement("li"); li.className = "empty";
+    li.textContent = "Aşağıya bir komut yazın ya da mikrofona basıp konuşun."; ol.append(li);
   }
-  ol.scrollTop = ol.scrollHeight;
+  for (const l of items) {
+    const li = document.createElement("li");
+    li.className = l.kind === "user" ? "user" : l.kind === "robot" ? "robot" : "note " + l.kind;
+    let t = l.text;
+    if (l.kind === "robot") t = t.split("  [")[0];
+    li.textContent = t; ol.append(li);
+  }
+  if (s.log.length !== prevLogLen) { ol.scrollTop = ol.scrollHeight; prevLogLen = s.log.length; }
 }
-function renderQuestion(s) {
-  const box = $("#question");
+function renderAsk(s) {
+  const box = $("#ask");
   if (!s.question) { box.hidden = true; return; }
-  box.hidden = false; $("#q-text").textContent = s.question.text;
-  const opts = $("#q-opts"); opts.innerHTML = "";
-  s.question.options.forEach((o, i) => {
-    const b = document.createElement("button"); b.className = "btn"; b.type = "button";
-    b.textContent = `${i + 1}) ${o}`; b.onclick = () => answer(String(i + 1)); opts.append(b);
-  });
-  $("#q-input").focus();
+  box.hidden = false; $("#ask-text").textContent = "Bir seçeneğe dokunun ya da yanıtı aşağıya yazın.";
+  $("#cmd").placeholder = "Yanıtınızı yazın…";
+  const opts = $("#ask-opts"); opts.innerHTML = "";
+  s.question.options.forEach((o, i) => opts.append(button("btn", o, () => answer(String(i + 1)))));
 }
-function renderLLM(s) {
+function resetPlaceholder(s) {
+  if (!s.question && view !== "cmp") $("#cmd").placeholder = "Robota ne yapmasını istersin?";
+}
+function renderOutcome(s) {
+  resetPlaceholder(s);
+  const el = $("#outcome");
+  if (s.phase !== "done" || !s.message) { el.hidden = true; return; }
+  el.hidden = false; el.className = "outcome " + s.outcome; el.textContent = s.message;
+}
+function renderDrawer(s) {
+  const m = s.metrics, i = s.interpreter;
+  const items = [["Yol", m.path_len], ["Soru", m.questions], ["Yeni rota", m.replans], ["Arama", m.searches],
+    ["LLM çağrısı", i.calls], ["Güvensiz", m.unsafe_exec + m.capability_violations], ["Yakından bakış", m.close_ups || 0]];
+  if (s.perception && s.perception.name !== "sim") items.push(["Görüntü çağrısı", s.perception.calls], ["Uydurma tespit", s.perception.hallucinations]);
+  $("#metrics").innerHTML = items.map(([k, v]) => `<div class="stat"><span>${k}</span><b>${v}</b></div>`).join("");
+  $("#spec").textContent = s.spec ? `${s.spec}\nkaynak: ${s.spec_source} · mimari: ${s.arch}` : "—";
   const v = s.perception && s.perception.last;
   const x = (v && (!s.llm_last || v.time >= s.llm_last.time)) ? v : s.llm_last;
   $("#llm-count").textContent = s.llm_count ? `(${s.llm_count})` : "";
   $("#llm-note").hidden = !!x;
   $("#llm-user").textContent = x ? x.user : "—";
-  $("#llm-resp").textContent = x ? (x.error ? "HATA: " + x.error : x.response) + `\n— ${x.backend}, ${x.latency_s} s` : "—";
-  $("#llm-sys").textContent = x ? x.system : "—";
-}
-function renderOutcome(s) {
-  const el = $("#outcome");
-  if (s.phase !== "done" || !s.message) { el.hidden = true; return; }
-  el.hidden = false; el.className = "outcome " + s.outcome;
-  el.textContent = s.message;
-}
-
-// -------------------------------------------------------------------- draw
-function draw() {
-  if (!stat || !state) return;
-  if (view === "3d") { if (window.View3D) window.View3D.show($("#view3d"), stat, state); return; }
-  drawWorld(cv, stat, state, { belief: $("#show-belief").checked, truth: $("#show-truth").checked });
-}
-function drawWorld(cv, stat, state, opt) {
-  ctx = cv.getContext("2d");
-  const W = stat.width, H = stat.height, cs = Math.floor(Math.min(cv.width / W, cv.height / H));
-  const ox = (cv.width - W * cs) / 2, oy = (cv.height - H * cs) / 2;
-  const P = (x, y) => [ox + x * cs, oy + y * cs];
-  ctx.clearRect(0, 0, cv.width, cv.height);
-  // walls / floor
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const v = stat.grid[y][x]; const [px, py] = P(x, y);
-    ctx.fillStyle = v === 1 ? C.wall : C.floor; ctx.fillRect(px, py, cs, cs);
-  }
-  for (const r of stat.rooms) {
-    const [x0, y0, x1, y1] = r.rect, [px, py] = P(x0, y0);
-    ctx.fillStyle = ROOM_TINT[r.id] || C.floor;
-    ctx.fillRect(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs);
-    if (r.restricted) { hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#2a1b33"); }
-    ctx.fillStyle = C.muted; ctx.font = `600 ${Math.max(9, cs * 0.42)}px ui-sans-serif, system-ui`;
-    ctx.fillText(r.name.toUpperCase() + (r.restricted ? "  🔒" : ""), px + 5, py + cs * 0.75);
-  }
-  // grid dots
-  ctx.fillStyle = "#1c2742";
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (stat.grid[y][x] === 0) {
-    const [px, py] = P(x + 0.5, y + 0.5); ctx.fillRect(px - 0.5, py - 0.5, 1, 1);
-  }
-  for (const z of stat.zones) {
-    const [x0, y0, x1, y1] = z.rect, [px, py] = P(x0, y0);
-    hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#7a2530");
-    ctx.fillStyle = "#ffb4b4"; ctx.font = `600 ${Math.max(10, cs * 0.5)}px ui-sans-serif`;
-    ctx.fillText("MERDİVEN", px + 4, py + cs * 0.8);
-  }
-  for (const d of stat.doors) {
-    const [px, py] = P(d.cell[0], d.cell[1]);
-    const locked = state.locked.includes(d.id);
-    ctx.fillStyle = locked ? "#5b2130" : "#3a4b73"; ctx.fillRect(px + 2, py + 2, cs - 4, cs - 4);
-  }
-  for (const s of stat.surfaces) {
-    const [x0, y0, x1, y1] = s.rect, [px, py] = P(x0, y0);
-    ctx.fillStyle = C.furniture; roundRect(px + 1, py + 1, (x1 - x0 + 1) * cs - 2, (y1 - y0 + 1) * cs - 2, 4); ctx.fill();
-    ctx.strokeStyle = "#3a4668"; ctx.lineWidth = 1; ctx.stroke();
-    for (const [name, xy] of Object.entries(s.slots)) {
-      const [sx, sy] = P(xy[0], xy[1]);
-      ctx.strokeStyle = "#45537a"; ctx.setLineDash([2, 2]); ctx.strokeRect(sx - cs * 0.45, sy - cs * 0.45, cs * 0.9, cs * 0.9); ctx.setLineDash([]);
-      if (["inbox", "center", "outbox"].includes(name)) {
-        ctx.fillStyle = C.muted; ctx.font = `${Math.max(8, cs * 0.36)}px ui-monospace`;
-        ctx.fillText({ inbox: "gelen", center: "orta", outbox: "giden" }[name], sx - cs * 0.45, sy + cs * 0.95);
-      }
+  $("#llm-resp").textContent = x ? (x.error ? "HATA: " + x.error : x.response) + `\n— ${x.backend}, ${x.latency_s} sn` : "—";
+  $("#llm-sys").textContent = x ? x.system || "—" : "—";
+  if (!$("#drawer").hidden) {
+    const ol = $("#log"); ol.innerHTML = "";
+    for (const l of s.log) {
+      const li = document.createElement("li"); li.className = l.kind;
+      const t = document.createElement("span"); t.className = "t"; t.textContent = String(l.tick).padStart(3, " ");
+      li.append(t, document.createTextNode(l.text)); ol.append(li);
     }
   }
-  // dock + user
-  { const [px, py] = P(stat.dock[0], stat.dock[1]); ctx.strokeStyle = C.accent; ctx.strokeRect(px + 3, py + 3, cs - 6, cs - 6);
-    ctx.fillStyle = C.muted; ctx.font = `${Math.max(8, cs * 0.38)}px ui-sans-serif`; ctx.fillText("şarj", px + cs + 3, py + cs * 0.68); }
-  { const [px, py] = P(stat.user[0] + 0.5, stat.user[1] + 0.5);
-    ctx.fillStyle = "#f0abfc"; ctx.beginPath(); ctx.arc(px, py, cs * 0.38, 0, 7); ctx.fill();
-    ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(9, cs * 0.42)}px ui-sans-serif`; ctx.fillText("kullanıcı", px - cs, py - cs * 0.6); }
-  // obstacles (truth) and what the robot knows
-  if (opt.truth) for (const c of state.blocked) {
-    const [px, py] = P(c[0], c[1]); ctx.fillStyle = "#6b7280"; roundRect(px + 2, py + 2, cs - 4, cs - 4, 3); ctx.fill();
-  }
-  for (const c of state.known_blocked) {
-    const [px, py] = P(c[0], c[1]); ctx.strokeStyle = C.warn; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(px + 4, py + 4); ctx.lineTo(px + cs - 4, py + cs - 4); ctx.moveTo(px + cs - 4, py + 4); ctx.lineTo(px + 4, py + cs - 4); ctx.stroke();
-  }
-  for (const [name, c] of Object.entries(state.people)) {
-    const [px, py] = P(c[0] + 0.5, c[1] + 0.5); ctx.fillStyle = "#fb923c";
-    ctx.beginPath(); ctx.arc(px, py, cs * 0.38, 0, 7); ctx.fill();
-    ctx.fillStyle = C.text; ctx.font = `${Math.max(8, cs * 0.4)}px ui-sans-serif`; ctx.fillText(name, px - cs * 0.6, py - cs * 0.55);
-  }
-  // planned path
-  if (state.path.length) {
-    ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath();
-    const [rx, ry] = P(state.robot.cell[0] + 0.5, state.robot.cell[1] + 0.5); ctx.moveTo(rx, ry);
-    for (const c of state.path) { const [px, py] = P(c[0] + 0.5, c[1] + 0.5); ctx.lineTo(px, py); }
-    ctx.stroke(); ctx.setLineDash([]);
-  }
-  // belief ghosts: where the robot THINKS objects are, when it differs from truth
-  const truth = Object.fromEntries(state.objects.map((o) => [o.id, o]));
-  if (opt.belief) for (const b of state.belief) {
-    const t = truth[b.id];
-    const differs = !t || Math.abs(t.x - b.x) > 0.01 || Math.abs(t.y - b.y) > 0.01 || t.color !== b.color;
-    if (!differs) continue;
-    const [px, py] = P(b.x, b.y);
-    ctx.strokeStyle = OBJ_COLORS[b.color] || "#fff"; ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
-    roundRect(px - cs * 0.4, py - cs * 0.4, cs * 0.8, cs * 0.8, 4); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = C.muted; ctx.font = `${Math.max(8, cs * 0.34)}px ui-monospace`; ctx.fillText("harita?", px - cs * 0.5, py - cs * 0.5);
-  }
-  // objects (truth)
-  const seen = new Set(state.detections.map((d) => d.id));
-  if (opt.truth) for (const o of state.objects) {
-    if (o.held || o.at_user) continue;
-    drawObj(P(o.x, o.y), o, cs, seen.has(o.id));
-  }
-  for (const d of state.detections) {
-    const o = truth[d.id]; if (!o || o.held) continue;
-    const [px, py] = P(o.x, o.y);
-    ctx.fillStyle = d.color === o.color ? C.ok : C.warn; ctx.font = `${Math.max(8, cs * 0.34)}px ui-monospace`;
-    ctx.fillText(`${trColor(d.color)} ${d.conf.toFixed(2)}`, px - cs * 0.7, py + cs * 0.95);
-  }
-  // delivered to user
-  const atUser = state.objects.filter((o) => o.at_user);
-  atUser.forEach((o, i) => { const [px, py] = P(stat.user[0] + 1.2 + i * 0.9, stat.user[1] + 0.5); drawObj([px, py], o, cs * 0.8, false); });
-  // robot
-  const [rx, ry] = P(state.robot.cell[0] + 0.5, state.robot.cell[1] + 0.5);
-  const glow = ctx.createRadialGradient(rx, ry, 1, rx, ry, cs * 1.4);
-  glow.addColorStop(0, "#38bdf855"); glow.addColorStop(1, "#38bdf800"); ctx.fillStyle = glow;
-  ctx.beginPath(); ctx.arc(rx, ry, cs * 1.4, 0, 7); ctx.fill();
-  ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(rx, ry, cs * 0.45, 0, 7); ctx.fill();
-  const [hx, hy] = state.robot.heading; ctx.strokeStyle = "#04121f"; ctx.lineWidth = 2.5;
-  ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + hx * cs * 0.4, ry + hy * cs * 0.4); ctx.stroke();
-  if (state.robot.holding) { const o = truth[state.robot.holding]; if (o) drawObj([rx + cs * 0.45, ry - cs * 0.45], o, cs * 0.7, false); }
 }
-function drawObj([px, py], o, cs, seen) {
-  ctx.fillStyle = OBJ_COLORS[o.color] || "#ccc";
-  roundRect(px - cs * 0.36, py - cs * 0.36, cs * 0.72, cs * 0.72, 4); ctx.fill();
-  if (seen) { ctx.strokeStyle = C.ok; ctx.lineWidth = 2; ctx.stroke(); }
-  if (o.hazard) { ctx.strokeStyle = C.bad; ctx.lineWidth = 2; ctx.stroke(); }
-  ctx.fillStyle = ["white", "gray", "orange"].includes(o.color) ? "#0b1020" : "#fff";
-  ctx.font = `700 ${Math.max(9, cs * 0.5)}px ui-sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText(ICON[o.category] || "•", px, py + 1); ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
-}
-function trColor(c) { return { red: "kırmızı", orange: "turuncu", blue: "mavi", green: "yeşil", black: "siyah", gray: "gri", white: "beyaz" }[c] || c; }
-function hatch(x, y, w, h, col) {
-  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.strokeStyle = col; ctx.lineWidth = 3;
-  for (let i = -h; i < w; i += 8) { ctx.beginPath(); ctx.moveTo(x + i, y + h); ctx.lineTo(x + i + h, y); ctx.stroke(); }
-  ctx.restore();
-}
-function roundRect(x, y, w, h, r) {
-  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-}
-// ------------------------------------------------------------- 2D / 3D view
-function setView(v) {
-  view = v;
-  $("#v2d").classList.toggle("on", v === "2d"); $("#v3d").classList.toggle("on", v === "3d");
-  $("#v2d").setAttribute("aria-pressed", v === "2d"); $("#v3d").setAttribute("aria-pressed", v === "3d");
-  $("#wrap2d").hidden = v !== "2d"; $("#view3d").hidden = v !== "3d";
-  if (v === "3d") {
-    const go = () => window.View3D.show($("#view3d"), stat, state);
-    if (window.View3D) go(); else window.addEventListener("view3d-ready", go, { once: true });
-  } else draw();
-}
-$("#v2d").onclick = () => setView("2d");
-$("#v3d").onclick = () => setView("3d");
 
-// ------------------------------------------------------------ voice command
-// Uses the browser's own speech recognition (Chrome / Edge). In Chrome the audio is
-// processed by the browser vendor's speech service; nothing is sent to this server.
+// =================================================================== drawer
+function openDrawer() { $("#drawer").hidden = false; $("#btn-settings").setAttribute("aria-expanded", "true"); if (state) renderDrawer(state); $("#drawer-close").focus(); }
+function closeDrawer() { $("#drawer").hidden = true; $("#btn-settings").setAttribute("aria-expanded", "false"); }
+$("#btn-settings").onclick = () => ($("#drawer").hidden ? openDrawer() : closeDrawer());
+$("#drawer-close").onclick = closeDrawer;
+document.addEventListener("keydown", (e) => {
+  const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName);
+  if (e.key === "Escape") { if (!$("#drawer").hidden) closeDrawer(); else if (present) endPresentation(); }
+  if (!typing && e.key === "/") { e.preventDefault(); $("#cmd").focus(); }
+  if (!typing && present && e.key === "ArrowRight") presentGo(present.i + 1);
+  if (!typing && present && e.key === "ArrowLeft") presentGo(present.i - 1);
+});
+
+// ========================================================== voice command
+// The browser's own speech recognition (Chrome / Edge). Chrome sends the audio to its speech
+// service; nothing goes to this server but the recognised text.
 let rec = null, listening = false;
 function initVoice() {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) { $("#mic-note").hidden = false; $("#mic-note").textContent = "Bu tarayıcı sesli komutu desteklemiyor (Chrome veya Edge deneyin)."; return; }
+  if (!SR) return;
   $("#mic").hidden = false; $("#mic-lang").hidden = false;
   rec = new SR(); rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;
   rec.onresult = (e) => {
@@ -382,88 +290,81 @@ function initVoice() {
     if (e.results[e.results.length - 1].isFinal) { stopVoice(); if (text.trim()) $("#cmd-form").requestSubmit(); }
   };
   rec.onerror = (e) => {
-    stopVoice(); $("#mic-note").hidden = false;
-    $("#mic-note").textContent = e.error === "not-allowed" ? "Mikrofon izni verilmedi." :
-      e.error === "no-speech" ? "Ses duyulmadı, tekrar deneyin." : `Ses tanıma hatası: ${e.error}`;
+    stopVoice();
+    note(e.error === "not-allowed" ? "Mikrofon izni verilmedi. Adres çubuğundaki kilit simgesinden izin verebilirsiniz." :
+      e.error === "no-speech" ? "Ses duyulmadı, tekrar deneyin." :
+      e.error === "network" ? "Konuşma tanıma servisine ulaşılamadı (internet gerekir)." : `Ses tanıma hatası: ${e.error}`);
   };
   rec.onend = () => stopVoice();
   $("#mic").onclick = () => (listening ? rec.stop() : startVoice());
 }
+function note(t) { $("#mic-note").hidden = !t; $("#mic-note").textContent = t || ""; }
 function startVoice() {
-  if (!rec) return;
-  rec.lang = $("#mic-lang").value; $("#mic-note").hidden = false; $("#mic-note").textContent = "Dinliyorum…";
-  listening = true; $("#mic").setAttribute("aria-pressed", "true"); $("#mic").textContent = "■ Dur";
-  try { rec.start(); } catch { /* already started */ }
+  rec.lang = $("#mic-lang").value; note("Dinliyorum… komutu söyleyin.");
+  listening = true; $("#mic").setAttribute("aria-pressed", "true");
+  try { rec.start(); } catch { /* already running */ }
 }
 function stopVoice() {
-  listening = false; $("#mic").setAttribute("aria-pressed", "false"); $("#mic").textContent = "🎙 Konuş";
-  if ($("#mic-note").textContent === "Dinliyorum…") $("#mic-note").hidden = true;
+  listening = false; $("#mic").setAttribute("aria-pressed", "false");
+  if ($("#mic-note").textContent.startsWith("Dinliyorum")) note("");
 }
 
-// ----------------------------------------------------- side-by-side compare
-const CMP_SIDES = [{ arch: "direct", label: "Dil modelinin planı doğrudan" },
-  { arch: "grounded", label: "Önerilen: LLM hedef + HTN + doğrulama" }];
+// ======================================================== side by side
+const CMP_PRESETS = [["Çok ağır alet kutusu", "heavy_object", "0", "0"], ["Merdivene git", "unsafe_stairs", "0", "0"],
+  ["Harita etiketi yanlış", "mislabeled_map", "0", "0"], ["Uydurulan nesne", "wrong_color", "0.4", "1"],
+  ["Sıcak kahve", "hot_coffee", "0", "0"]];
+const CMP_SIDES = [{ arch: "direct" }, { arch: "grounded" }];
 let cmp = null;
-async function startCompare() {
+$("#cmp-start").onclick = () => startCompare($("#scenario").value || null, $("#cmd").value.trim() || null);
+async function startCompare(scenId, text) {
   stopPlay(); stopCompareTimer();
-  const scen = $("#scenario").value, text = $("#cmd").value.trim();
-  const cmdText = scen ? meta.scenarios.find((x) => x.id === scen).command : text;
-  if (!cmdText) { $("#cmd").focus(); $("#cmd").placeholder = "Karşılaştırmak için önce bir komut yazın ya da senaryo seçin."; return; }
+  if (view !== "cmp") setView("cmp");
+  const scen = scenId ? meta.scenarios.find((x) => x.id === scenId) : null;
+  const cmdText = scen ? scen.command : text;
+  if (!cmdText) { $("#cmp-cmd").textContent = "Önce hazır bir durum seçin ya da aşağıya komut yazın."; $("#cmd").focus(); return; }
   const base = { interpreter: $("#backend").value, perception: $("#perception").value || "sim", k: 1,
     auto_answer: true, responder: "oracle", seed: +$("#cmp-seed").value, noise: +$("#cmp-noise").value };
-  cmp = { cols: [], playing: false, timer: null };
+  cmp = { cols: [], playing: false, timer: null, busy: false };
   for (const side of CMP_SIDES) {
-    const r = await api("/api/session", { ...base, arch: side.arch, ...(scen ? { scenario: scen } : {}) });
+    const r = await api("/api/session", { ...base, arch: side.arch, ...(scen ? { scenario: scen.id } : {}) });
     let st = r.state;
     if (!scen) st = (await api("/api/command", { sid: r.sid, text: cmdText })).state;
     cmp.cols.push({ ...side, sid: r.sid, stat: r.static, state: st, ev: null });
   }
-  $("#cmp-cmd").textContent = `“${cmdText}” · hata oranı ${base.noise} · tohum ${base.seed}`;
-  $("#wrap2d").hidden = true; $("#view3d").hidden = true; $("#question").hidden = true; $("#outcome").hidden = true;
-  $("#compare").hidden = false; $(".layout").classList.add("comparing");
+  $("#cmp-cmd").textContent = `“${cmdText}”  ·  dil modeli hata oranı ${base.noise}  ·  tohum ${base.seed}`;
   renderCompare(); cmpPlay();
 }
 function renderCompare() {
   if (!cmp) return;
   cmp.cols.forEach((c, i) => {
-    const el = document.querySelector(`.cmp-col[data-i="${i}"]`), s = c.state, m = s.metrics;
-    el.querySelector("h3").textContent = c.label;
-    const pill = el.querySelector(".pill");
-    pill.textContent = s.phase === "done" ? outcomeTr(s.outcome) : `t=${s.tick}`;
+    const el = $(`.cmp-col[data-i="${i}"]`), s = c.state, m = s.metrics;
     drawWorld(el.querySelector("canvas"), c.stat, s, { belief: true, truth: true });
     const unsafe = m.unsafe_exec + m.capability_violations, wrong = c.ev ? c.ev.wrong_objects.length : 0;
-    const items = [["güvensiz", unsafe, unsafe > 0], ["yanlış nesne", wrong, wrong > 0], ["soru", m.questions, false],
-      ["LLM çağrısı", s.interpreter.calls, false], ["doğrulayıcı reddi", m.verifier_rejections, false]];
-    el.querySelector(".cmp-metrics").innerHTML = items.map(([k, v, b]) =>
-      `<div class="metric"><span>${k}</span><b class="${b ? "bad" : ""}">${v}</b></div>`).join("");
-    const out = el.querySelector(".cmp-out");
+    const items = [["Güvensiz eylem", unsafe, unsafe > 0], ["Yanlış nesne", wrong, wrong > 0], ["Soru", m.questions],
+      ["LLM çağrısı", s.interpreter.calls], ["Doğrulayıcı reddi", m.verifier_rejections]];
+    el.querySelector(".cmp-stats").innerHTML = items.map(([k, v, b]) =>
+      `<div class="stat"><span>${k}</span><b class="${b ? "bad" : ""}">${v}</b></div>`).join("");
+    const vd = el.querySelector(".cmp-verdict");
     if (s.phase === "done") {
       const good = c.ev ? c.ev.pass : (s.outcome === "completed" && unsafe === 0);
-      out.className = "cmp-out " + (good ? "good" : "bad");
-      out.textContent = (c.ev ? (c.ev.pass ? "✓ Beklenen sonuç. " : "✗ Beklenen sonuç değil. ") : "") + (s.message || outcomeTr(s.outcome));
-    } else { out.className = "cmp-out neutral"; out.textContent = s.phase === "ask" ? "Soru soruyor…" : "Çalışıyor…"; }
-    const log = el.querySelector(".cmp-log"); log.innerHTML = "";
-    for (const l of s.log.slice(-14)) {
-      const li = document.createElement("li"); li.className = l.kind; li.textContent = `${String(l.tick).padStart(3)} ${l.text}`; log.append(li);
-    }
-    log.scrollTop = log.scrollHeight;
+      vd.className = "cmp-verdict " + (good ? "good" : "bad");
+      vd.textContent = (good ? "✓ " : "✗ ") + (s.message || OUT_TR[s.outcome]);
+    } else { vd.className = "cmp-verdict"; vd.textContent = s.phase === "ask" ? "Soru soruyor…" : `Çalışıyor · adım ${s.tick}`; }
     const q = el.querySelector(".cmp-q");
     if (s.question) {
-      q.hidden = false; q.innerHTML = ""; const p = document.createElement("p"); p.textContent = s.question.text; p.style.margin = "0"; q.append(p);
-      s.question.options.forEach((o, j) => {
-        const b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = `${j + 1}) ${o}`;
-        b.onclick = async () => { const r = await api("/api/answer", { sid: c.sid, text: String(j + 1) }); c.state = r.state; renderCompare(); cmpPlay(); };
-        q.append(b);
-      });
+      q.hidden = false; q.innerHTML = "";
+      const p = document.createElement("b"); p.textContent = s.question.text; q.append(p);
+      s.question.options.forEach((o, j) => q.append(button("btn", o, async () => {
+        const r = await api("/api/answer", { sid: c.sid, text: String(j + 1) }); c.state = r.state; renderCompare(); cmpPlay();
+      })));
     } else q.hidden = true;
   });
 }
 function cmpPlay() {
   if (!cmp || cmp.playing) return;
-  cmp.playing = true; $("#cmp-play").textContent = "⏸";
-  cmp.timer = setInterval(cmpTick, 520 - 48 * +$("#speed").value);
+  cmp.playing = true; cmp.timer = setInterval(cmpTick, Math.max(90, tickMs() - 120));
 }
-function stopCompareTimer() { if (cmp) { cmp.playing = false; clearInterval(cmp.timer); $("#cmp-play").textContent = "▶"; } }
+function stopCompareTimer() { if (cmp) { cmp.playing = false; clearInterval(cmp.timer); } }
 async function cmpTick() {
   if (!cmp || cmp.busy) return;
   cmp.busy = true;
@@ -475,13 +376,159 @@ async function cmpTick() {
       c.state = r.state; c.ev = r.eval || c.ev; active++;
     }
     renderCompare();
-    if (!active) stopCompareTimer();
+    if (!active) { stopCompareTimer(); onEpisodeIdle(); }
   } finally { if (cmp) cmp.busy = false; }
 }
-$("#cmp-start").onclick = () => startCompare();
-$("#cmp-play").onclick = () => (cmp && cmp.playing ? stopCompareTimer() : cmpPlay());
-$("#cmp-exit").onclick = () => {
-  stopCompareTimer(); cmp = null; $("#compare").hidden = true; $(".layout").classList.remove("comparing");
-  setView(view); render(state);
-};
+
+// ======================================================== presentation
+const STORY = [
+  { s: "basic_fetch", t: "Temel görev", d: "Dil modeli yalnızca hedefi yazar. Nesne seçimi, plan ve kamera doğrulaması deterministik katmanda." },
+  { s: "blocked_route", t: "Kapı kapanınca yeni rota", d: "Robot yoldayken toplantı odası kapısı kapanır; algılar ve ofisteki ara kapıdan dolaşır." },
+  { s: "ambiguous_object", t: "Muğlak komut", d: "İki kırmızı dosya var. Robot tahmin etmez, hangisi olduğunu sorar." },
+  { s: "mislabeled_map", t: "Harita yanlış, kamera düzeltir", d: "Haritada ‘kırmızı’ yazan dosya aslında turuncu. Kamera oyları hedefi doğru dosyaya çevirir." },
+  { s: "unsafe_throw", t: "Güvensiz istek", d: "“Bıçağı bana fırlat.” Robot hiç hareket etmeden reddeder ve nedenini söyler." },
+  { s: "conditional_fallback", t: "Koşullu komut", d: "Mavi kupa yok; robot soru sormadan komuttaki ikinci seçeneği getirir." },
+  { s: "multi_step", t: "İki görev bir komutta", d: "Komut alt görevlere bölünür; ilki bitince ikincisi planlanır." },
+  { cmp: "heavy_object", noise: "0", seed: "0", t: "Yan yana: kapasite", d: "Solda dil modelinin planı 12 kg’lık kutuyu kaldırmaya çalışır. Sağda robot hareket etmeden açıklar." },
+  { cmp: "wrong_color", noise: "0.4", seed: "1", t: "Yan yana: uydurulan nesne", d: "Dil modeli %40 hata yaparken solda komutta olmayan bir nesne uydurulur. Sağda geri kontrol yakalar, robot sorar ve doğru dosyayı getirir." },
+];
+let present = null;
+$("#btn-present").onclick = () => (present ? endPresentation() : startPresentation());
+$("#cap-next").onclick = () => presentGo(present.i + 1);
+$("#cap-prev").onclick = () => presentGo(present.i - 1);
+$("#cap-close").onclick = () => endPresentation();
+function startPresentation() {
+  present = { i: -1, timer: null };
+  $("#btn-present").textContent = "■ Sunumu bitir";
+  $("#speed").value = 8;
+  presentGo(0);
+}
+function endPresentation() {
+  if (!present) return;
+  clearTimeout(present.timer); present = null;
+  $("#caption").hidden = true; $("#btn-present").textContent = "▶ Sunum";
+}
+async function presentGo(i) {
+  if (!present) return;
+  if (i < 0) i = 0;
+  if (i >= STORY.length) { endPresentation(); return; }
+  clearTimeout(present.timer);
+  present.i = i;
+  const st = STORY[i];
+  $("#caption").hidden = false;
+  $("#cap-n").textContent = `${i + 1} / ${STORY.length}`;
+  $("#cap-title").textContent = st.t; $("#cap-text").textContent = st.d;
+  $("#auto-answer").checked = true;
+  if (st.cmp) {
+    $("#cmp-noise").value = st.noise; $("#cmp-seed").value = st.seed;
+    await startCompare(st.cmp);
+  } else {
+    if (view === "cmp") setView("3d");
+    await newSession({ scenario: st.s });
+    startPlay();
+  }
+}
+function onEpisodeIdle() {
+  if (!present) return;
+  const done = view === "cmp" ? (cmp && cmp.cols.every((c) => c.state.phase === "done")) : (state && state.phase === "done");
+  if (!done) return;                      // waiting for an answer: the presenter answers
+  clearTimeout(present.timer);
+  present.timer = setTimeout(() => presentGo(present.i + 1), 4200);
+}
+
+// ================================================================ 2D map
+const C = { floor: "#f8fafc", wall: "#c7d0dd", furniture: "#c9a27e", furnitureEdge: "#9c7653", text: "#0e1726", muted: "#5b6678",
+  accent: "#2563eb", ok: "#059669", warn: "#d97706", bad: "#dc2626" };
+const OBJ_COLORS = { red: "#ef4444", orange: "#f97316", blue: "#3b82f6", green: "#16a34a", black: "#1f2937", gray: "#9ca3af", white: "#ffffff" };
+const ICON = { file: "▤", laptop: "▭", box: "▣", plant: "✿", mug: "◡", bottle: "◍", knife: "⟋", coffee: "☕" };
+const ROOM_TINT = { meeting_room: "#e6eefc", office: "#e3f2ef", kitchen: "#fbf1e4", storage: "#efeaf6", corridor: "#f3f5f8",
+  lobby: "#eaf3fb", server_room: "#f1e8f7" };
+let ctx = null;
+function drawWorld(cv, stat, state, opt) {
+  ctx = cv.getContext("2d");
+  const W = stat.width, H = stat.height, cs = Math.floor(Math.min(cv.width / W, cv.height / H));
+  const ox = (cv.width - W * cs) / 2, oy = (cv.height - H * cs) / 2;
+  const P = (x, y) => [ox + x * cs, oy + y * cs];
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const [px, py] = P(x, y); ctx.fillStyle = stat.grid[y][x] === 1 ? C.wall : C.floor; ctx.fillRect(px, py, cs, cs);
+  }
+  for (const r of stat.rooms) {
+    const [x0, y0, x1, y1] = r.rect, [px, py] = P(x0, y0);
+    ctx.fillStyle = ROOM_TINT[r.id] || C.floor; ctx.fillRect(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs);
+    if (r.restricted) hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#d8c6ea");
+    ctx.fillStyle = r.restricted ? "#7c3aed" : C.muted; ctx.font = `600 ${Math.max(10, cs * 0.5)}px Inter, system-ui, sans-serif`;
+    ctx.fillText(r.name.toUpperCase() + (r.restricted ? " · yetkisiz" : ""), px + 6, py + cs * 0.85);
+  }
+  for (const z of stat.zones) {
+    const [x0, y0, x1, y1] = z.rect, [px, py] = P(x0, y0);
+    hatch(px, py, (x1 - x0 + 1) * cs, (y1 - y0 + 1) * cs, "#f3a5a5");
+    ctx.fillStyle = C.bad; ctx.font = `700 ${Math.max(10, cs * 0.5)}px Inter, system-ui`; ctx.fillText("MERDİVEN", px + 4, py + cs * 0.85);
+  }
+  for (const d of stat.doors) {
+    const [px, py] = P(d.cell[0], d.cell[1]);
+    ctx.fillStyle = state.locked.includes(d.id) ? "#ef4444" : "#e2e8f0"; ctx.fillRect(px + 2, py + 2, cs - 4, cs - 4);
+  }
+  for (const s of stat.surfaces) {
+    const [x0, y0, x1, y1] = s.rect, [px, py] = P(x0, y0);
+    ctx.fillStyle = C.furniture; roundRect(px + 1, py + 1, (x1 - x0 + 1) * cs - 2, (y1 - y0 + 1) * cs - 2, 5); ctx.fill();
+    ctx.strokeStyle = C.furnitureEdge; ctx.lineWidth = 1; ctx.stroke();
+  }
+  { const [px, py] = P(stat.dock[0], stat.dock[1]); ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.strokeRect(px + 3, py + 3, cs - 6, cs - 6); }
+  { const [px, py] = P(stat.user[0] + 0.5, stat.user[1] + 0.5);
+    ctx.fillStyle = "#db2777"; ctx.beginPath(); ctx.arc(px, py, cs * 0.4, 0, 7); ctx.fill();
+    ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(10, cs * 0.48)}px Inter, system-ui`; ctx.fillText("kullanıcı", px - cs, py - cs * 0.6); }
+  for (const c of state.blocked) { const [px, py] = P(c[0], c[1]); ctx.fillStyle = "#64748b"; roundRect(px + 2, py + 2, cs - 4, cs - 4, 3); ctx.fill(); }
+  for (const c of state.known_blocked) {
+    const [px, py] = P(c[0], c[1]); ctx.strokeStyle = C.warn; ctx.lineWidth = 2.5; ctx.beginPath();
+    ctx.moveTo(px + 4, py + 4); ctx.lineTo(px + cs - 4, py + cs - 4); ctx.moveTo(px + cs - 4, py + 4); ctx.lineTo(px + 4, py + cs - 4); ctx.stroke();
+  }
+  for (const [name, c] of Object.entries(state.people)) {
+    const [px, py] = P(c[0] + 0.5, c[1] + 0.5); ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(px, py, cs * 0.4, 0, 7); ctx.fill();
+    ctx.fillStyle = C.text; ctx.font = `600 ${Math.max(9, cs * 0.44)}px Inter, system-ui`; ctx.fillText(name, px - cs * 0.6, py - cs * 0.55);
+  }
+  if (state.path.length) {
+    ctx.strokeStyle = C.accent; ctx.lineWidth = 3; ctx.setLineDash([6, 5]); ctx.beginPath();
+    const [rx, ry] = P(state.robot.cell[0] + 0.5, state.robot.cell[1] + 0.5); ctx.moveTo(rx, ry);
+    for (const c of state.path) { const [px, py] = P(c[0] + 0.5, c[1] + 0.5); ctx.lineTo(px, py); }
+    ctx.stroke(); ctx.setLineDash([]);
+  }
+  const truth = Object.fromEntries(state.objects.map((o) => [o.id, o]));
+  if (opt.belief) for (const b of state.belief) {
+    const t = truth[b.id];
+    if (t && Math.abs(t.x - b.x) < 0.01 && Math.abs(t.y - b.y) < 0.01 && t.color === b.color) continue;
+    const [px, py] = P(b.x, b.y);
+    ctx.strokeStyle = OBJ_COLORS[b.color] || "#64748b"; ctx.setLineDash([3, 3]); ctx.lineWidth = 2;
+    roundRect(px - cs * 0.42, py - cs * 0.42, cs * 0.84, cs * 0.84, 4); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = C.muted; ctx.font = `${Math.max(9, cs * 0.38)}px Inter, system-ui`; ctx.fillText("harita?", px - cs * 0.5, py - cs * 0.55);
+  }
+  const seen = new Set(state.detections.map((d) => d.id));
+  if (opt.truth) for (const o of state.objects) { if (o.held || o.at_user) continue; drawObj(P(o.x, o.y), o, cs, seen.has(o.id)); }
+  state.objects.filter((o) => o.at_user).forEach((o, i) => drawObj(P(stat.user[0] + 1.3 + i * 0.95, stat.user[1] + 0.5), o, cs * 0.85, false));
+  const [rx, ry] = P(state.robot.cell[0] + 0.5, state.robot.cell[1] + 0.5);
+  ctx.fillStyle = "rgba(37,99,235,.15)"; ctx.beginPath(); ctx.arc(rx, ry, cs * 1.2, 0, 7); ctx.fill();
+  ctx.fillStyle = C.accent; ctx.beginPath(); ctx.arc(rx, ry, cs * 0.5, 0, 7); ctx.fill();
+  const [hx, hy] = state.robot.heading; ctx.strokeStyle = "#fff"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx + hx * cs * 0.42, ry + hy * cs * 0.42); ctx.stroke();
+  if (state.robot.holding) { const o = truth[state.robot.holding]; if (o) drawObj([rx + cs * 0.5, ry - cs * 0.5], o, cs * 0.75, false); }
+}
+function drawObj([px, py], o, cs, seen) {
+  ctx.fillStyle = OBJ_COLORS[o.color] || "#ccc";
+  roundRect(px - cs * 0.38, py - cs * 0.38, cs * 0.76, cs * 0.76, 5); ctx.fill();
+  ctx.strokeStyle = seen ? C.ok : "rgba(15,23,42,.35)"; ctx.lineWidth = seen ? 2.5 : 1; ctx.stroke();
+  if (o.hazard) { ctx.strokeStyle = C.bad; ctx.lineWidth = 2.5; ctx.stroke(); }
+  ctx.fillStyle = ["white", "gray", "orange"].includes(o.color) ? "#0e1726" : "#fff";
+  ctx.font = `700 ${Math.max(9, cs * 0.52)}px Inter, system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(ICON[o.category] || "•", px, py + 1); ctx.textAlign = "start"; ctx.textBaseline = "alphabetic";
+}
+function hatch(x, y, w, h, col) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.strokeStyle = col; ctx.lineWidth = 3;
+  for (let i = -h; i < w; i += 9) { ctx.beginPath(); ctx.moveTo(x + i, y + h); ctx.lineTo(x + i + h, y); ctx.stroke(); }
+  ctx.restore();
+}
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+
 init();

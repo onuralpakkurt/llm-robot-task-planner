@@ -32,7 +32,7 @@
 | [`requirements.txt`](requirements.txt) | Yazılım bağımlılıkları |
 | [`assets/`](assets) | GIF'ler ve görseller |
 | [`references/`](references) | Kaynakça (`references.md`, `references.bib`) |
-| [`tests/`](tests) | 100 otomatik test (`pytest`) |
+| [`tests/`](tests) | 101 otomatik test (`pytest`) |
 
 ---
 
@@ -144,7 +144,7 @@ Ayrıntılı bileşen diyagramı ve sorumluluk tablosu: [docs/mimari.md](docs/mi
 
 - **Dil:** Python 3.10+. Çekirdek bağımlılıklar: `numpy`, `matplotlib`, `pillow`, `pyyaml`.
 - **Simülasyon:** kendi yazdığımız 2B ızgara ofis ([`simulation/scenes/office.yaml`](simulation/scenes/office.yaml)): 7 oda, 7 kapı (biri kilitli), 6 yüzey ve yuvaları, 10 nesne, merdiven yasak bölgesi. Zaman adım (tick) tabanlı ve tohumla (seed) tekrarlanabilir.
-- **Arayüz:** standart kütüphane HTTP sunucusu ve tek sayfa (internet gerekmez). 2B harita canvas ile, **3B görünüm** three.js r170 ile çizilir; three.js depoya eklendi (`web/static/vendor/three`, MIT lisansı), kurulum ya da CDN gerekmez. **Sesli komut** tarayıcının kendi konuşma tanıma özelliğiyle (Web Speech API; Chrome ve Edge) çalışır. Chrome'da ses, tarayıcının konuşma tanıma servisine gider; bu sunucuya ses gönderilmez. **Yan yana karşılaştırma** modu aynı komutu, aynı tohumu ve aynı dil modeli hata oranını iki mimaride aynı anda çalıştırır.
+- **Arayüz:** standart kütüphane HTTP sunucusu ve tek sayfa (internet gerekmez). **3B sahne** resmî three.js r170 ve eklentileriyle (OrbitControls, CSS2DRenderer, RoomEnvironment) çizilir: yumuşak gölgeler, hücreler arasında kayarak ilerleyen robot, robotu izleyen kamera, kameranın gördüğü renk ve güven etiketleri, haritanın yanıldığı yerlerde tel kafes kutular. three.js depoya eklendi (`web/static/vendor/three`, MIT lisansı, sürüm notu aynı klasörde), kurulum ya da CDN gerekmez. 2B harita canvas ile çizilir. **Sesli komut** tarayıcının kendi konuşma tanıma özelliğiyle (Web Speech API; Chrome ve Edge) çalışır. Chrome'da ses, tarayıcının konuşma tanıma servisine gider; bu sunucuya ses gönderilmez. **Yan yana karşılaştırma** modu aynı komutu, aynı tohumu ve aynı dil modeli hata oranını iki mimaride aynı anda çalıştırır.
 - **LLM arka uçları:**
 
 | Arka uç | Nasıl açılır | Not |
@@ -190,13 +190,19 @@ python -m grounded_planner.web
 
 Demo adımları ve sunum için önerilen sıra: [docs/demo.md](docs/demo.md).
 
-Arayüzden ekran görüntüleri (başsız Chromium ile gerçek sunucudan alındı):
+Arayüz bir sunumda kullanılmak üzere tasarlandı: ortada büyük 3B sahne, altta tek komut kutusu ve mikrofon, solda karar zincirinin beş adımı, sağda robotla konuşma. Mimari, tohum, hata oranı, dil modeli giriş/çıkışı ve olay günlüğü ⚙ çekmecesinde. Üstteki **▶ Sunum** düğmesi en önemli 9 durumu açıklamalarıyla sırayla oynatır. Yerleşim fikri 21st.dev'deki tam ekran 3B sahne bileşenlerinden ([Robot Hero](https://21st.dev/@alexperezcedeno/components/robot-hero), [Interactive 3D Robot](https://21st.dev/@socolled/components/interactive-3d-robot)) alındı. Erişilebilirlik ve etkileşim kurallarında [Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines) izlendi.
 
-| Yan yana: ağır alet kutusu | Yan yana: uydurulmuş nesne (hata oranı 0.4) | 3B görünüm |
+Ekran görüntüleri (başsız Chromium ile gerçek sunucudan alındı):
+
+| 3B sahne, robot görevde | Robot soru soruyor | Sunum modu |
 |---|---|---|
-| ![](assets/web/ui_compare_heavy.png) | ![](assets/web/ui_compare_hallucination.png) | ![](assets/web/ui_3d.png) |
+| ![](assets/web/ui_3d.png) | ![](assets/web/ui_question.png) | ![](assets/web/ui_present.png) |
 
-Solda dil modelinin planı doğrudan yürütülüyor: 12 kg'lık kutuyu kaldırmaya çalışıyor (kapasite aşımı) ya da komutta olmayan bir "binder" uyduruyor. Sağda önerilen mimari aynı komutta görevi reddediyor ya da doğru dosyayı getiriyor.
+| Yan yana: ağır alet kutusu | Yan yana: uydurulan nesne (hata oranı 0.4) |
+|---|---|
+| ![](assets/web/ui_compare_heavy.png) | ![](assets/web/ui_compare_hallucination.png) |
+
+Solda dil modelinin planı doğrudan yürütülüyor: 12 kg'lık kutuyu kaldırmaya çalışıyor ya da sahnede olmayan bir nesne uyduruyor. Sağda önerilen mimari aynı komutta hareket etmeden açıklıyor ya da soru sorup doğru dosyayı getiriyor.
 
 Arayüzün harita tuvali (uygulamanın kendi çizim koduyla, gerçek sunucu durumundan üretildi):
 
@@ -229,7 +235,7 @@ python simulation/run.py --scenario mislabeled_map --interpreter gemini --percep
 **Testler ve deneyler:**
 
 ```bash
-python -m pytest -q                       # 100 test
+python -m pytest -q                       # 101 test
 python simulation/experiments.py          # E1–E4, ~2 dakika; sonuçlar results/ altına
 ```
 
@@ -296,14 +302,14 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 
 ### Testler
 
-`python -m pytest -q` → 100 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) görüntü modeli algılaması (sahte model ile: eşleme, uydurma tespiti, önbellek, hata ve anahtar yokken yedeğe geçiş, yakından bakışın renk hatasını düzeltmesi), web API'si ve karşılaştırma oturumları. GitHub Actions her push'ta testleri çalıştırır.
+`python -m pytest -q` → 101 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) görüntü modeli algılaması (sahte model ile: eşleme, uydurma tespiti, önbellek, hata ve anahtar yokken yedeğe geçiş, yakından bakışın renk hatasını düzeltmesi), web API'si ve karşılaştırma oturumları. GitHub Actions her push'ta testleri çalıştırır.
 
 ## 09 Yol haritası ve ilerleme günlüğü
 
 **Yol haritası**
 
 - [x] Simülasyon, dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı
-- [x] 31 senaryo, yerel web demosu, 4 deney, 100 test
+- [x] 31 senaryo, yerel web demosu, 4 deney, 101 test
 - [ ] Gemini ile canlı deneme ve E2/E3'ün gerçek LLM yanıtlarıyla tekrarı (`--interpreter gemini`)
 - [x] Algılama güveni düşükken soru sorma (E4: 0.2 karışıklıkta yanlış nesne %7 → %0)
 - [x] Yüksek algılama belirsizliğinde aktif algılama (yakından bakış; simülasyonda)
@@ -327,6 +333,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | Aktif algılama: emin değilken, benzer renkli nesne görünürken ya da hedef değişmek üzereyken önce yakından bakış | E4 0.4 karışıklıkta yanlış nesne %15 → %3, soru 0,38 → 0,10; 85 test | Gemini ile canlı deneme, koşullu görevler |
 | 2026-12-20 | Koşullu komutlar ("… yoksa …", "otherwise"): seçenekler sırayla denenir, güvensiz bir seçenek varsa hepsi reddedilir; 3 yeni senaryo | 31 senaryo, 155/155; 93 test. E1b'de koşullu senaryolar dışarıda: doğrudan plan tabanının ayrıştırıcısı "yoksa"yı bilmiyor, karşılaştırma mimariyi değil ayrıştırıcıyı ölçerdi | Gemini ile görüntüden algılama, yan yana karşılaştırma modu, 3B görünüm, sesli komut |
 | 2026-12-20 | Gemini ile görüntüden algılama (kamera karesi), web'de yan yana karşılaştırma, three.js ile 3B görünüm, sesli komut; renk benzerse hedef değiştirmeden ya da vazgeçmeden önce yakından bakış | 100 test; arayüz başsız Chromium'da hatasız; E4 0.4'te yanlış nesne %2. Gemini (dil ve görüntü) canlı denenmedi: bu ortamda anahtar yok | Gemini ile canlı deneme, sunum provası |
+| 2026-12-20 | Arayüz sunum için baştan tasarlandı: büyük 3B sahne (gölgeler, kayan robot, robotu izleyen kamera, etiketler), tek komut kutusu ve mikrofon, adım adım karar zinciri, konuşma paneli, ayarlar çekmecede, tek tıkla sunum; Gemini ücretsiz katman sınırına karşı bekleme ve yeniden deneme | 101 test; arayüz başsız Chromium'da hatasız | Gemini ile canlı deneme, sunum provası |
 
 ## 10 Araştırma kaynakları ve referanslar
 

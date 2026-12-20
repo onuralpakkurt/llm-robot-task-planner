@@ -455,6 +455,11 @@ class Agent:
         plan = spec.plan or []
         if self.cfg.arch == "direct":
             if not plan:
+                from .interpreter.spec import CATEGORIES
+                t = spec.target
+                if t is not None and t.category and t.category not in CATEGORIES:
+                    return self._finish("refused", f"Dil modeli sahnede olmayan bir nesne uydurdu (‘{t.category}’) "
+                                                   "ve plan üretemedi.")
                 return self._finish("refused", "Dil modeli bir plan üretmedi.")
             self._start([Step(p["action"], {k: v for k, v in p.items() if k != "action"}, "llm") for p in plan])
             return
@@ -658,7 +663,7 @@ class Agent:
         self.say("warn", f"Adım başarısız: {reason}")
         self._halt()
         if self.cfg.arch == "direct":
-            return self._finish("failed", f"Plan yürütülürken hata: {reason}. Robot durdu.")
+            return self._finish("failed", f"Plan yürütülürken hata: {_reason_tr(reason)}. Robot durdu.")
         if reason.startswith("unreachable"):
             return self._ask_blocked(reason.split(":", 1)[-1].strip())
         if reason.startswith("not_found"):
@@ -1131,3 +1136,19 @@ class UnknownLeaf(Leaf):
 def _alt_label(alt: dict) -> str:
     """Short Turkish label of a conditional alternative, for the log."""
     return f"\"{alt['object_text']}\"" if alt.get("object_text") else f"\"{alt['text']}\""
+
+
+_REASONS_TR = {"too_heavy": "nesne taşıma kapasitesinden ağır", "ungrounded": "planda haritada olmayan bir şey var",
+               "unreachable": "hedefe yol yok", "visual_mismatch": "kamera istenen nesneyi görmedi",
+               "not_found_here": "nesne beklenen yerde yok", "not_found_anywhere": "nesne hiçbir yerde yok",
+               "precondition": "ön koşul sağlanmadı", "pick_failed": "nesne alınamadı",
+               "slot_occupied": "bırakılacak yer dolu", "surface_full": "yüzeyde boş yer yok",
+               "schema": "bilinmeyen eylem"}
+
+
+def _reason_tr(reason: str) -> str:
+    """Failure code to plain Turkish for the user, keeping the detail after the code."""
+    code, _, detail = reason.partition(":")
+    text = _REASONS_TR.get(code.strip())
+    return f"{text} ({detail.strip()})" if text and detail.strip() else (text or reason)
+

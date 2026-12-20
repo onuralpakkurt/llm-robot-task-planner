@@ -1,216 +1,359 @@
-// 3D view of the same world, drawn with three.js (vendored under /vendor/three, MIT licence).
-// It reads the same /api data as the 2D map: nothing here decides anything, it only draws.
+// 3D view of the simulated office, drawn with three.js r170 (vendored under /vendor/three, MIT licence).
+// It only draws what /api returns; every decision is made on the server.
+//   * soft shadows and image-based light (RoomEnvironment addon)
+//   * the robot glides between grid cells instead of jumping, and turns smoothly
+//   * the camera can follow the robot (OrbitControls addon; drag to orbit, wheel to zoom)
+//   * labels are HTML (CSS2DRenderer addon): rooms, the robot's state, what the camera sees, where the map is wrong
 import * as THREE from "three";
 import { OrbitControls } from "/vendor/three/OrbitControls.js";
+import { CSS2DRenderer, CSS2DObject } from "/vendor/three/CSS2DRenderer.js";
+import { RoomEnvironment } from "/vendor/three/RoomEnvironment.js";
 
-const OBJ = { red: 0xef4444, orange: 0xfb923c, blue: 0x3b82f6, green: 0x22c55e, black: 0x1f2937,
-  gray: 0x9ca3af, white: 0xf1f5f9 };
-const ROOM = { meeting_room: 0x1c2b4d, office: 0x1a2e4a, kitchen: 0x262b45, storage: 0x20263f,
-  corridor: 0x151e33, lobby: 0x1d2745, server_room: 0x2a1f38 };
+const OBJ = { red: 0xef4444, orange: 0xf97316, blue: 0x3b82f6, green: 0x16a34a, black: 0x27272a, gray: 0x9ca3af, white: 0xf8fafc };
+const ROOM = { meeting_room: 0xdce7fb, office: 0xd8efe9, kitchen: 0xf8ead6, storage: 0xe7e0f3, corridor: 0xeef1f6,
+  lobby: 0xdfedf9, server_room: 0xeadcf4 };
+const TR_COLOR = { red: "kırmızı", orange: "turuncu", blue: "mavi", green: "yeşil", black: "siyah", gray: "gri", white: "beyaz" };
+const STATE_TR = { deliberate: "düşünüyor", ask: "soru soruyor", wait: "bekliyor" };
 
-let renderer, scene, camera, controls, host, stat = null, built = false;
-const dyn = { objects: new Map(), people: new Map(), blocked: [], doors: new Map(), path: null, robot: null,
-  held: null, user: null };
+let renderer, labels, scene, camera, controls, host, clock, stat = null, built = false, opts = { follow: true, belief: true, tickMs: 180 };
+const dyn = { objects: new Map(), people: new Map(), blocked: [], doors: new Map(), ghosts: [], dets: [], path: null };
+let robot = null, robotLabel = null, holdSlot = null;
+const motion = { pos: new THREE.Vector3(), target: new THREE.Vector3(), yaw: 0, yawTarget: 0, init: false };
+let lastFollow = false;
 
-function label(text, color = "#94a0b8", size = 44) {
-  const c = document.createElement("canvas"); const g = c.getContext("2d");
-  g.font = `600 ${size}px ui-sans-serif, system-ui, sans-serif`;
-  const w = Math.ceil(g.measureText(text).width) + 16; c.width = w; c.height = size + 16;
-  g.font = `600 ${size}px ui-sans-serif, system-ui, sans-serif`; g.fillStyle = color; g.textBaseline = "top";
-  g.fillText(text, 8, 6);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
-  sp.scale.set(w / 60, (size + 16) / 60, 1); return sp;
+function label(text, cls) {
+  const d = document.createElement("div"); d.className = "lbl " + (cls || ""); d.textContent = text;
+  return new CSS2DObject(d);
 }
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.05, ...o });
+function shadowed(m) { m.traverse((c) => { if (c.isMesh) { c.castShadow = true; c.receiveShadow = true; } }); return m; }
 
-function objectMesh(o) {
-  const mat = new THREE.MeshStandardMaterial({ color: OBJ[o.color] ?? 0xcccccc, roughness: 0.55 });
-  let m;
+// ----------------------------------------------------------------- models
+function objectModel(o) {
+  const g = new THREE.Group(), c = OBJ[o.color] ?? 0xcccccc;
+  const add = (geo, m, x = 0, y = 0, z = 0) => { const k = new THREE.Mesh(geo, m); k.position.set(x, y, z); g.add(k); return k; };
   switch (o.category) {
-    case "file": m = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.06, 0.6), mat); m.position.y = 0.03; break;
+    case "file": {
+      add(new THREE.BoxGeometry(0.42, 0.05, 0.56), mat(c), 0, 0.025);
+      add(new THREE.BoxGeometry(0.38, 0.012, 0.5), mat(0xffffff), 0, 0.056);
+      break;
+    }
     case "laptop": {
-      m = new THREE.Group();
-      const base = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.04, 0.42), mat); base.position.y = 0.02;
-      const lid = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.03), mat); lid.position.set(0, 0.22, -0.2);
-      lid.rotation.x = -0.25; m.add(base, lid); break;
+      add(new THREE.BoxGeometry(0.62, 0.035, 0.44), mat(c, { metalness: 0.4 }), 0, 0.018);
+      const lid = add(new THREE.BoxGeometry(0.62, 0.42, 0.025), mat(c, { metalness: 0.4 }), 0, 0.23, -0.21);
+      lid.rotation.x = -0.28;
+      const scr = add(new THREE.PlaneGeometry(0.54, 0.34), new THREE.MeshBasicMaterial({ color: 0x5b8cd8 }), 0, 0.235, -0.192);
+      scr.rotation.x = -0.28;
+      break;
     }
-    case "mug": m = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.26, 20), mat); m.position.y = 0.13; break;
-    case "bottle": m = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.1, 0.5, 16), mat); m.position.y = 0.25; break;
-    case "knife": m = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.03, 0.08), mat); m.position.y = 0.02; break;
-    case "coffee": m = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.12, 0.2, 20), mat); m.position.y = 0.1; break;
+    case "mug": {
+      add(new THREE.CylinderGeometry(0.13, 0.12, 0.25, 28), mat(c), 0, 0.125);
+      const h = add(new THREE.TorusGeometry(0.075, 0.022, 10, 20, Math.PI), mat(c), 0.13, 0.13, 0); h.rotation.z = -Math.PI / 2;
+      break;
+    }
+    case "bottle": {
+      add(new THREE.CylinderGeometry(0.09, 0.1, 0.42, 22), mat(c, { roughness: 0.2, transparent: true, opacity: 0.85 }), 0, 0.21);
+      add(new THREE.CylinderGeometry(0.04, 0.08, 0.1, 18), mat(c, { roughness: 0.2 }), 0, 0.47);
+      add(new THREE.CylinderGeometry(0.045, 0.045, 0.05, 18), mat(0x1f2937), 0, 0.545);
+      break;
+    }
+    case "knife": {
+      add(new THREE.BoxGeometry(0.42, 0.012, 0.07), mat(0xd4d8de, { metalness: 0.9, roughness: 0.25 }), -0.1, 0.02);
+      add(new THREE.BoxGeometry(0.2, 0.04, 0.06), mat(0x374151), 0.21, 0.02);
+      break;
+    }
+    case "coffee": {
+      add(new THREE.CylinderGeometry(0.22, 0.22, 0.02, 28), mat(0xf1f5f9), 0, 0.01);
+      add(new THREE.CylinderGeometry(0.14, 0.11, 0.18, 28), mat(c), 0, 0.11);
+      add(new THREE.CylinderGeometry(0.125, 0.125, 0.01, 28), mat(0x6b3f1d), 0, 0.195);
+      break;
+    }
     case "plant": {
-      m = new THREE.Group();
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.22, 16),
-        new THREE.MeshStandardMaterial({ color: 0x9a5b35 })); pot.position.y = 0.11;
-      const leaves = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), mat); leaves.position.y = 0.38;
-      m.add(pot, leaves); break;
+      add(new THREE.CylinderGeometry(0.16, 0.12, 0.24, 20), mat(0xb7683e), 0, 0.12);
+      for (const [x, y, z, r] of [[0, 0.42, 0, 0.2], [0.12, 0.34, 0.05, 0.14], [-0.1, 0.36, -0.06, 0.15]]) add(new THREE.SphereGeometry(r, 18, 14), mat(c), x, y, z);
+      break;
     }
-    case "box": m = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.35, 0.4), mat); m.position.y = 0.18; break;
-    default: m = new THREE.Mesh(new THREE.SphereGeometry(0.18, 12, 10), mat); m.position.y = 0.18;
+    case "box": {
+      add(new THREE.BoxGeometry(0.72, 0.32, 0.4), mat(c, { metalness: 0.3 }), 0, 0.16);
+      const h = add(new THREE.TorusGeometry(0.14, 0.025, 8, 20, Math.PI), mat(0x1f2937), 0, 0.32, 0);
+      break;
+    }
+    default: add(new THREE.SphereGeometry(0.18, 18, 14), mat(c), 0, 0.18);
   }
-  const g = new THREE.Group(); g.add(m);
   if (o.hazard) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.025, 8, 24),
-      new THREE.MeshBasicMaterial({ color: 0xf87171 }));
-    ring.rotation.x = Math.PI / 2; ring.position.y = 0.01; g.add(ring);
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.36, 36), new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; g.add(ring);
   }
-  return g;
+  return shadowed(g);
 }
 
-function surfaceTop(x, y) {
-  for (const s of stat.surfaces) {
-    const [x0, y0, x1, y1] = s.rect;
-    if (x >= x0 && x <= x1 + 1 && y >= y0 && y <= y1 + 1) return Math.min(1.6, s.height);
+function furniture(s) {
+  const [x0, y0, x1, y1] = s.rect, w = x1 - x0 + 1, d = y1 - y0 + 1, h = Math.min(1.8, s.height);
+  const g = new THREE.Group(), wood = mat(0xc69a6d, { roughness: 0.75 }), dark = mat(0x8b6440);
+  if (s.category === "shelf") {
+    for (const y of [0.05, h * 0.5, h]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, 0.06, d - 0.15), wood); b.position.y = y; g.add(b); }
+    for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.06, h, d - 0.15), dark); p.position.set(sx * (w / 2 - 0.08), h / 2, 0); g.add(p); }
+  } else if (s.category === "counter") {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, h - 0.05, d - 0.08), mat(0xe5e7eb)); b.position.y = (h - 0.05) / 2; g.add(b);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(w, 0.06, d), mat(0x9ca3af, { roughness: 0.35 })); top.position.y = h - 0.03; g.add(top);
+  } else {
+    const top = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, 0.07, d - 0.06), wood); top.position.y = h - 0.035; g.add(top);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.07, h - 0.07, 0.07), dark);
+      leg.position.set(sx * (w / 2 - 0.12), (h - 0.07) / 2, sz * (d / 2 - 0.12)); g.add(leg);
+    }
   }
-  return 0;
+  g.position.set(x0 + w / 2, 0, y0 + d / 2);
+  return shadowed(g);
 }
 
-function build(st) {
-  stat = st;
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b1020);
-  scene.add(new THREE.HemisphereLight(0xdfe7ff, 0x202638, 1.3));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(10, 25, 8); scene.add(sun);
-  const W = st.width, H = st.height;
-  // floor tinted per room, walls as one instanced mesh
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ color: 0x121a2e }));
-  floor.rotation.x = -Math.PI / 2; floor.position.set(W / 2, 0, H / 2); scene.add(floor);
-  for (const r of st.rooms) {
-    const [x0, y0, x1, y1] = r.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-      new THREE.MeshStandardMaterial({ color: ROOM[r.id] ?? 0x121a2e }));
-    p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.005, y0 + h / 2); scene.add(p);
-    const l = label(r.name.toUpperCase() + (r.restricted ? " (yetkisiz)" : ""), r.restricted ? "#c4a3ff" : "#94a0b8");
-    l.position.set(x0 + w / 2, 1.3, y0 + 0.9); scene.add(l);
+function robotModel() {
+  const g = new THREE.Group();
+  const shell = mat(0xf8fafc, { roughness: 0.35, metalness: 0.1 }), blue = mat(0x2563eb, { roughness: 0.4 }), dark = mat(0x1f2937);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.44, 0.22, 40), blue); base.position.y = 0.16; g.add(base);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.38, 0.5, 40), shell); body.position.y = 0.52; g.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 20, 0, Math.PI * 2, 0, Math.PI / 2), shell); head.position.y = 0.77; g.add(head);
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, 0.3), dark); visor.position.set(0.21, 0.86, 0); g.add(visor);
+  for (const z of [-0.07, 0.07]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.025, 12, 8), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+    eye.position.set(0.245, 0.87, z); g.add(eye);
   }
-  const walls = [];
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (st.grid[y][x] === 1) walls.push([x, y]);
-  const wm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.9, 1),
-    new THREE.MeshStandardMaterial({ color: 0x2c3654, roughness: 0.9 }), walls.length);
-  const mtx = new THREE.Matrix4();
-  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.45, y + 0.5); wm.setMatrixAt(i, mtx); });
-  scene.add(wm);
-  for (const z of st.zones) {
-    const [x0, y0, x1, y1] = z.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
-      new THREE.MeshBasicMaterial({ color: 0xb91c1c, transparent: true, opacity: 0.45 }));
-    p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.02, y0 + h / 2); scene.add(p);
-    const l = label("MERDİVEN · yasak", "#ffb4b4"); l.position.set(x0 + w / 2, 1.6, y0 + h / 2); scene.add(l);
+  for (const z of [-0.4, 0.4]) {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.06, 24), dark);
+    wheel.rotation.x = Math.PI / 2; wheel.position.set(0, 0.12, z); g.add(wheel);
   }
-  for (const s of st.surfaces) {
-    const [x0, y0, x1, y1] = s.rect, w = x1 - x0 + 1, h = y1 - y0 + 1, ht = Math.min(1.6, s.height);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w - 0.1, ht, h - 0.1),
-      new THREE.MeshStandardMaterial({ color: 0x8a6446, roughness: 0.8 }));
-    b.position.set(x0 + w / 2, ht / 2, y0 + h / 2); scene.add(b);
-  }
-  for (const d of st.doors) {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.1, 0.9),
-      new THREE.MeshStandardMaterial({ color: 0x5b2130, transparent: true, opacity: 0.85 }));
-    m.position.set(d.cell[0] + 0.5, 0.55, d.cell[1] + 0.5); m.visible = false; scene.add(m); dyn.doors.set(d.id, m);
-  }
-  const dock = new THREE.Mesh(new THREE.RingGeometry(0.3, 0.45, 24), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-  dock.rotation.x = -Math.PI / 2; dock.position.set(st.dock[0] + 0.5, 0.03, st.dock[1] + 0.5); scene.add(dock);
-  dyn.user = person(0xf0abfc, "kullanıcı"); dyn.user.position.set(st.user[0] + 0.5, 0, st.user[1] + 0.5); scene.add(dyn.user);
-  // robot
-  const robot = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.42, 0.5, 28),
-    new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.2, roughness: 0.35 }));
-  body.position.y = 0.3;
-  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.2, 0.35, 20),
-    new THREE.MeshStandardMaterial({ color: 0xe6eaf2 })); head.position.y = 0.72;
-  const eye = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.3), new THREE.MeshBasicMaterial({ color: 0x04121f }));
-  eye.position.set(0.12, 0.78, 0); robot.add(body, head, eye); robot.userData.eye = eye;
-  scene.add(robot); dyn.robot = robot;
-  built = true;
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.08), blue); arm.position.set(0.32, 0.62, 0); g.add(arm);
+  const slot = new THREE.Group(); slot.position.set(0.5, 0.66, 0); g.add(slot);
+  const halo = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.62, 48), new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.35 }));
+  halo.rotation.x = -Math.PI / 2; halo.position.y = 0.01; g.add(halo);
+  shadowed(g);
+  return { g, slot };
 }
 
 function person(color, text) {
   const g = new THREE.Group();
-  const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.25, 0.8, 6, 14), new THREE.MeshStandardMaterial({ color }));
-  b.position.y = 0.65; g.add(b);
-  const l = label(text, "#e6eaf2", 36); l.position.y = 1.7; g.add(l);
-  return g;
+  const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.75, 6, 16), mat(color)); b.position.y = 0.6; g.add(b);
+  const h = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), mat(0xf2c9a0)); h.position.y = 1.2; g.add(h);
+  const l = label(text); l.position.y = 1.65; g.add(l);
+  return shadowed(g);
 }
 
+// ------------------------------------------------------------------ build
+function surfaceTop(x, y) {
+  for (const s of stat.surfaces) {
+    const [x0, y0, x1, y1] = s.rect;
+    if (x >= x0 && x <= x1 + 1 && y >= y0 && y <= y1 + 1) return Math.min(1.8, s.height);
+  }
+  return 0;
+}
+function clearScene() {
+  if (!scene) return;
+  scene.traverse((o) => { if (o.isCSS2DObject && o.element.parentNode) o.element.remove(); });
+  for (const k of ["objects", "people", "doors"]) dyn[k].clear();
+  dyn.blocked = []; dyn.ghosts = []; dyn.dets = []; dyn.path = null; motion.init = false;
+}
+function build(st) {
+  clearScene();
+  stat = st;
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xe9edf4);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  const W = st.width, H = st.height;
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xc7d0dd, 0.7); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+  sun.position.set(W * 0.35, 30, H * 0.15); sun.target.position.set(W / 2, 0, H / 2);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+  Object.assign(sun.shadow.camera, { left: -W * 0.65, right: W * 0.65, top: H * 0.9, bottom: -H * 0.9, near: 1, far: 80 });
+  scene.add(sun, sun.target);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(W + 30, H + 30), mat(0xdfe4ec, { roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(W / 2, -0.01, H / 2); ground.receiveShadow = true; scene.add(ground);
+  for (const r of st.rooms) {
+    const [x0, y0, x1, y1] = r.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(ROOM[r.id] ?? 0xeef1f6, { roughness: 0.95 }));
+    p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.002, y0 + h / 2); p.receiveShadow = true; scene.add(p);
+    const l = label(r.name + (r.restricted ? " · yetkisiz" : ""), "room" + (r.restricted ? " restricted" : ""));
+    l.position.set(x0 + w / 2, 0.05, y0 + 0.75); scene.add(l);
+  }
+  const walls = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (st.grid[y][x] === 1) walls.push([x, y]);
+  const wm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.6, 1), mat(0xf1f4f9, { roughness: 0.9 }), walls.length);
+  const mtx = new THREE.Matrix4();
+  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.3, y + 0.5); wm.setMatrixAt(i, mtx); });
+  wm.castShadow = true; wm.receiveShadow = true; scene.add(wm);
+  const wallTop = new THREE.InstancedMesh(new THREE.BoxGeometry(1.001, 0.04, 1.001), mat(0xb6c0cf), walls.length);
+  walls.forEach(([x, y], i) => { mtx.makeTranslation(x + 0.5, 0.62, y + 0.5); wallTop.setMatrixAt(i, mtx); });
+  scene.add(wallTop);
+  for (const z of st.zones) {
+    const [x0, y0, x1, y1] = z.rect, w = x1 - x0 + 1, h = y1 - y0 + 1;
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.28 }));
+    p.rotation.x = -Math.PI / 2; p.position.set(x0 + w / 2, 0.01, y0 + h / 2); scene.add(p);
+    for (let k = 0; k < 4; k++) {   // a few steps
+      const s = new THREE.Mesh(new THREE.BoxGeometry(w, 0.12, h / 4), mat(0xfca5a5));
+      s.position.set(x0 + w / 2, 0.06 + k * 0.12, y0 + h / 8 + k * h / 4); s.castShadow = true; scene.add(s);
+    }
+    const l = label("Merdiven · girilmez", "zone"); l.position.set(x0 + w / 2, 1.0, y0 + h / 2); scene.add(l);
+  }
+  for (const s of st.surfaces) scene.add(furniture(s));
+  for (const d of st.doors) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.9, 0.96), mat(0xef4444, { transparent: true, opacity: 0.75 }));
+    m.position.set(d.cell[0] + 0.5, 0.45, d.cell[1] + 0.5); m.visible = false; scene.add(m); dyn.doors.set(d.id, m);
+  }
+  const dock = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.46, 40), new THREE.MeshBasicMaterial({ color: 0x2563eb }));
+  dock.rotation.x = -Math.PI / 2; dock.position.set(st.dock[0] + 0.5, 0.012, st.dock[1] + 0.5); scene.add(dock);
+  const user = person(0xdb2777, "kullanıcı"); user.position.set(st.user[0] + 0.5, 0, st.user[1] + 0.5); scene.add(user);
+  const r = robotModel(); robot = r.g; holdSlot = r.slot; scene.add(robot);
+  robotLabel = label("", "robot"); robotLabel.position.y = 1.35; robot.add(robotLabel);
+  built = true;
+}
+
+// ----------------------------------------------------------------- update
 function update(state) {
   if (!built) return;
-  // objects
-  const seen = new Set();
+  const truth = new Map(state.objects.map((o) => [o.id, o]));
+  const atUser = state.objects.filter((x) => x.at_user).map((x) => x.id);
   for (const o of state.objects) {
-    seen.add(o.id);
     let m = dyn.objects.get(o.id);
     const key = `${o.category}:${o.color}`;
     if (!m || m.userData.key !== key) {
-      if (m) scene.remove(m);
-      m = objectMesh(o); m.userData.key = key; scene.add(m); dyn.objects.set(o.id, m);
+      if (m) m.removeFromParent();
+      m = objectModel(o); m.userData.key = key; dyn.objects.set(o.id, m);
     }
-    const nAtUser = state.objects.filter((x) => x.at_user).map((x) => x.id);
     if (o.held) {
-      const [rx, ry] = state.robot.cell; m.position.set(rx + 0.5, 1.0, ry + 0.5); m.visible = true;
-    } else if (o.at_user) {
-      const i = nAtUser.indexOf(o.id); m.position.set(stat.user[0] + 1.3 + i * 0.7, 0, stat.user[1] + 0.5); m.visible = true;
+      if (m.parent !== holdSlot) { holdSlot.add(m); m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); }
     } else {
-      m.position.set(o.x, surfaceTop(o.x, o.y), o.y); m.visible = true;
+      if (m.parent !== scene) scene.add(m);
+      if (o.at_user) { const i = atUser.indexOf(o.id); m.position.set(stat.user[0] + 1.3 + i * 0.75, 0, stat.user[1] + 0.5); }
+      else m.position.set(o.x, surfaceTop(o.x, o.y), o.y);
     }
   }
-  for (const [id, m] of dyn.objects) if (!seen.has(id)) { scene.remove(m); dyn.objects.delete(id); }
-  // robot
+  for (const [id, m] of dyn.objects) if (!truth.has(id)) { m.removeFromParent(); dyn.objects.delete(id); }
+
+  // where the robot believes objects are, when that differs from the truth
+  for (const g of dyn.ghosts) { g.traverse((c) => c.isCSS2DObject && c.element.remove()); g.removeFromParent(); }
+  dyn.ghosts = [];
+  if (opts.belief) for (const b of state.belief) {
+    const t = truth.get(b.id);
+    if (t && Math.abs(t.x - b.x) < 0.01 && Math.abs(t.y - b.y) < 0.01 && t.color === b.color) continue;
+    const g = new THREE.Group();
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.4, 0.62),
+      new THREE.MeshBasicMaterial({ color: OBJ[b.color] ?? 0x64748b, wireframe: true, transparent: true, opacity: 0.8 }));
+    box.position.y = 0.2; g.add(box);
+    const l = label(`haritada: ${TR_COLOR[b.color] || b.color}`, "ghost"); l.position.y = 0.75; g.add(l);
+    g.position.set(b.x, surfaceTop(b.x, b.y), b.y); scene.add(g); dyn.ghosts.push(g);
+  }
+  // what the camera sees right now
+  for (const d of dyn.dets) { d.element.remove(); d.removeFromParent(); }
+  dyn.dets = [];
+  for (const d of state.detections) {
+    const o = truth.get(d.id); if (!o || o.held || o.at_user) continue;
+    const l = label(`${TR_COLOR[d.color] || d.color} · ${Math.round(d.conf * 100)}%`, "det" + (d.color === o.color ? "" : " warn"));
+    l.position.set(o.x, surfaceTop(o.x, o.y) + 0.75, o.y); scene.add(l); dyn.dets.push(l);
+  }
+
+  // robot: glide to the new cell
   const [rx, ry] = state.robot.cell, [hx, hy] = state.robot.heading;
-  dyn.robot.position.set(rx + 0.5, 0, ry + 0.5);
-  dyn.robot.rotation.y = Math.atan2(-hy, hx);
-  // doors, obstacles, people, path
+  motion.target.set(rx + 0.5, 0, ry + 0.5);
+  motion.yawTarget = Math.atan2(-hy, hx);
+  if (!motion.init) { motion.pos.copy(motion.target); motion.yaw = motion.yawTarget; motion.init = true; }
+  const busy = STATE_TR[state.phase];
+  const running = state.steps.find((s) => s.status === "running");
+  const txt = busy || (state.phase === "execute" && running ? running.text.split(":")[0].split("→")[0].trim().toLowerCase() : "");
+  robotLabel.element.textContent = txt ? "Robot · " + txt : "Robot";
+  robotLabel.element.className = "lbl robot" + (state.phase === "ask" ? " ask" : "");
+
   for (const [id, m] of dyn.doors) m.visible = state.locked.includes(id);
-  for (const b of dyn.blocked) scene.remove(b);
+  for (const b of dyn.blocked) b.removeFromParent();
   dyn.blocked = state.blocked.map(([x, y]) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.8, 0.85), new THREE.MeshStandardMaterial({ color: 0x6b7280 }));
-    m.position.set(x + 0.5, 0.4, y + 0.5); scene.add(m); return m;
+    const m = shadowed(new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.7, 0.85), mat(0x94a3b8)));
+    m.position.set(x + 0.5, 0.35, y + 0.5); scene.add(m); return m;
   });
-  const ppl = new Set(Object.keys(state.people));
+  const names = new Set(Object.keys(state.people));
   for (const [n, c] of Object.entries(state.people)) {
     let p = dyn.people.get(n);
-    if (!p) { p = person(0xfb923c, n); scene.add(p); dyn.people.set(n, p); }
+    if (!p) { p = person(0xf59e0b, n); scene.add(p); dyn.people.set(n, p); }
     p.position.set(c[0] + 0.5, 0, c[1] + 0.5);
   }
-  for (const [n, p] of dyn.people) if (!ppl.has(n)) { scene.remove(p); dyn.people.delete(n); }
-  if (dyn.path) { scene.remove(dyn.path); dyn.path = null; }
+  for (const [n, p] of dyn.people) if (!names.has(n)) { p.traverse((c) => c.isCSS2DObject && c.element.remove()); p.removeFromParent(); dyn.people.delete(n); }
+
+  if (dyn.path) { dyn.path.removeFromParent(); dyn.path.geometry.dispose(); dyn.path = null; }
   if (state.path.length) {
-    const pts = [[rx, ry], ...state.path].map(([x, y]) => new THREE.Vector3(x + 0.5, 0.06, y + 0.5));
-    dyn.path = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineDashedMaterial({ color: 0x38bdf8, dashSize: 0.3, gapSize: 0.2 }));
-    dyn.path.computeLineDistances(); scene.add(dyn.path);
+    const pts = [[rx, ry], ...state.path].map(([x, y]) => new THREE.Vector3(x + 0.5, 0.05, y + 0.5));
+    const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.1);
+    dyn.path = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(8, pts.length * 4), 0.06, 8, false),
+      new THREE.MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.7 }));
+    scene.add(dyn.path);
   }
 }
 
+// ------------------------------------------------------------------- loop
 function resize() {
   if (!renderer || !host) return;
   const w = host.clientWidth || 800, h = host.clientHeight || 450;
-  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h, false); labels.setSize(w, h);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+const tmp = new THREE.Vector3();
+function frame() {
+  requestAnimationFrame(frame);
+  if (!scene || !host || host.hidden) return;
+  const dt = Math.min(0.1, clock.getDelta());
+  if (robot && motion.init) {
+    const dist = motion.pos.distanceTo(motion.target);
+    const speed = Math.max(1, dist) / Math.max(0.05, opts.tickMs / 1000);      // one cell per tick, catch up if behind
+    if (dist > 1e-3) motion.pos.lerp(motion.target, Math.min(1, (speed * dt) / dist));
+    let dy = motion.yawTarget - motion.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+    motion.yaw += dy * Math.min(1, dt * 10);
+    robot.position.copy(motion.pos); robot.rotation.y = motion.yaw;
+    if (opts.follow) {
+      if (!lastFollow) {                                    // move in closer when following starts
+        camera.position.set(motion.pos.x - 1, 15, motion.pos.z + 13); controls.target.copy(motion.pos);
+      }
+      tmp.copy(motion.pos).sub(controls.target).multiplyScalar(Math.min(1, dt * 3));
+      controls.target.add(tmp); camera.position.add(tmp);
+    }
+    lastFollow = opts.follow;
+  }
+  controls.update();
+  renderer.render(scene, camera);
+  labels.render(scene, camera);
 }
 
-function loop() { requestAnimationFrame(loop); if (scene && host && !host.hidden) { controls.update(); renderer.render(scene, camera); } }
+function overview() {
+  camera.position.set(stat.width * 0.5, stat.width * 0.82, stat.height * 0.5 + stat.width * 0.58);
+  controls.target.set(stat.width / 2, 0, stat.height / 2);
+}
 
 window.View3D = {
-  show(container, st, state) {
+  show(container, st, state, o = {}) {
     host = container;
+    const followWas = opts.follow;
+    opts = { ...opts, ...o };
     if (!renderer) {
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+      renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
       container.append(renderer.domElement);
-      camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 200);
+      labels = new CSS2DRenderer();
+      Object.assign(labels.domElement.style, { position: "absolute", inset: "0", pointerEvents: "none" });
+      container.append(labels.domElement);
+      camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 300);
       controls = new OrbitControls(camera, renderer.domElement);
-      controls.enableDamping = true;
-      window.addEventListener("resize", resize);
-      loop();
+      controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 4; controls.maxDistance = 70;
+      clock = new THREE.Clock();
+      new ResizeObserver(resize).observe(container);
+      frame();
     }
     if (!built || stat !== st) {
-      for (const k of ["objects", "people", "doors"]) dyn[k].clear();
-      dyn.blocked = []; dyn.path = null; built = false;
-      build(st);
-      camera.position.set(st.width * 0.5, st.width * 0.9, st.height * 0.5 + st.width * 0.62);
-      controls.target.set(st.width / 2, 0, st.height / 2);
+      built = false; build(st); overview(); lastFollow = false;
     }
+    if (followWas && !opts.follow) { overview(); }
+    if (!opts.follow) lastFollow = false;
     resize(); update(state);
   },
-  update(state) { update(state); },
 };
 window.dispatchEvent(new Event("view3d-ready"));

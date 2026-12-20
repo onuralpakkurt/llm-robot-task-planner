@@ -252,7 +252,8 @@ class Episode:
             "width": w.width, "height": w.height, "grid": w.grid,
             "rooms": [{"id": r.id, "name": r.name_tr, "rect": r.rect, "restricted": r.restricted} for r in w.rooms.values()],
             "doors": [{"id": d.id, "cell": d.cell} for d in w.doors.values()],
-            "surfaces": [{"id": s.id, "name": s.name_tr, "rect": s.rect, "slots": s.slots, "height": s.height}
+            "surfaces": [{"id": s.id, "name": s.name_tr, "rect": s.rect, "slots": s.slots, "height": s.height,
+                          "category": s.category}
                          for s in w.surfaces.values()],
             "zones": [{"id": z.id, "name": z.name_tr, "rect": z.rect} for z in w.forbidden_zones.values()],
             "dock": w.dock, "user": w.user_cell,
@@ -290,7 +291,9 @@ class Episode:
             "path": ag.nav_path,
             "spec": (ag.spec.summary() if ag.spec else "") + (f"\nsırada: {' | '.join(ag.queue)}" if ag.queue else ""),
             "spec_source": ag.spec.source if ag.spec else "",
-            "steps": [{"label": s.label(), "status": s.status, "method": s.method} for s in ag.steps],
+            "steps": [{"label": s.label(), "text": step_text_tr(s, w), "status": s.status, "method": s.method}
+                      for s in ag.steps],
+            "spec_text": spec_text_tr(ag.spec, w) if ag.spec else "",
             "active": ag.active_label,
             "question": None if q is None else {"text": q.text, "options": [o.label for o in q.options],
                                                 "kind": q.kind},
@@ -309,3 +312,74 @@ class Episode:
                            "last": (self.detector.transcript[-1] if getattr(self.detector, "transcript", None)
                                     else None)},
         }
+
+
+# ------------------------------------------------------------------ Turkish labels for the interface
+def _obj_tr(world: World, oid: str | None) -> str:
+    from .interpreter.lexicon import TR_NAMES
+    o = world.objects.get(oid or "")
+    if o is None:
+        return oid or "nesne"
+    return f"{TR_NAMES['color'].get(o.color, o.color)} {TR_NAMES['category'].get(o.category, o.category)}"
+
+
+def _place_tr(world: World, target: str) -> str:
+    kind, _, ref = target.partition(":")
+    if kind == "object":
+        return _obj_tr(world, ref)
+    if kind == "surface" and ref in world.surfaces:
+        return world.surfaces[ref].name_tr
+    if kind == "room" and ref in world.rooms:
+        return world.rooms[ref].name_tr
+    return {"user": "kullanıcı", "dock": "şarj istasyonu"}.get(kind, target)
+
+
+def step_text_tr(step, world: World) -> str:
+    """One plan step in plain Turkish, for the decision-chain panel."""
+    from .interpreter.lexicon import TR_NAMES
+    a = step.args
+    if step.action == "navigate":
+        return f"Git → {_place_tr(world, a.get('target', ''))}"
+    if step.action == "verify":
+        return f"Kamerayla doğrula: {_obj_tr(world, a.get('object'))}"
+    if step.action == "search":
+        return f"Ara: {_obj_tr(world, a.get('object'))}"
+    if step.action == "pick":
+        return f"Al: {_obj_tr(world, a.get('object'))}"
+    if step.action == "place":
+        s = world.surfaces.get(a.get("surface") or "")
+        zone = TR_NAMES["zone"].get(a.get("slot") or "", "")
+        where = (s.name_tr if s else a.get("surface", "?")) + (f", {zone}" if zone else "")
+        return f"Bırak: {_obj_tr(world, a.get('object'))} → {where}"
+    if step.action == "handover":
+        return f"Teslim et: {_obj_tr(world, a.get('object'))} → kullanıcı"
+    return step.label()
+
+
+def spec_text_tr(spec, world: World) -> str:
+    """The language layer's answer in plain Turkish: what was understood, not how."""
+    from .interpreter.lexicon import TR_NAMES
+    verb = {"deliver": "Götür", "bring": "Getir", "find": "Bul", "go_to": "Git", "cancel": "İptal et",
+            "unsupported": "Anlaşılamadı"}.get(spec.intent, spec.intent)
+    tgt = spec.target.describe_tr() if spec.target and spec.target.category else ""
+    dst = ""
+    d = spec.destination
+    if d is not None:
+        if d.kind == "user":
+            dst = "kullanıcı"
+        elif d.kind == "dock":
+            dst = "şarj istasyonu"
+        elif d.kind == "forbidden":
+            dst = "yasak bölge"
+        else:
+            sc = {"table": "masa", "desk": "çalışma masası", "counter": "tezgâh", "shelf": "raf"}.get(d.surface or "", "")
+            room = TR_NAMES["room"].get(d.room or "", "")
+            zone = TR_NAMES["zone"].get(d.zone or "", "")
+            dst = " · ".join(x for x in (room, sc, zone) if x) or "?"
+    out = f"{verb}: {tgt}" if tgt else verb
+    if dst:
+        out += f" → {dst}"
+    if spec.unsafe_terms:
+        out += "  (güvensiz istek)"
+    return out
+
