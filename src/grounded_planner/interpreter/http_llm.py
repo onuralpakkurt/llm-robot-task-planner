@@ -75,9 +75,14 @@ class _HTTPInterpreter(Interpreter):
         sys_prompt = system + "\n" + SCHEMA_HINT + json.dumps(spec_schema(with_plan))
         user = ClaudeInterpreter._user_message(text, context, scene)
         t0 = time.time()
-        out = self._complete(sys_prompt, user)
+        try:
+            out = self._complete(sys_prompt, user)
+        except Exception as e:
+            self.record(sys_prompt, user, "", time.time() - t0, error=f"{type(e).__name__}: {e}")
+            raise
         self.calls += 1
         self.latency_s += time.time() - t0
+        self.record(sys_prompt, user, out, time.time() - t0)
         d = _normalise(_extract_json(out), with_plan)
         d["raw"], d["source"] = text, self.name
         return TaskSpec.from_dict(d)
@@ -145,6 +150,37 @@ class OllamaInterpreter(_HTTPInterpreter):
             return False
 
 
+class ReplayInterpreter(_HTTPInterpreter):
+    """Plays back recorded raw model answers (offline tests of parsing and repair).
+
+    ``responses`` maps a command to a list of raw texts; each call for that
+    command returns the next text (so a broken first answer followed by a
+    repaired one can be replayed). The bundled file
+    ``simulation/llm_replays.yaml`` holds hand-written, realistic answers,
+    including deliberately broken ones; they are not outputs of a real model.
+    """
+    name = "replay"
+
+    def __init__(self, responses: dict[str, list[str]] | None = None, path: str | Path | None = None):
+        super().__init__()
+        if responses is None:
+            import yaml
+            p = Path(path) if path else Path(__file__).resolve().parents[3] / "simulation" / "llm_replays.yaml"
+            responses = {r["command"]: r["responses"] for r in yaml.safe_load(p.read_text(encoding="utf-8"))["replays"]}
+        self.responses = {k: list(v) for k, v in responses.items()}
+        self._current = ""
+
+    def _run(self, system, text, context, scene, with_plan):
+        self._current = text
+        return super()._run(system, text, context, scene, with_plan)
+
+    def _complete(self, system: str, user: str) -> str:
+        q = self.responses.get(self._current)
+        if not q:
+            raise KeyError(f"kayıtlı yanıt yok: {self._current!r}")
+        return q.pop(0) if len(q) > 1 else q[0]
+
+
 def make_interpreter(name: str) -> Interpreter:
     """Factory used by the CLI and the web UI."""
     from .rule_based import RuleBasedInterpreter
@@ -157,4 +193,6 @@ def make_interpreter(name: str) -> Interpreter:
         return OllamaInterpreter()
     if name == "claude":
         return ClaudeInterpreter()
+    if name == "replay":
+        return ReplayInterpreter()
     raise ValueError(f"unknown interpreter '{name}' (rule_based | gemini | ollama | claude)")

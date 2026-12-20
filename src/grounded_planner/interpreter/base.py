@@ -27,6 +27,22 @@ class Interpreter(ABC):
         self.tokens_in = 0
         self.tokens_out = 0
         self.latency_s = 0.0
+        self.transcript: list[dict] = []     # every prompt/response pair, for inspection
+
+    def record(self, system: str, user: str, response: str, latency: float, error: str = "") -> None:
+        import json
+        import os
+        import time
+        entry = {"time": time.strftime("%Y-%m-%d %H:%M:%S"), "backend": self.name, "system": system,
+                 "user": user, "response": response, "latency_s": round(latency, 3), "error": error}
+        self.transcript.append(entry)
+        log_dir = os.environ.get("GP_LLM_LOG_DIR", "logs")
+        try:
+            os.makedirs(log_dir, exist_ok=True)
+            with open(os.path.join(log_dir, "llm_calls.jsonl"), "a", encoding="utf-8") as f:
+                f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        except OSError:
+            pass
 
     @abstractmethod
     def interpret(self, text: str, context: dict | None = None) -> TaskSpec:

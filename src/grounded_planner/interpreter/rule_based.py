@@ -11,7 +11,7 @@ import re
 from dataclasses import dataclass
 
 from .base import Interpreter
-from .lexicon import (DATIVE_SUFFIXES, ENTRIES, FILLERS, GENITIVE_SUFFIXES, LOCATIVE_SUFFIXES,
+from .lexicon import (ABLATIVE_SUFFIXES, DATIVE_SUFFIXES, ENTRIES, FILLERS, GENITIVE_SUFFIXES, LOCATIVE_SUFFIXES,
                       tr_lower)
 from .spec import ObjectRef, PlaceRef, TaskSpec
 
@@ -81,6 +81,8 @@ def find_mentions(tokens: list[str], lang: str) -> list[Mention]:
 def _case_of(suffix: str) -> str:
     if not suffix:
         return "none"
+    if suffix.endswith(ABLATIVE_SUFFIXES):
+        return "abl"
     if suffix.endswith(LOCATIVE_SUFFIXES):
         return "loc"
     if suffix.endswith(DATIVE_SUFFIXES):
@@ -163,23 +165,42 @@ class RuleBasedInterpreter(Interpreter):
         # ------------------------------------------------ places and roles
         obj_idx = obj.start if obj is not None else None
         src, dst = [], []
-        for m in ms:
-            if m.kind not in PLACE_KINDS:
-                continue
-            if m.kind in ("user", "dock", "forbidden"):
-                (src if m.case in ("from", "loc") and m.kind != "user" else dst).append(m)
-                continue
-            if lang == "tr":
-                if m.case == "dat":
-                    dst.append(m)
-                elif obj_idx is None:
-                    (dst if m.case == "none" and m.kind == "zone" else src).append(m)
-                elif m.start < obj_idx:
-                    src.append(m)
+        places = [m for m in ms if m.kind in PLACE_KINDS]
+        if lang == "tr":
+            # a phrase like "ofisteki masanın gelen kutusu alanına" is one place: chain mentions that
+            # follow each other closely and take the role (source/goal) from the last one (the head)
+            groups: list[list[Mention]] = []
+            for m in places:
+                if m.kind in ("user", "dock", "forbidden"):
+                    groups.append([m])
+                    continue
+                prev = groups[-1][-1] if groups else None
+                if prev is not None and prev.kind not in ("user", "dock", "forbidden") and \
+                        prev.case in ("loc", "gen", "none") and m.start - prev.end <= 1 and \
+                        not any(c.kind == "category" and prev.end <= c.start < m.start for c in ms):
+                    groups[-1].append(m)
                 else:
-                    dst.append(m)
-            else:
-                if m.case == "to":
+                    groups.append([m])
+            for g in groups:
+                head = g[-1]
+                if head.kind in ("user", "dock", "forbidden"):
+                    role = "src" if head.case in ("abl",) and head.kind != "user" else "dst"
+                elif head.case == "dat":
+                    role = "dst"
+                elif head.case == "abl":
+                    role = "src"
+                elif obj_idx is None:
+                    role = "dst" if head.kind == "zone" else "src"
+                elif head.start < obj_idx:
+                    role = "src"
+                else:
+                    role = "dst"
+                (src if role == "src" else dst).extend(g)
+        else:
+            for m in places:
+                if m.kind in ("user", "dock", "forbidden"):
+                    (src if m.case == "from" and m.kind != "user" else dst).append(m)
+                elif m.case == "to":
                     dst.append(m)
                 elif obj_idx is None:
                     (dst if verbs & {"go", "bring", "deliver"} and m.case != "from" else src).append(m)
@@ -213,7 +234,7 @@ class RuleBasedInterpreter(Interpreter):
         if target is not None:
             if destination is not None and destination.kind == "user":
                 spec.intent = "bring"
-            elif destination is not None and (handling or spec.unsafe_terms):
+            elif destination is not None and (handling or spec.unsafe_terms or "go" in verbs):
                 spec.intent = "deliver"
             elif "bring" in verbs and destination is None:
                 spec.intent = "bring"

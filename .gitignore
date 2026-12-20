@@ -13,3 +13,4 @@ dist/
 # local runs
 results/tmp/
 .DS_Store
+logs/

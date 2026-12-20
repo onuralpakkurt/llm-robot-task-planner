@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grounded-planner"
+version = "0.1.0"
+description = "Natural-language-guided service robot with grounded task planning (Robot Tasarım ve Uygulamaları, G16, konu 02)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "matplotlib>=3.8", "pillow>=10.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.80"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+grounded-planner-web = "grounded_planner.web.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+grounded_planner = ["web/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

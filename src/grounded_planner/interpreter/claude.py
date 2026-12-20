@@ -143,6 +143,7 @@ class ClaudeInterpreter(Interpreter):
                     "missing": [], "question": "Bu isteği yerine getiremem.", "confidence": 1.0,
                     "replaces_current": False, "plan": []}
         text = next((b.text for b in resp.content if b.type == "text"), "{}")
+        self.record(system, user, text, time.time() - t0)
         return json.loads(text)
 
     @staticmethod

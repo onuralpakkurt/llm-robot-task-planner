@@ -17,6 +17,10 @@ ROOMS = ("storage", "server_room", "lobby", "corridor", "meeting_room", "office"
 SURFACE_CATEGORIES = ("table", "desk", "counter", "shelf")
 ZONES = ("inbox", "center", "outbox")
 PLACE_KINDS = ("surface", "room", "user", "dock", "forbidden")
+INTENT_SYNONYMS = {"fetch": "bring", "get": "bring", "bring_to_user": "bring", "take": "deliver", "move": "deliver",
+                   "put": "deliver", "place": "deliver", "carry": "deliver", "transport": "deliver",
+                   "locate": "find", "search": "find", "navigate": "go_to", "go": "go_to", "goto": "go_to",
+                   "stop": "cancel", "abort": "cancel"}
 
 
 @dataclass
@@ -68,12 +72,18 @@ class TaskSpec:
     def from_dict(d: dict) -> "TaskSpec":
         t = d.get("target")
         dest = d.get("destination")
+        intent = str(d.get("intent") or "unsupported").lower()
+        missing = list(d.get("missing") or [])
+        if intent not in INTENTS:      # a model may invent an intent name: map common synonyms
+            intent = INTENT_SYNONYMS.get(intent, "unsupported")
+            if intent == "unsupported" and "action" not in missing:
+                missing.append("action")
         return TaskSpec(
-            intent=d.get("intent", "unsupported"),
+            intent=intent,
             target=ObjectRef(**{k: v for k, v in t.items() if k in ObjectRef.__dataclass_fields__}) if t else None,
             destination=PlaceRef(**{k: v for k, v in dest.items() if k in PlaceRef.__dataclass_fields__}) if dest else None,
             unsafe_terms=list(d.get("unsafe_terms") or []),
-            missing=list(d.get("missing") or []),
+            missing=missing,
             question=d.get("question"),
             confidence=float(d.get("confidence", 1.0)),
             raw=d.get("raw", ""),

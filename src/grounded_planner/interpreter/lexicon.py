@@ -101,8 +101,8 @@ _add("ordinal", "3", ["üçüncü", "third", "3"], exact=True)
 # longest phrases first so that "gelen kutusu" wins over "kutu"
 ENTRIES = sorted(_ENTRIES, key=lambda e: (-len(e[0]), -len(e[0][-1])))
 
-LOCATIVE_SUFFIXES = ("daki", "deki", "taki", "teki", "da", "de", "ta", "te", "dan", "den", "tan", "ten",
-                     "ndan", "nden", "ndaki", "ndeki")
+LOCATIVE_SUFFIXES = ("daki", "deki", "taki", "teki", "da", "de", "ta", "te", "ndaki", "ndeki")
+ABLATIVE_SUFFIXES = ("dan", "den", "tan", "ten")
 DATIVE_SUFFIXES = ("a", "e", "ya", "ye", "na", "ne", "ğa", "ğe")
 GENITIVE_SUFFIXES = ("nın", "nin", "nun", "nün", "ın", "in", "un", "ün")
 FILLERS = ("alan", "kısm", "bölüm", "üst", "üzer", "yan", "iç", "köşe", "area", "spot", "part", "the", "a")

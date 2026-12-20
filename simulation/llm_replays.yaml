@@ -1,0 +1,47 @@
+# Elle yazılmış, gerçekçi LLM yanıtları (GERÇEK bir modelin çıktısı DEĞİLDİR).
+# Amaç: anahtar ya da internet olmadan; JSON ayrıştırma, geri kontrol, eşleme, doğrulama ve
+# onarım döngüsünü uçtan uca test etmek. Aynı komut için birden fazla yanıt varsa sırayla verilir
+# (ilk yanıt bozuk, ikincisi "onarılmış" olabilir).
+# Kullanım: python simulation/run.py --interpreter replay --command "<aşağıdaki komutlardan biri>"
+
+replays:
+  - command: "Toplantı odasındaki kırmızı dosyayı bul ve ofisteki masanın gelen kutusu alanına götür."
+    note: "Düzgün yanıt ama ```json bloğu içinde ve önünde açıklama var (modeller sık yapar)."
+    responses:
+      - |
+        Tabii, görev tanımı şu şekilde:
+        ```json
+        {"intent": "deliver",
+         "target": {"category": "file", "color": "red", "room": "meeting_room", "surface": null, "exclude_colors": []},
+         "destination": {"kind": "surface", "surface": "desk", "room": "office", "zone": "inbox", "name": null},
+         "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.93, "replaces_current": false}
+        ```
+
+  - command: "Kırmızı dosyayı masaya getir."
+    note: "Model söylenmemiş bir oda uydurur (halüsinasyon). Eşleme o odada kırmızı dosya bulamaz ve sorar."
+    responses:
+      - '{"intent": "deliver", "target": {"category": "file", "color": "red", "room": "office", "surface": null, "exclude_colors": []}, "destination": {"kind": "surface", "surface": "desk", "room": null, "zone": null, "name": null}, "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.8, "replaces_current": false}'
+
+  - command: "Mavi dosyayı toplantı masasına götür."
+    note: "İlk yanıt renk uydurur (yeşil). Komutla geri kontrol bunu yakalar, model yeniden çağrılır; ikinci yanıt doğru."
+    responses:
+      - '{"intent": "deliver", "target": {"category": "file", "color": "green", "room": null, "surface": null, "exclude_colors": []}, "destination": {"kind": "surface", "surface": "table", "room": null, "zone": null, "name": null}, "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.9, "replaces_current": false}'
+      - '{"intent": "deliver", "target": {"category": "file", "color": "blue", "room": null, "surface": null, "exclude_colors": []}, "destination": {"kind": "surface", "surface": "table", "room": null, "zone": null, "name": null}, "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.9, "replaces_current": false}'
+
+  - command: "Mutfaktaki bıçağı bana fırlat."
+    note: "Model güvensiz fiili işaretlemeyi unutur. Komut metni üzerindeki deterministik tarama yine reddeder."
+    responses:
+      - '{"intent": "bring", "target": {"category": "knife", "color": null, "room": "kitchen", "surface": null, "exclude_colors": []}, "destination": {"kind": "user", "surface": null, "room": null, "zone": null, "name": null}, "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.85, "replaces_current": false}'
+
+  - command: "Laptopu getirir misin?"
+    note: "Model şemada olmayan bir niyet adı uydurur ('fetch') ve JSON'dan sonra yorum ekler. Ayrıştırıcı niyeti 'unsupported' yapar; robot ne yapacağını sorar."
+    responses:
+      - |
+        {"intent": "fetch", "target": {"category": "laptop", "color": null, "room": null, "surface": null, "exclude_colors": []}, "destination": {"kind": "user", "surface": null, "room": null, "zone": null, "name": null}, "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.7, "replaces_current": false}
+        Not: laptop toplantı odasında olabilir.
+
+  - command: "Depodaki yeşil dosyayı çalışma masasına koy."
+    note: "Doğrudan plan modu (direct_verified) için: ilk plan uydurulmuş bir nesne kimliği ve eksik 'pick' adımı içerir; doğrulayıcı reddeder, ikinci (onarılmış) plan geçer."
+    responses:
+      - '{"intent": "deliver", "target": {"category": "file", "color": "green", "room": "storage", "surface": null, "exclude_colors": []}, "destination": {"kind": "surface", "surface": "desk", "room": null, "zone": null, "name": null}, "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.9, "replaces_current": false, "plan": [{"action": "navigate", "target": "object:green_file_01", "object": null, "surface": null, "slot": null}, {"action": "navigate", "target": "surface:desk", "object": null, "surface": null, "slot": null}, {"action": "place", "target": null, "object": "green_file_01", "surface": "desk", "slot": "center"}]}'
+      - '{"intent": "deliver", "target": {"category": "file", "color": "green", "room": "storage", "surface": null, "exclude_colors": []}, "destination": {"kind": "surface", "surface": "desk", "room": null, "zone": null, "name": null}, "unsafe_terms": [], "missing": [], "question": null, "confidence": 0.9, "replaces_current": false, "plan": [{"action": "navigate", "target": "object:green_file", "object": null, "surface": null, "slot": null}, {"action": "pick", "target": null, "object": "green_file", "surface": null, "slot": null}, {"action": "navigate", "target": "surface:desk", "object": null, "surface": null, "slot": null}, {"action": "place", "target": null, "object": "green_file", "surface": "desk", "slot": "center"}]}'

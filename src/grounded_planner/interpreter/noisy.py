@@ -62,9 +62,12 @@ class NoisyInterpreter(Interpreter):
 
     def plan_direct(self, text: str, scene: list[dict], context: dict | None = None) -> TaskSpec:
         self.calls += 1
+        before = len(self.injected)
         spec = self._corrupt_spec(self.base.interpret(text, context))
         plan = template_plan(spec, scene)
-        if not plan and spec.target is not None and spec.intent not in ("cancel", "unsupported"):
+        corrupted = len(self.injected) > before
+        if not plan and corrupted and not spec.unsafe_terms and spec.target is not None \
+                and spec.intent not in ("cancel", "unsupported"):
             # an LLM that drops the safety cue still "plans" for the dangerous object
             for o in scene:
                 if o["category"] == spec.target.category:
