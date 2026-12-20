@@ -34,7 +34,6 @@ import json
 import os
 import random
 import time
-import urllib.request
 from dataclasses import dataclass, field
 from typing import Callable
 
@@ -203,7 +202,7 @@ def render_camera_frame(world: World, focus: set[str] | None = None, px: int = 5
 def gemini_vision_client(model: str | None = None, api_key: str | None = None,
                          timeout: float = 40.0) -> Callable[[str, bytes], str]:
     """Return ``complete(prompt, png) -> text`` that calls Gemini with an image."""
-    from .interpreter.http_llm import load_dotenv
+    from .interpreter.http_llm import gemini_post, load_dotenv
 
     load_dotenv()
     model = model or os.environ.get("GEMINI_VLM_MODEL") or os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
@@ -217,10 +216,7 @@ def gemini_vision_client(model: str | None = None, api_key: str | None = None,
                     {"text": prompt},
                     {"inline_data": {"mime_type": "image/png", "data": base64.b64encode(png).decode("ascii")}}]}],
                 "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}}
-        req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
-                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            resp = json.loads(r.read().decode("utf-8"))
+        resp = gemini_post(url, body, key, timeout)
         cands = resp.get("candidates") or []
         if not cands:
             raise RuntimeError(f"Gemini boş yanıt döndü: {resp.get('promptFeedback')}")

@@ -87,3 +87,50 @@ def test_backend_failure_falls_back_to_rules(monkeypatch, tmp_path):
     ep = Episode(sc, interpreter=g).run()
     assert ep.evaluate()["pass"]
     assert any("kural tabanlı" in e.text for e in ep.agent.log)
+
+
+def test_gemini_free_tier_retry_and_spacing(monkeypatch):
+    """429 with a retryDelay is retried after that delay; calls are spaced; a long wait gives up."""
+    import io
+    import urllib.error
+    from grounded_planner.interpreter import http_llm
+
+    monkeypatch.setenv("GEMINI_MIN_INTERVAL_S", "4")
+    monkeypatch.setenv("GEMINI_MAX_WAIT_S", "30")
+    slept, answers = [], []
+    now = [1000.0]
+
+    def sleep(s):
+        slept.append(round(s, 1))
+        now[0] += s
+
+    def err(code, delay):
+        body = json.dumps({"error": {"details": [{"retryDelay": f"{delay}s"}]}}).encode()
+        return urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(body))
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout):
+        a = answers.pop(0)
+        if isinstance(a, Exception):
+            raise a
+        return Resp(json.dumps(a).encode())
+
+    monkeypatch.setattr(http_llm.urllib.request, "urlopen", fake_urlopen)
+    http_llm._GEMINI_LAST[0] = 0.0
+    answers[:] = [err(429, 7), {"ok": 1}]
+    assert http_llm.gemini_post("https://example.invalid/x", {}, "k", 5, sleep=sleep, clock=lambda: now[0]) == {"ok": 1}
+    assert 7.0 in slept
+    slept.clear()
+    answers[:] = [{"ok": 2}]
+    http_llm.gemini_post("https://example.invalid/x", {}, "k", 5, sleep=sleep, clock=lambda: now[0])
+    assert slept and slept[0] == 4.0            # spaced from the previous call
+    answers[:] = [err(429, 60)]
+    import pytest
+    with pytest.raises(RuntimeError, match="kota"):
+        http_llm.gemini_post("https://example.invalid/x", {}, "k", 5, sleep=sleep, clock=lambda: now[0])

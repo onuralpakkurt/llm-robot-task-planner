@@ -8,6 +8,9 @@ back to the rule-based interpreter so a live demo never stops.
 
 Gemini   key: ``GEMINI_API_KEY`` (put it in ``.env``, never commit it)
          model: ``GEMINI_MODEL`` (default ``gemini-flash-latest``, available on the free tier)
+         free-tier limits: calls are spaced by ``GEMINI_MIN_INTERVAL_S`` (default 4 s) and a
+         "too many requests" (429) or "overloaded" (503) answer is retried after the delay the
+         server asks for (at most ``GEMINI_MAX_WAIT_S``, default 30 s, in total)
 Ollama   host: ``OLLAMA_HOST`` (default ``http://localhost:11434``)
          model: ``OLLAMA_MODEL`` (default ``qwen2.5:3b``)
 """
@@ -16,6 +19,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -59,6 +63,56 @@ def _normalise(d: dict, with_plan: bool) -> dict:
 
 
 SCHEMA_HINT = "Answer with ONE JSON object and nothing else. JSON schema:\n"
+
+_GEMINI_LOCK = threading.Lock()
+_GEMINI_LAST = [0.0]          # time of the last Gemini request, shared by the language and vision calls
+
+
+def _retry_delay(err: urllib.error.HTTPError, attempt: int) -> float:
+    """Seconds to wait before retrying: Retry-After header, Gemini's retryDelay, else 2, 4, 8 ..."""
+    ra = err.headers.get("Retry-After") if err.headers else None
+    if ra:
+        try:
+            return float(ra)
+        except ValueError:
+            pass
+    try:
+        body = json.loads(err.read().decode("utf-8") or "{}")
+        for d in body.get("error", {}).get("details", []):
+            if "retryDelay" in d:
+                return float(str(d["retryDelay"]).rstrip("s"))
+    except Exception:
+        pass
+    return 2.0 * (2 ** attempt)
+
+
+def gemini_post(url: str, body: dict, api_key: str, timeout: float, sleep=time.sleep, clock=time.monotonic) -> dict:
+    """POST to the Gemini API with free-tier manners: spacing between calls and retry on 429 / 503."""
+    min_gap = float(os.environ.get("GEMINI_MIN_INTERVAL_S", "4"))
+    max_wait = float(os.environ.get("GEMINI_MAX_WAIT_S", "30"))
+    waited = 0.0
+    attempt = 0
+    while True:
+        with _GEMINI_LOCK:
+            gap = _GEMINI_LAST[0] + min_gap - clock()
+            if gap > 0:
+                sleep(gap)
+            _GEMINI_LAST[0] = clock()
+        req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), method="POST",
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": api_key})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 503) or attempt >= 4:
+                raise
+            delay = _retry_delay(e, attempt)
+            if waited + delay > max_wait:
+                raise RuntimeError(f"Gemini kota/yoğunluk sınırı ({e.code}); {waited + delay:.0f} sn beklemek "
+                                   f"gerekirdi, sınır {max_wait:.0f} sn") from e
+            sleep(delay)
+            waited += delay
+            attempt += 1
 
 
 class _HTTPInterpreter(Interpreter):
@@ -106,6 +160,9 @@ class GeminiInterpreter(_HTTPInterpreter):
         self.timeout = timeout
         if not self.api_key:
             raise RuntimeError("GEMINI_API_KEY bulunamadı (.env dosyasına ekleyin)")
+
+    def _post(self, url: str, body: dict, headers: dict, timeout: float) -> dict:
+        return gemini_post(url, body, headers["x-goog-api-key"], timeout)
 
     def _complete(self, system: str, user: str) -> str:
         body = {
