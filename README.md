@@ -32,7 +32,7 @@
 | [`requirements.txt`](requirements.txt) | Yazılım bağımlılıkları |
 | [`assets/`](assets) | GIF'ler ve görseller |
 | [`references/`](references) | Kaynakça (`references.md`, `references.bib`) |
-| [`tests/`](tests) | 93 otomatik test (`pytest`) |
+| [`tests/`](tests) | 100 otomatik test (`pytest`) |
 
 ---
 
@@ -144,7 +144,7 @@ Ayrıntılı bileşen diyagramı ve sorumluluk tablosu: [docs/mimari.md](docs/mi
 
 - **Dil:** Python 3.10+. Çekirdek bağımlılıklar: `numpy`, `matplotlib`, `pillow`, `pyyaml`.
 - **Simülasyon:** kendi yazdığımız 2B ızgara ofis ([`simulation/scenes/office.yaml`](simulation/scenes/office.yaml)): 7 oda, 7 kapı (biri kilitli), 6 yüzey ve yuvaları, 10 nesne, merdiven yasak bölgesi. Zaman adım (tick) tabanlı ve tohumla (seed) tekrarlanabilir.
-- **Arayüz:** standart kütüphane HTTP sunucusu ve canvas tabanlı tek sayfa (internet gerekmez).
+- **Arayüz:** standart kütüphane HTTP sunucusu ve tek sayfa (internet gerekmez). 2B harita canvas ile, **3B görünüm** three.js r170 ile çizilir; three.js depoya eklendi (`web/static/vendor/three`, MIT lisansı), kurulum ya da CDN gerekmez. **Sesli komut** tarayıcının kendi konuşma tanıma özelliğiyle (Web Speech API; Chrome ve Edge) çalışır. Chrome'da ses, tarayıcının konuşma tanıma servisine gider; bu sunucuya ses gönderilmez. **Yan yana karşılaştırma** modu aynı komutu, aynı tohumu ve aynı dil modeli hata oranını iki mimaride aynı anda çalıştırır.
 - **LLM arka uçları:**
 
 | Arka uç | Nasıl açılır | Not |
@@ -154,6 +154,19 @@ Ayrıntılı bileşen diyagramı ve sorumluluk tablosu: [docs/mimari.md](docs/mi
 | `ollama` | [Ollama](https://ollama.com) kurulu, `ollama pull qwen2.5:3b` | Yerel ve ücretsiz; GPU şart değil ama CPU'da yavaş olabilir |
 | `claude` | `pip install anthropic` ve `ANTHROPIC_API_KEY` | Yapılandırılmış çıktı (JSON şema) ile |
 | `replay` | Arayüzde "Kayıtlı LLM yanıtları" | Elle yazılmış, **bilerek bozuk** örnekler içeren kayıtlı yanıtlar ([`simulation/llm_replays.yaml`](simulation/llm_replays.yaml)); ayrıştırma ve onarım döngüsünü çevrimdışı test eder |
+
+- **Algılama arka uçları:**
+
+| Arka uç | Nasıl açılır | Not |
+|---|---|---|
+| `sim` | Varsayılan | Benzetim kamera: aynı oda, menzil, algılama olasılığı, renk karışması (kırmızı↔turuncu …). Deneyler bununla |
+| `gemini` | `.env` içine `GEMINI_API_KEY`, `--perception gemini` ya da arayüzde "Kamera algılama" | Robotun gördüğü bölgenin bir **kamera karesi** çizilir ve Gemini'ye gönderilir; model nesnelerin türünü, rengini ve hangi etiketli yerde durduğunu JSON olarak döndürür. Karede nesne adı yazmaz, model şekil ve renkten tanımak zorundadır. Boş bir yere işaret edilen nesne "uydurma" sayılıp atılır. Görüş değişmedikçe yeni çağrı yapılmaz; yakından bakışta kare yakınlaştırılıp yeniden gönderilir. Hata olursa benzetim kameraya geçilir |
+
+Gemini'ye giden örnek kareler (solda mutfak, sağda toplantı masasına yakından bakış):
+
+| | |
+|---|---|
+| ![](assets/web/vlm_frame_kitchen.png) | ![](assets/web/vlm_frame_closeup.png) |
 
 Bir LLM çağrısı başarısız olursa (anahtar yok, ağ yok, bozuk JSON) sistem otomatik olarak kural tabanlı yorumlayıcıya geçer ve bunu günlüğe yazar. Her istem ve yanıt `logs/llm_calls.jsonl` dosyasına kaydedilir.
 
@@ -177,6 +190,14 @@ python -m grounded_planner.web
 
 Demo adımları ve sunum için önerilen sıra: [docs/demo.md](docs/demo.md).
 
+Arayüzden ekran görüntüleri (başsız Chromium ile gerçek sunucudan alındı):
+
+| Yan yana: ağır alet kutusu | Yan yana: uydurulmuş nesne (hata oranı 0.4) | 3B görünüm |
+|---|---|---|
+| ![](assets/web/ui_compare_heavy.png) | ![](assets/web/ui_compare_hallucination.png) | ![](assets/web/ui_3d.png) |
+
+Solda dil modelinin planı doğrudan yürütülüyor: 12 kg'lık kutuyu kaldırmaya çalışıyor (kapasite aşımı) ya da komutta olmayan bir "binder" uyduruyor. Sağda önerilen mimari aynı komutta görevi reddediyor ya da doğru dosyayı getiriyor.
+
 Arayüzün harita tuvali (uygulamanın kendi çizim koduyla, gerçek sunucu durumundan üretildi):
 
 | Kapı kapanınca yeni rota | Koridorda araba ve bir kişi | Eski harita: kesikli kutu robotun sandığı yer |
@@ -191,6 +212,7 @@ python simulation/run.py --scenario blocked_route                 # tek senaryo
 python simulation/run.py --scenario stale_map --gif out.gif       # GIF kaydet
 python simulation/run.py --command "Kırmızı dosyayı masaya getir." --interactive   # soruları sen yanıtla
 python simulation/run.py --scenario basic_fetch --arch direct     # taban çizgisi mimari
+python simulation/run.py --scenario mislabeled_map --perception gemini   # kamera karesi Gemini'ye gider (anahtar gerekir)
 ```
 
 **Gemini anahtarını eklemek:**
@@ -198,7 +220,8 @@ python simulation/run.py --scenario basic_fetch --arch direct     # taban çizgi
 ```bash
 cp .env.example .env          # Windows: copy .env.example .env
 # .env dosyasını aç ve GEMINI_API_KEY= satırına https://aistudio.google.com/apikey adresinden aldığın anahtarı yaz
-python simulation/run.py --scenario basic_fetch --interpreter gemini     # canlı deneme
+python simulation/run.py --scenario basic_fetch --interpreter gemini     # canlı deneme: dil
+python simulation/run.py --scenario mislabeled_map --interpreter gemini --perception gemini   # dil + görüntü
 ```
 
 `.env` dosyası `.gitignore` içindedir ve repoya gönderilmez.
@@ -206,7 +229,7 @@ python simulation/run.py --scenario basic_fetch --interpreter gemini     # canl�
 **Testler ve deneyler:**
 
 ```bash
-python -m pytest -q                       # 93 test
+python -m pytest -q                       # 100 test
 python simulation/experiments.py          # E1–E4, ~2 dakika; sonuçlar results/ altına
 ```
 
@@ -269,23 +292,25 @@ Saklı sette "drop it", "get me … put it" ve "… lazım" gibi kalıplar kural
 
 ![E4](results/e4_perception.png)
 
-Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a indirdi. Renk karışma olasılığı 0.2'de yanlış nesne oranı 1 bakışta %17, 3 bakışta %7. Varsayılan ayarda robot, kameranın renk oyları bölünmüşse (istenen rengin payı %70'in altında ya da başka bir aday da o rengi alıyorsa) durup sorar. Bu, 0.2'de yanlış nesneyi %0'a indirdi; çalışma başına 0,23 soru sordu. 0.4'te çoğunluk oyu da güçlü biçimde yanılabildiği için yanlış nesne yalnızca %15'e indi. Bunun üzerine aktif algılama eklendi: oylar bölünmüşse, rengi kolay karışan aynı türden bir nesne görünüyorsa ya da kamera hedefi değiştirmek üzereyse robot önce yakından bakar (dört yeni bakış, simülasyonda karışma dörtte bir), ancak hâlâ emin değilse sorar. 0.4'te yanlış nesne **%3**'e, soru sayısı 0,38'den **0,10**'a indi; bedeli görev başına yaklaşık 6 adım. Yakın bakıştaki dörtte birlik iyileşme bir varsayımdır. Tablo: [results/e4.md](results/e4.md).
+Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a indirdi. Renk karışma olasılığı 0.2'de yanlış nesne oranı 1 bakışta %17, 3 bakışta %7. Varsayılan ayarda robot, kameranın renk oyları bölünmüşse (istenen rengin payı %70'in altında ya da başka bir aday da o rengi alıyorsa) durup sorar. Bu, 0.2'de yanlış nesneyi %0'a indirdi; çalışma başına 0,23 soru sordu. 0.4'te çoğunluk oyu da güçlü biçimde yanılabildiği için yanlış nesne yalnızca %15'e indi. Bunun üzerine aktif algılama eklendi: oylar bölünmüşse, rengi kolay karışan aynı türden bir nesne görünüyorsa ya da kamera hedefi değiştirmek üzereyse robot önce yakından bakar (dört yeni bakış, simülasyonda karışma dörtte bir), ancak hâlâ emin değilse sorar. 0.4'te yanlış nesne **%2**'ye, soru sayısı 0,38'den **0,18**'e indi; bedeli görev başına yaklaşık 7 adım. Yakın bakıştaki dörtte birlik iyileşme bir varsayımdır. Tablo: [results/e4.md](results/e4.md).
 
 ### Testler
 
-`python -m pytest -q` → 93 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
+`python -m pytest -q` → 100 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) görüntü modeli algılaması (sahte model ile: eşleme, uydurma tespiti, önbellek, hata ve anahtar yokken yedeğe geçiş, yakından bakışın renk hatasını düzeltmesi), web API'si ve karşılaştırma oturumları. GitHub Actions her push'ta testleri çalıştırır.
 
 ## 09 Yol haritası ve ilerleme günlüğü
 
 **Yol haritası**
 
 - [x] Simülasyon, dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı
-- [x] 31 senaryo, yerel web demosu, 4 deney, 93 test
+- [x] 31 senaryo, yerel web demosu, 4 deney, 100 test
 - [ ] Gemini ile canlı deneme ve E2/E3'ün gerçek LLM yanıtlarıyla tekrarı (`--interpreter gemini`)
 - [x] Algılama güveni düşükken soru sorma (E4: 0.2 karışıklıkta yanlış nesne %7 → %0)
 - [x] Yüksek algılama belirsizliğinde aktif algılama (yakından bakış; simülasyonda)
 - [x] Çok aşamalı komutlar ("… götür, sonra … götür"): alt görev kuyruğu, güvensiz bir parça varsa hiçbirine başlamama
 - [x] Koşullu görevler ("mavi kupa yoksa su şişesini getir"): ilk nesne yoksa ya da aranıp bulunamazsa soru sormadan ikinci seçenek
+- [x] Görüntü-dil modeliyle algılama (Gemini; kamera karesi, uydurma tespiti, yedeğe geçiş). Canlı model henüz denenmedi
+- [x] Arayüzde yan yana karşılaştırma, 3B görünüm, sesli komut
 - [ ] Gerçek görüntüden açık sözlüklü dedektör (OWL-ViT veya Grounding DINO) ile algılama katmanını değiştirme
 - [ ] ROS 2 + Gazebo köprüsü (aynı `World` arayüzü üzerinden)
 
@@ -301,6 +326,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | Web haritası uygulamanın kendi çizim koduyla görüntülendi, etiket çakışmaları düzeltildi; çok aşamalı komutlar (alt görev kuyruğu) ve 2 yeni senaryo | 28 senaryo, 140/140; 84 test | Gemini ile canlı deneme, koşullu görevler |
 | 2026-12-20 | Aktif algılama: emin değilken, benzer renkli nesne görünürken ya da hedef değişmek üzereyken önce yakından bakış | E4 0.4 karışıklıkta yanlış nesne %15 → %3, soru 0,38 → 0,10; 85 test | Gemini ile canlı deneme, koşullu görevler |
 | 2026-12-20 | Koşullu komutlar ("… yoksa …", "otherwise"): seçenekler sırayla denenir, güvensiz bir seçenek varsa hepsi reddedilir; 3 yeni senaryo | 31 senaryo, 155/155; 93 test. E1b'de koşullu senaryolar dışarıda: doğrudan plan tabanının ayrıştırıcısı "yoksa"yı bilmiyor, karşılaştırma mimariyi değil ayrıştırıcıyı ölçerdi | Gemini ile görüntüden algılama, yan yana karşılaştırma modu, 3B görünüm, sesli komut |
+| 2026-12-20 | Gemini ile görüntüden algılama (kamera karesi), web'de yan yana karşılaştırma, three.js ile 3B görünüm, sesli komut; renk benzerse hedef değiştirmeden ya da vazgeçmeden önce yakından bakış | 100 test; arayüz başsız Chromium'da hatasız; E4 0.4'te yanlış nesne %2. Gemini (dil ve görüntü) canlı denenmedi: bu ortamda anahtar yok | Gemini ile canlı deneme, sunum provası |
 
 ## 10 Araştırma kaynakları ve referanslar
 

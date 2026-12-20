@@ -22,6 +22,7 @@ flowchart TB
     end
     subgraph Alg["Algılama"]
         DT[perception.Detector<br/>simüle kamera]
+        VL[vlm_perception.GeminiVLMDetector<br/>kamera karesi → Gemini görüntü]
         BL[belief.Belief<br/>anlamsal harita, renk oyları]
     end
     W[(world.World<br/>gerçek dünya)]
@@ -31,6 +32,7 @@ flowchart TB
     BT --> NV
     BT -->|eylem| W
     W --> DT --> BL --> GR
+    W -->|kare| VL --> BL
     BL --> VF
     BL --> BT
     UI <--> BT

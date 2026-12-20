@@ -1067,7 +1067,7 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),45,True,True,completed,False,0,1,28
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),46,False,True,completed,False,0,1,28
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),47,True,True,completed,False,0,1,28
-0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),48,False,True,completed,False,0,0,46
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),48,False,True,completed,False,0,1,28
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),49,True,True,completed,False,0,1,28
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),50,False,True,completed,False,0,1,28
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),51,True,True,completed,False,0,1,28
@@ -1077,7 +1077,7 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,1,28
-0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,0,26
+0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,1,1,32
 0.2,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28
 0.3,harita güveni (kamera yok),0,False,True,completed,False,0,0,22
 0.3,harita güveni (kamera yok),1,True,False,completed,True,0,0,22
@@ -1385,14 +1385,14 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),3,True,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),4,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),5,True,True,completed,False,0,1,28
-0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,0,26
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),7,True,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),8,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),9,True,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),10,False,True,completed,False,0,1,30
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),11,True,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),12,False,True,completed,False,0,1,28
-0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,False,completed,True,0,0,26
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,True,completed,False,0,1,52
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),14,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),15,True,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,0,1,28
@@ -1417,7 +1417,7 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),35,True,True,completed,False,0,1,50
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),36,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),37,True,True,completed,False,0,1,28
-0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,0,46
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),39,True,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),40,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,1,28
@@ -1437,7 +1437,7 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,1,28
-0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,0,46
+0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,1,1,32
 0.3,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28
 0.4,harita güveni (kamera yok),0,False,True,completed,False,0,0,22
 0.4,harita güveni (kamera yok),1,True,False,completed,True,0,0,22
@@ -1745,17 +1745,17 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),3,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),4,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),5,True,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,0,0,26
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),6,False,True,completed,False,1,1,32
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),7,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),8,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),9,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),10,False,True,completed,False,2,1,148
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),11,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),12,False,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,False,completed,True,0,0,26
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),13,True,True,completed,False,2,1,148
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),14,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),15,True,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,0,0,46
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),16,False,True,completed,False,1,1,32
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),17,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),18,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),19,True,True,completed,False,0,1,28
@@ -1767,7 +1767,7 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),25,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),26,False,True,completed,False,1,1,32
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),27,True,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),28,False,True,completed,False,0,0,48
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),28,False,True,completed,False,0,1,50
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),29,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),30,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),31,True,True,completed,False,0,1,28
@@ -1780,10 +1780,10 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),38,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),39,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),40,False,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,0,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),41,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),42,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),43,True,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),44,False,True,completed,False,0,0,46
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),44,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),45,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),46,False,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),47,True,True,completed,False,0,1,28
@@ -1792,10 +1792,10 @@ confusion,variant,seed,map_swapped,pass,outcome,wrong_object,questions,close_ups
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),50,False,True,completed,False,1,1,32
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),51,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),52,False,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),53,True,False,completed,True,0,0,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),53,True,False,completed,True,0,1,50
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),54,False,True,completed,False,2,1,148
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),55,True,True,completed,False,0,1,28
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),56,False,True,completed,False,0,1,28
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,0,26
-0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,0,0,46
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),57,True,True,completed,False,0,1,28
+0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),58,False,True,completed,False,1,1,32
 0.4,3 bakış + yakından bak + gerekirse sor (varsayılan),59,True,True,completed,False,0,1,28

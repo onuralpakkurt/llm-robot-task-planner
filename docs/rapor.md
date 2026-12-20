@@ -222,9 +222,9 @@ dosyayı taşıdı (%50). Kamerayla doğrulama, karışıklık yokken bunu %0'a 
 | Karışma olasılığı | 1 bakış | 3 bakış | 5 bakış | 3 bakış + emin değilse sor | 3 bakış + yakından bak + gerekirse sor |
 |---|---|---|---|---|---|
 | 0.1 | %5 yanlış | %2 | %2 | %0 (0,05 soru) | %0 (0,02 soru) |
-| 0.2 | %17 | %7 | %7 | %0 (0,23 soru) | **%0** (0,03 soru) |
-| 0.3 | %23 | %17 | %18 | %5 (0,32 soru) | **%2** (0,03 soru) |
-| 0.4 | %38 | %28 | %30 | %15 (0,38 soru) | **%3** (0,10 soru) |
+| 0.2 | %17 | %7 | %7 | %0 (0,23 soru) | **%0** (0,05 soru) |
+| 0.3 | %23 | %17 | %18 | %5 (0,32 soru) | **%0** (0,05 soru) |
+| 0.4 | %38 | %28 | %30 | %15 (0,38 soru) | **%2** (0,18 soru) |
 
 Birden fazla bakışla oy çoğunluğu, orta gürültüde hatayı yarıdan fazla azaltıyor; bakış sayısını 3'ten 5'e çıkarmak
 ek kazanç getirmiyor, çünkü robot odaya girdiği andan itibaren zaten sürekli gözlem biriktiriyor. Asıl kazanç,
@@ -234,13 +234,26 @@ ayırt etmekte zorlanıyorum. Toplantı odasındaki kırmızı dosya hangisi?").
 ortadan kaldırdı. 0.4'te ise iki dosyanın renkleri birbirine o kadar karışıyor ki bazen yanlış dosya güçlü bir çoğunluk
 alıyor ve robot emin olduğunu sanıyor; yanlış nesne %15'te kalıyor.
 
-Bunun için **aktif algılama** eklendi. Robot üç durumda soru sormadan önce **yakından bakar**: oylar bölünmüşse, aynı
-türden ve rengi kolay karışan bir nesne (kırmızıya karşı turuncu gibi) görüş alanındaysa, ya da kamera haritayla
-çelişip hedefi başka bir nesneye kaydırmak üzereyse. Yakından bakışta adayların eski oyları silinir ve dört yeni bakış
+Bunun için **aktif algılama** eklendi. Robot dört durumda soru sormadan önce **yakından bakar**: oylar bölünmüşse, aynı
+türden ve rengi kolay karışan bir nesne (kırmızıya karşı turuncu gibi) görüş alanındaysa, kamera haritayla
+çelişip hedefi başka bir nesneye kaydırmak üzereyse, ya da hedef nesne istenen rengin "ikizi" renkte görünüyorsa. Yakından bakışta adayların eski oyları silinir ve dört yeni bakış
 toplanır. Simülasyonda yakın bakış renk karışmasını dörtte birine indirir (`close_factor = 0.25`); gerçek robotta bu
 yaklaşmak, yakınlaştırmak ya da açıyı değiştirmek demektir. Bu oranın kendisi bir varsayımdır, gerçek bir kamerada
-ölçülmesi gerekir. Sonuç: 0.4 karışıklıkta yanlış nesne %15'ten **%3**'e indi, soru sayısı 0,38'den **0,10**'a düştü.
-Bedeli, görev başına ortalama 6 adım fazladan süre (28 → 34). Kalan %3, dört yakın bakışın da yanıldığı durumlardır.
+ölçülmesi gerekir. Sonuç: 0.4 karışıklıkta yanlış nesne %15'ten **%2**'ye indi, soru sayısı 0,38'den **0,18**'e düştü.
+Bedeli, görev başına ortalama 7 adım fazladan süre (28 → 35). Kalan %2, dört yakın bakışın da yanıldığı durumlardır.
+
+**Görüntü-dil modeliyle algılama.** Benzetim kameranın yerine Gemini'nin görüntü girdisi kullanılabilir
+(`--perception gemini`). Robotun o an görebildiği bölgenin kuşbakışı bir karesi çizilir: mobilyalar, üzerlerindeki
+yerlerin kısa etiketleri (T1, C2 …) ve nesnelerin simgeleri. Karede nesne adı ya da türü yazı olarak yoktur; model
+"dosya"yı ya da "kupa"yı şeklinden, rengini piksellerden çıkarmak zorundadır. Model her nesne için tür, renk,
+etiket ve güven döndürür. Etiket, nesnenin nerede görüldüğünü söyler; o yerdeki gerçek nesne takip kimliğini verir
+(benzetim kameradaki izleyici varsayımıyla aynı). Boş bir yeri gösteren yanıt uydurma sayılıp atılır. Böylece
+dil modeline sahne listesi verip planlatmak yerine, görüntü modeli yalnızca **gözlem** üretir ve bu gözlemler de
+aynı oylama, yakından bakış ve soru mekanizmasından geçer. Görüş değişmedikçe yeni çağrı yapılmaz (önbellek), yakından
+bakışta kare kırpılıp büyütülerek yeniden gönderilir. Bu yol sahte bir modelle test edildi (eşleme, uydurma tespiti,
+önbellek, hata ve anahtar yokken benzetim kameraya geçiş, uzaktan yanlış okunan rengin yakın karede düzelmesi);
+**gerçek Gemini ile ölçülmedi**. Kuşbakışı şematik kare gerçek bir kamera görüntüsünden kolaydır; gerçek görüntü
+için açık sözlüklü bir dedektör (OWL-ViT, Grounding DINO) aynı arayüzün arkasına konabilir.
 Algılamanın görevi dil modeline devredilemez: model sahnenin güncel hâlini bilmez.
 
 ### 6.5 Hangi kısım kime ait olmalı?
@@ -272,6 +285,8 @@ ve yüksek hata oranını önleyemediğini gösteriyor.
   bir üst sınır olarak okunmalıdır.
 - **Algılama simülasyonu** nesne kimliğini (izleyici varsayımı) doğru verir; yalnızca renk ve tespit hatası
   içerir. Gerçek dedektörde kategori karışıklığı ve kimlik değişimi de olur.
+- **Görüntü-dil modeli yolu** canlı bir modelle ölçülmedi; kareler şematik kuşbakışı çizimdir. Yakından bakışın renk
+  karışmasını dörtte bire indirdiği de benzetimdeki bir varsayımdır.
 - **2B ızgara** dünyada kavrama fiziği, kol kinematiği ve sensör gürültüsü yoktur. Projenin katkısı karar zincirinde
   olduğu için bu bilinçli bir sadeleştirmedir.
 - **Parafraz seti** küçüktür (28 ifade) ve tek bir görev türünü kapsar.
