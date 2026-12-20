@@ -30,7 +30,7 @@ Her slaytın konuşma notları PowerPoint'te "Notlar" bölümünde. Slaytlar dü
 - En güvenlisi **Sunumu başlat**: dokuz durumu açıklamalarıyla oynatır (← → ileri geri, Esc çıkış).
 - Elle anlatmak istersen sıra [demo.md](../demo.md#önerilen-sunum-sırası-6-dakika) içinde.
 - Bilgisayar ya da tarayıcı sorun çıkarırsa [demo_yedek.mp4](demo_yedek.mp4) aynı dokuz durumun kaydıdır
-  (1 dakika 44 saniye, sessiz).
+  (1 dakika 41 saniye, sessiz).
 
 ## Dosyalar
 
