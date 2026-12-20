@@ -1,0 +1,9 @@
+# Çekirdek (zorunlu)
+numpy>=1.26
+matplotlib>=3.8
+pillow>=10.0
+pyyaml>=6.0
+# Testler
+pytest>=8.0
+# İsteğe bağlı: Claude arka ucu (Gemini ve Ollama için ek paket gerekmez)
+# anthropic>=0.80

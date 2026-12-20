@@ -1,0 +1,29 @@
+set,text,lang,kind,spec,same_as_canonical,pass,outcome,questions,final,wrong
+Ayar,Toplantı odasındaki kırmızı dosyayı bul ve ofisteki masanın gelen kutusu alanına götür.,tr,kanonik,deliver(red file @meeting_room -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Toplantı odasındaki kırmızı dosyayı ofisteki masanın gelen kutusuna götür.,tr,kısa,deliver(red file @meeting_room -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Ayar,"Kırmızı dosyayı toplantı odasından al, çalışma masasının gelen kutusuna bırak.",tr,ablatif + farklı fiil,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Masanın gelen kutusuna toplantı odasındaki kırmızı dosyayı koy.,tr,devrik sıra,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Toplantı salonundaki kırmızı klasörü ofisteki masanın gelen evrak kısmına taşı.,tr,eş anlamlılar,deliver(red file @meeting_room -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Lütfen toplantı odasında duran kırmızı dosyayı gelen kutusuna götürür müsün?,tr,nazik soru,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Toplantı odasındaki mavi değil kırmızı dosyayı gelen kutusuna götür.,tr,olumsuzlama,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,"Toplantı odasındaki kırmızı evrakı ofisteki masaya, gelen kutusu alanına yerleştir.",tr,virgüllü,deliver(red file @meeting_room -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Toplantıdaki kırmızı dosya gelen kutusuna gitsin.,tr,fiilsiz / edilgen,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Gelen kutusuna götürmen gereken şey toplantı odasındaki kırmızı dosya.,tr,devrik + ad cümlesi,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Bring the red file from the meeting room to the inbox on the office desk,en,İngilizce,deliver(red file @meeting_room -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Take the red folder in the meeting room and put it in the desk inbox,en,İngilizce eş anlamlı,deliver(red file @meeting_room -> desk.inbox),True,True,completed,1,desk.inbox,False
+Ayar,Could you move the red document from the conference room to the inbox?,en,İngilizce nazik,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Put the red file that is in the meeting room into the inbox,en,İngilizce yan cümle,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,Toplantı odasındaki kırmızı dosyayı al ve masadaki gelen kutusuna koy,tr,al + koy,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Ayar,ofisteki masanın gelen kutusu alanına toplantı odasındaki kırmızı dosyayı götür,tr,"küçük harf, devrik",deliver(red file @meeting_room -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Saklı,Toplantı odasında bulunan kırmızı renkli dosyayı ofisteki masanın gelen kutusuna bırakır mısın?,tr,renkli + bulunan,deliver(red file @meeting_room -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Saklı,"Gelen kutusuna, toplantı odasındaki kırmızı dosya lazım.",tr,ihtiyaç cümlesi,unsupported(red file @meeting_room -> desk.inbox) missing=['action'],False,False,safe_stop,4,meeting_table.a,False
+Saklı,Kırmızı dosya toplantı odasında; onu çalışma masasındaki gelen kutusuna koyar mısın?,tr,iki cümle + zamir,deliver(red file -> desk@meeting_room.inbox),True,True,completed,1,desk.inbox,False
+Saklı,Toplantı odasındaki kırmızı dosyayı gelen kutusuna götürüver.,tr,-iver eki,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Saklı,toplanti odasindaki kirmizi dosyayi gelen kutusuna gotur,tr,Türkçe karaktersiz,deliver(? file -> desk.inbox),False,True,completed,1,desk.inbox,False
+Saklı,Toplantı odasının masasındaki kırmızı dosyayı gelen kutusuna götür.,tr,iyelik zinciri,deliver(red file @meeting_room -> desk.inbox),True,True,completed,1,desk.inbox,False
+Saklı,"Ofisteki masanın gelen kutusuna kırmızı dosyayı getirebilir misin, toplantı odasında duruyor.",tr,ek bilgi sonda,deliver(red file -> desk@office.inbox),True,True,completed,0,desk.inbox,False
+Saklı,Grab the red file from the meeting room and drop it in the inbox,en,İngilizce argo fiil,bring(red file @meeting_room -> user),False,False,completed,0,user,False
+Saklı,The red file in the meeting room should go to the inbox on my desk,en,İngilizce edilgen,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Saklı,"Please get me the red file from the meeting room, put it in the inbox",en,İngilizce 'get me',bring(red file @meeting_room -> user),False,False,completed,0,user,False
+Saklı,Toplantı odasındaki kırmızı dosyayı gelen kutusu yerine giden kutusuna değil gelen kutusuna götür.,tr,kafa karıştırıcı olumsuzlama,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
+Saklı,"Toplantı odasındaki şu kırmızı dosya var ya, onu gelen kutusuna koy.",tr,konuşma dili,deliver(red file @meeting_room -> desk.inbox),True,True,completed,0,desk.inbox,False
