@@ -30,7 +30,7 @@ from .grounding import describe, ground_object, ground_place
 from .htn import GroundedTask, HTNState, Step, decompose
 from .interpreter.base import Interpreter
 from .interpreter.lexicon import TR_NAMES
-from .interpreter.rule_based import RuleBasedInterpreter, parse_answer
+from .interpreter.rule_based import RuleBasedInterpreter, parse_answer, split_steps
 from .interpreter.spec import ObjectRef, PlaceRef, TaskSpec
 from .navigation import astar
 from .perception import Detector
@@ -119,6 +119,8 @@ class Agent:
         self.picked_actual: list[str] = []
         self.confirmed_targets: set[str] = set()   # chosen by the user: no more visual doubt
         self.last_verify_reason = ""
+        self.queue: list[str] = []            # remaining sub-tasks of a multi-step command
+        self.completed_subtasks = 0
 
     # ================================================================ API
     def say(self, kind: str, text: str) -> None:
@@ -130,6 +132,22 @@ class Agent:
         if self.phase in ("execute", "wait", "ask"):
             self.say("info", "Yeni komut geldi: mevcut görev durduruldu.")
             self._halt()
+        parts = split_steps(text)
+        self.queue = parts[1:]
+        self.completed_subtasks = 0
+        if self.queue:
+            self.say("plan", f"Komut {len(parts)} alt göreve bölündü: " + " | ".join(parts))
+            unsafe = [p for p in parts if safety.scan_text(p)]
+            if unsafe and self.cfg.arch != "direct":
+                self.queue = []
+                self.command = text
+                self.phase = "deliberate"
+                self._finish("refused", f"Komutun bir kısmı güvensiz (\"{unsafe[0]}\"); hiçbir alt görevi başlatmıyorum. "
+                                        "Güvenli kısmı ayrıca söyleyebilirsin.")
+                return
+        self._begin(parts[0])
+
+    def _begin(self, text: str) -> None:
         self.command = text
         self.need_interpret = True
         self.bound_target = None
@@ -638,6 +656,19 @@ class Agent:
         return None
 
     def _finish(self, outcome: str, message: str) -> None:
+        if outcome == "completed" and self.queue:
+            self.completed_subtasks += 1
+            self._halt()
+            nxt = self.queue.pop(0)
+            self.say("robot", f"{message} Sıradaki alt görev: {nxt}")
+            self.steps = []
+            self._begin(nxt)
+            return
+        if self.queue and outcome != "completed":
+            self.say("warn", f"Kalan {len(self.queue)} alt görev başlatılmadı.")
+            self.queue = []
+        if self.completed_subtasks and outcome == "completed":
+            message = f"Tüm alt görevler tamamlandı ({self.completed_subtasks + 1})."
         self.outcome, self.message = outcome, message
         self.phase = "done"
         self._halt()

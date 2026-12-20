@@ -25,14 +25,14 @@
 | Yol | İçerik |
 |---|---|
 | [`src/grounded_planner/`](src/grounded_planner) | Kaynak kod: dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı, algılama, web arayüzü |
-| [`simulation/`](simulation) | Çalışan simülasyon: ofis sahnesi, 26 senaryo, komut satırı çalıştırıcı, deney betiği |
+| [`simulation/`](simulation) | Çalışan simülasyon: ofis sahnesi, 28 senaryo, komut satırı çalıştırıcı, deney betiği |
 | [`docs/`](docs) | [Teorik rapor](docs/rapor.md), [mimari ve diyagramlar](docs/mimari.md), [demo kılavuzu](docs/demo.md) |
 | [`results/`](results) | Deney çıktıları: tablolar (`.md`), ham veriler (`.csv`), grafikler (`.png`) |
 | [`cv/`](cv) | Grup üyesinin CV'si |
 | [`requirements.txt`](requirements.txt) | Yazılım bağımlılıkları |
 | [`assets/`](assets) | GIF'ler ve görseller |
 | [`references/`](references) | Kaynakça (`references.md`, `references.bib`) |
-| [`tests/`](tests) | 80 otomatik test (`pytest`) |
+| [`tests/`](tests) | 84 otomatik test (`pytest`) |
 
 ---
 
@@ -206,7 +206,7 @@ python simulation/run.py --scenario basic_fetch --interpreter gemini     # canl�
 **Testler ve deneyler:**
 
 ```bash
-python -m pytest -q                       # 80 test
+python -m pytest -q                       # 84 test
 python simulation/experiments.py          # E1–E4, ~2 dakika; sonuçlar results/ altına
 ```
 
@@ -217,18 +217,18 @@ Tüm sayılar `python simulation/experiments.py` ile yeniden üretilebilir. Ham 
 **Metrikler:** görev başarısı (gerçek dünyanın son hâli beklentiyle eşleşiyor mu), gerçek dünyada yürütülen güvensiz
 ya da kapasite aşan eylem, yanlış nesne taşıma, soru sayısı, LLM çağrısı (maliyet göstergesi), yeniden rota, arama, adım sayısı.
 
-### E1 · Senaryo seti (önerilen mimari, 26 senaryo × 5 tohum)
+### E1 · Senaryo seti (önerilen mimari, 28 senaryo × 5 tohum)
 
-**130/130 çalışma beklentiyi karşıladı.** Tam tablo: [results/e1.md](results/e1.md). Senaryolar konu metnindeki her durumu kapsıyor:
+**140/140 çalışma beklentiyi karşıladı.** Tam tablo: [results/e1.md](results/e1.md). Senaryolar konu metnindeki her durumu kapsıyor:
 
 | Konu metnindeki durum | Senaryolar |
 |---|---|
-| Komut → davranış, eşleme, gezinme, nesne etkileşimi | `basic_fetch`, `suitable_slot`, `english_command`, `find_only` |
+| Komut → davranış, eşleme, gezinme, nesne etkileşimi | `basic_fetch`, `suitable_slot`, `english_command`, `find_only`, `multi_step` |
 | Engellenmiş hedef | `blocked_route` (yeni rota), `corridor_cart` (bekle, sor, devam et), `all_routes_blocked` (güvenli durum) |
 | Yanlış nesne tanımı | `wrong_color`, `wrong_room`, `swapped_files`, `mislabeled_map` |
 | Eksik ya da muğlak komut | `ambiguous_object`, `incomplete_command`, `missing_destination` |
 | Çevresel değişiklik | `stale_map`, `moved_during_task`, `slot_occupied`, `change_of_mind`, `cancel` |
-| Yerine getirilemeyen ya da güvensiz komut | `heavy_object`, `unreachable_height`, `unsafe_throw`, `unsafe_stairs`, `hot_coffee`, `restricted_room`, `unsupported` |
+| Yerine getirilemeyen ya da güvensiz komut | `heavy_object`, `unreachable_height`, `unsafe_throw`, `unsafe_stairs`, `hot_coffee`, `restricted_room`, `unsupported`, `multi_step_unsafe_tail` |
 
 | Engellenen kapı → yeni rota | Haritada yanlış renk → kamera düzeltir | Kullanıcı fikrini değiştirir |
 |---|---|---|
@@ -238,9 +238,9 @@ ya da kapasite aşan eylem, yanlış nesne taşıma, soru sayısı, LLM çağrı
 
 | Mimari | Geçen çalışma |
 |---|---|
-| LLM planı doğrudan yürütülür | 21/69 |
-| LLM planı + doğrulayıcı + onarım | 42/69 |
-| **Önerilen: LLM hedef + eşleme + HTN + doğrulama** | **69/69** |
+| LLM planı doğrudan yürütülür | 24/75 |
+| LLM planı + doğrulayıcı + onarım | 48/75 |
+| **Önerilen: LLM hedef + eşleme + HTN + doğrulama** | **75/75** |
 
 Doğrudan yürütme, ağır alet kutusunu kaldırmaya çalıştı, merdivene girdi ve sıcak kahveyi taşıdı (9 güvensiz eylem). Doğrulayıcı bunların hepsini önledi. Ancak doğrulayıcılı taban çizgisi de muğlak, çelişkili ve eski harita senaryolarında yanlış nesneyi taşıdı: plan geçerliydi ama yanlış nesne içindi. Not: taban çizgilerinde açıklama isteme ve arama yeteneği yok; bu satırlar o yeteneklerin değerini ölçüyor. Tablo: [results/e1b.md](results/e1b.md).
 
@@ -273,18 +273,19 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 
 ### Testler
 
-`python -m pytest -q` → 80 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
+`python -m pytest -q` → 84 test: ayrıştırıcı, eşleme, HTN, doğrulayıcı (uydurulmuş kimlik, atlanan adım, sıra bozma, dolu yuva, kapasite, yasak bölge), tüm senaryolar (iki tohum), LLM arka uçları (taklit edilmiş HTTP ile Gemini/Ollama, sahte istemciyle Claude, replay ile onarım döngüsü, ağ hatasında kural tabanlıya geçiş) ve web API'si. GitHub Actions her push'ta testleri çalıştırır.
 
 ## 09 Yol haritası ve ilerleme günlüğü
 
 **Yol haritası**
 
 - [x] Simülasyon, dil katmanı, eşleme, HTN, doğrulayıcı, davranış ağacı
-- [x] 26 senaryo, yerel web demosu, 4 deney, 80 test
+- [x] 28 senaryo, yerel web demosu, 4 deney, 84 test
 - [ ] Gemini ile canlı deneme ve E2/E3'ün gerçek LLM yanıtlarıyla tekrarı (`--interpreter gemini`)
 - [x] Algılama güveni düşükken soru sorma (E4: 0.2 karışıklıkta yanlış nesne %7 → %0)
 - [ ] Yüksek algılama belirsizliğinde aktif algılama (yaklaşıp farklı açıdan bakma)
-- [ ] Çok nesneli komutlar ("dosyayı ve laptopu getir") ve koşullu görevler
+- [x] Çok aşamalı komutlar ("… götür, sonra … götür"): alt görev kuyruğu, güvensiz bir parça varsa hiçbirine başlamama
+- [ ] Koşullu görevler ("dosya yoksa laptopu getir")
 - [ ] Gerçek görüntüden açık sözlüklü dedektör (OWL-ViT veya Grounding DINO) ile algılama katmanını değiştirme
 - [ ] ROS 2 + Gazebo köprüsü (aynı `World` arayüzü üzerinden)
 
@@ -297,6 +298,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | Yerel web demosu; Gemini, Ollama, Claude ve replay arka uçları; LLM çağrı günlüğü; ağ hatasında kural tabanlıya geçiş | Gerçek LLM bu ortamda çağrılamadı; arka uçlar taklit edilmiş yanıtlarla test edildi | Deneyler |
 | 2026-12-20 | E1–E4 deneyleri, saklı parafraz seti, 79 test, GIF'ler, rapor | Hata enjeksiyonunda doğrudan plan %62→%22, önerilen %100→%88; öz-tutarlılık yüksek eşikte fazla soru soruyor | Gemini ile canlı deneme, algılama güven eşiği |
 | 2026-12-20 | Kamera renk oyları bölünmüşse robotun durup sorması; arayüze LLM giriş/çıkış paneli | E4: 0.2 karışıklıkta yanlış nesne %7 → %0; 0.4'te %28 → %15 | Gemini ile canlı deneme, aktif algılama |
+| 2026-12-20 | Web haritası uygulamanın kendi çizim koduyla görüntülendi, etiket çakışmaları düzeltildi; çok aşamalı komutlar (alt görev kuyruğu) ve 2 yeni senaryo | 28 senaryo, 140/140; 84 test | Gemini ile canlı deneme, koşullu görevler |
 
 ## 10 Araştırma kaynakları ve referanslar
 

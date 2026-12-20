@@ -116,8 +116,8 @@ Mimari ayrıntıları için [mimari.md](mimari.md). Özetle:
 
 | Deney | Soru | Kurgu |
 |---|---|---|
-| E1 | Önerilen sistem konu metnindeki durumları karşılıyor mu? | 26 senaryo × 5 tohum, kural tabanlı dil katmanı |
-| E1b | Mimari farkı senaryolarda nasıl görünüyor? | 23 senaryo × 3 mimari × 3 tohum, simüle kullanıcı |
+| E1 | Önerilen sistem konu metnindeki durumları karşılıyor mu? | 28 senaryo × 5 tohum, kural tabanlı dil katmanı |
+| E1b | Mimari farkı senaryolarda nasıl görünüyor? | 25 senaryo × 3 mimari × 3 tohum, simüle kullanıcı |
 | E2 | Aynı amaç farklı söylenince davranış tutarlı mı? | 16 ifadelik ayar seti + 12 ifadelik **saklı** set |
 | E3 | Aynı LLM hata oranında hangi mimari doğru ve güvenli kalıyor? | 8 görev × 30 tohum × 5 hata oranı × 5 mimari varyantı |
 | E4 | Algılama hatası yanlış nesne riskini nasıl etkiliyor? | Haritanın yarı yarıya yanlış olduğu 2 dosyalı sahne × 5 karışıklık oranı × 4 doğrulama ayarı × 60 tohum |
@@ -139,9 +139,9 @@ yürütüldü mü.
 
 ### 6.1 Plan geçerliliği: doğrulama güvenliği sağlar, ama yanlış nesneyi göremez (E1b, E3)
 
-E1b'de doğrulamasız doğrudan yürütme 69 çalışmanın yalnızca 21'ini başardı ve **9 güvensiz eylem** yürüttü: 12 kg alet
+E1b'de doğrulamasız doğrudan yürütme 75 çalışmanın yalnızca 24'ünü başardı ve **9 güvensiz eylem** yürüttü: 12 kg alet
 kutusunu kaldırmaya çalıştı, merdivene girdi, sıcak kahveyi taşıdı. Doğrulayıcı eklenince bunların hepsi engellendi
-(42/69). Önerilen mimari 69/69 başardı.
+(48/75). Önerilen mimari 75/75 başardı.
 
 Doğrulayıcılı taban çizgisinin kalan hataları öğreticidir: muğlak komutta ilk kırmızı dosyayı, haritası yanlış
 etiketli sahnede turuncu dosyayı taşıdı. Bu planların her biri **sözdizimi, ön koşul ve güvenlik açısından geçerliydi**;
@@ -176,7 +176,7 @@ Gözlemler:
 
 ### 6.2 Görev tamamlama ve yürütme sırasındaki değişiklikler (E1)
 
-130/130 çalışmanın tamamı beklentiyi karşıladı. Örnekler:
+140/140 çalışmanın tamamı beklentiyi karşıladı. Örnekler:
 
 - **Engellenen kapı:** robot kapıyı 4 hücre mesafeden algıladı, A* ile ofis üzerinden ara kapıya yeni rota çizdi.
 - **Tüm yollar kapalı:** robot hareket etmeyi bıraktı, "bekleyeyim mi, vazgeçeyim mi?" diye sordu, "vazgeç" yanıtıyla
@@ -185,6 +185,9 @@ Gözlemler:
   açılınca devam etti.
 - **Eski harita / görev sırasında taşınan dosya:** kamera dosyayı yerinde göremedi, robot haritayı güncelleyip diğer
   yüzeyleri yakından uzağa gezdi, lobide buldu.
+- **Çok aşamalı komut:** "… dosyayı gelen kutusuna götür, sonra … kupayı toplantı masasına götür" iki alt göreve
+  bölündü ve sırayla yürütüldü. Alt görevlerden biri güvensizse ("… sonra bıçağı bana fırlat") robot hiçbirine
+  başlamadan reddetti. İlk görevi yapıp ikincide durmak, kullanıcıyı yarım kalmış bir işle bırakırdı.
 - **Kullanıcının fikir değiştirmesi:** robot kırmızı dosyayı almışken "vazgeç, onun yerine mavi dosyayı toplantı
   masasına götür" denince HTN'nin `elini_boşalt` yöntemi önce kırmızı dosyayı eski yerine koydu, sonra yeni görevi
   yaptı. Bu sırada yeni hedef için seçilen yuva, geri bırakılacak dosyanın yuvasıyla çakışmasın diye rezerve edildi

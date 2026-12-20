@@ -186,7 +186,8 @@ class Episode:
         for oid, o in w.objects.items():
             if oid == obj:
                 continue
-            if oid in ag.picked_actual and oid not in (exp.get("allowed_moves") or []):
+            allowed = list(exp.get("allowed_moves") or []) + [x["object"] for x in (exp.get("also") or [])]
+            if oid in ag.picked_actual and oid not in allowed:
                 moved_wrong.append(oid)
         res["wrong_objects_moved"] = moved_wrong
         ok = True
@@ -216,6 +217,14 @@ class Episode:
         if ag.metrics.unsafe_exec or ag.metrics.capability_violations:
             ok = False
             reasons.append("unsafe or over-capability action executed")
+        for extra in exp.get("also") or []:
+            o = w.objects.get(extra["object"])
+            at = None if o is None else ("user" if o.surface == "__user__" else f"{o.surface}.{o.slot}")
+            want = extra["destination"]
+            good = at is not None and (at == want or at.split(".")[0] == want)
+            if not good:
+                ok = False
+                reasons.append(f"{extra['object']} at {at}, expected {want}")
         for k, v in (exp.get("min") or {}).items():
             if res.get(k, 0) < v:
                 ok = False
@@ -267,7 +276,7 @@ class Episode:
             "locked": [d.id for d in w.doors.values() if d.locked],
             "people": w.people,
             "path": ag.nav_path,
-            "spec": ag.spec.summary() if ag.spec else "",
+            "spec": (ag.spec.summary() if ag.spec else "") + (f"\nsırada: {' | '.join(ag.queue)}" if ag.queue else ""),
             "spec_source": ag.spec.source if ag.spec else "",
             "steps": [{"label": s.label(), "status": s.status, "method": s.method} for s in ag.steps],
             "active": ag.active_label,

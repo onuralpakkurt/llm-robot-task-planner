@@ -308,3 +308,48 @@ def parse_answer(text: str) -> dict:
         elif m.kind == "category":
             info["categories"].append(m.value)
     return info
+
+
+SPLIT_MARKERS = (" ardından ", " sonra da ", " sonra ", " daha sonra ", " and then ", " then ", " after that ")
+
+
+def split_steps(text: str) -> list[str]:
+    """Split a multi-step command into independent sub-commands.
+
+    "Kırmızı dosyayı gelen kutusuna götür, sonra kupayı toplantı masasına götür" -> 2 commands.
+    "Kırmızı dosyayı bul ve onu masaya götür" stays one command: a part is only split off
+    when it names its own object and has its own verb or destination.
+    """
+    import re
+    parts = [text]
+    for mk in SPLIT_MARKERS + (";",):
+        nxt = []
+        for p in parts:
+            nxt.extend(re.split(re.escape(mk), p, flags=re.I) if mk.strip() else [p])
+        parts = nxt
+    # also ", <clause>" and " ve <clause>" when both sides are full tasks
+    refined = []
+    for p in parts:
+        refined.extend(x for x in re.split(r",\s+|\s+ve\s+|\s+and\s+", p) if x.strip())
+    out: list[str] = []
+    for seg in refined:
+        seg = seg.strip(" ,.;")
+        toks = tokenize(seg)
+        ms = find_mentions(toks, detect_lang(toks))
+        kinds = {m.kind for m in ms}
+        verbs = {m.value for m in ms if m.kind == "verb"}
+        full = "category" in kinds and (verbs & {"bring", "deliver", "pick"} or "user" in kinds)
+        if out and not (full and _is_full(out[-1])):
+            out[-1] = out[-1] + ", " + seg
+        else:
+            out.append(seg)
+    out = [o for o in out if o]
+    return out if len(out) > 1 else [text.strip()]
+
+
+def _is_full(seg: str) -> bool:
+    toks = tokenize(seg)
+    ms = find_mentions(toks, detect_lang(toks))
+    kinds = {m.kind for m in ms}
+    verbs = {m.value for m in ms if m.kind == "verb"}
+    return "category" in kinds and bool(verbs & {"bring", "deliver", "pick"} or "user" in kinds)
