@@ -341,6 +341,7 @@ Haritaya güvenen robot, harita yanlışken her seferinde yanlış dosyayı taş
 | 2026-12-20 | Görsel dil değiştirildi: "yapay zekâ paneli" görünümü yerine Taste Skill `industrial-brutalist-ui` (İsviçre baskı kipi) ile kâğıt/mürekkep/tek kırmızı palet, gömülü yazı tipleri, ızgara düzen; 3B sahne ve 2B harita aynı paletle | 101 test; sunum modunun 9 durumu başsız Chromium'da beklenen sonuçlarla bitti, sayfa hatası yok | Gemini ile canlı deneme, sunum provası |
 | 2026-12-20 | Ders duyurusundaki sunum başlıklarına göre gözden geçirme: sunum dosyası (16 slayt, konuşma notları), sunum modunun yedek videosu, raporda literatür karşılaştırma tablosu, karşılaşılan problemler ve geliştirme önerileri bölümleri, soru-cevap hazırlığı | 101 test; sunum dosyası doğrulandı ve slaytlar görüntü olarak kontrol edildi | Sunum provası, Gemini ile canlı deneme |
 | 2026-12-20 | 3B sahne gerçek bir ofis katına benzetildi: odaya göre zemin dokuları, ince duvarlar, pencereler, kapılar, mobilya, servis robotu modeli, ortam gölgesi; sabit parçalar birleştirildi | 101 test; sunum modunun 9 durumu başsız Chromium'da beklenen sonuçlarla bitti, sayfa hatası yok | Sunum provası, Gemini ile canlı deneme |
+| 2026-12-20 | Sunum sade ve doğru bir anlatımla yeniden yazıldı: gündelik örnekle açılış, teknik terimlerin açıklaması, her slaytta konuşma notu, sayıların benzetimden geldiğinin açıkça söylenmesi; ayrı konuşma metni | Slaytlardaki her sayı results/ tablolarıyla karşılaştırıldı | Sunum provası |
 
 ## 10 Araştırma kaynakları ve referanslar
 

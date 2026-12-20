@@ -12,9 +12,10 @@ Ders duyurusunda sunumda beklenen altı başlık ve bu depoda her birinin karş�
 | Sonuçlar, karşılaşılan problemler ve geliştirme önerileri | 13–15 | [rapor 8, 10 ve 11](../rapor.md#8-karşılaşılan-problemler-ve-çözümler) |
 | Teknik soru-cevap | 16 | [soru-cevap.md](../soru-cevap.md) |
 
-Her slaytın konuşma notları PowerPoint'te "Notlar" bölümünde. Slaytlar düzenlenebilir; renkler ve yazı tipi tema
-üzerinden değişir. Sunum süresi duyuruda yazmıyor; 16 slayt ve demo yaklaşık 15 dakika sürer. Süre daha kısaysa
-4, 7 ve 12. slaytlar atlanabilir.
+Her slayt için söylenecekler [konusma-metni.md](konusma-metni.md) içinde; aynı metin PowerPoint'te "Notlar" bölümünde de var.
+Belgenin başında, soru-cevapta zorlanmamak için neyin tam olarak nasıl söylenmesi gerektiği de yazıyor
+(örneğin sayıların benzetimden geldiği ve Gemini'nin canlı ölçülmediği). Sunum süresi duyuruda yazmıyor; 16 slayt ve demo
+yaklaşık 17 dakika sürer. Süre daha kısaysa 7. ve 12. slaytlar atlanabilir; duyurudaki başlıkların hepsi yine kalır.
 
 ## Sunumdan önce
 
@@ -37,4 +38,5 @@ Her slaytın konuşma notları PowerPoint'te "Notlar" bölümünde. Slaytlar dü
 | Dosya | İçerik |
 |---|---|
 | `sunum.pptx` | 16 slayt, konuşma notlarıyla |
+| `konusma-metni.md` | Her slayt için konuşma metni ve doğru anlatım notları |
 | `demo_yedek.mp4` | Sunum modunun ekran kaydı (yerel sunucudan, başsız tarayıcıyla) |
