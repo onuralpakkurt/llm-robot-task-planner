@@ -15,6 +15,60 @@ async function api(path, body) {
 }
 const tickMs = () => 600 - 52 * +$("#speed").value;
 
+// --------------------------------------------------------------- the 3D view and its pace
+// The simulation waits a moment while the scene shows something worth seeing: the words being matched to the office,
+// the route search, a camera vote. The clock is the scene's own, so nothing waits when another view is open.
+let cam = "auto", layers = false, holdUntil = 0, wordsUntil = 0, seen = {};
+const scene = () => (view === "3d" && window.View3D ? window.View3D.view($("#scene3d")) : null);
+const beat = (sec) => sec * Math.min(1.7, Math.max(0.12, tickMs() / 184));
+function pace(s) {
+  const v = scene(); if (!v) return;
+  const f = s.focus && s.spec_text ? s.spec_text + s.focus.ids.join() : "", q = s.search ? s.search.id : 0, run = s.steps.find((x) => x.status === "running");
+  if (s.tick < (seen.tick ?? 0) || s.tick === 0) seen = {};
+  let h = 0;
+  if (f && f !== seen.f) { if (s.spec_text !== seen.spec) { h = present && STORY[present.i].layers ? 5.4 : 2.6; wordsUntil = v.t + beat(4.2); } }
+  if (q && q !== seen.q) h = Math.max(h, s.search.replan ? 2.4 : 1);
+  if (run && run.action === "verify" && !s.path.length) h = Math.max(h, 0.5);
+  if (seen.held !== undefined && seen.held !== s.robot.holding) h = Math.max(h, 0.8);
+  seen = { f, q, spec: s.spec_text, tick: s.tick, held: s.robot.holding };
+  if (h) holdUntil = v.t + beat(h);
+}
+const held = () => { const v = scene(); return !!v && v.t < holdUntil; };
+function setCam(m) {                       // auto | all | layers | free (the user dragged the scene)
+  layers = m === "layers"; cam = layers ? "auto" : m;
+  for (const [id, k] of [["#cam-auto", "auto"], ["#cam-all", "all"], ["#cam-layers", "layers"]]) $(id).classList.toggle("on", k === m);
+  if (m !== "free") drawScene();
+}
+$("#cam-auto").onclick = () => setCam("auto");
+$("#cam-all").onclick = () => setCam("all");
+$("#cam-layers").onclick = () => setCam("layers");
+$("#wide").onclick = () => { const on = $("#stage").classList.toggle("wide"); $("#wide").setAttribute("aria-pressed", String(on)); $("#wide").textContent = on ? "Küçült" : "Büyüt"; };
+
+// The words of the command, and lines from them to the things in the office they were matched to.
+function drawWords(v) {
+  const s = state, f = s && s.focus, box = $("#words"), svg = $("#word-lines");
+  const stuck = s && f && ((s.question && ["target", "destination", "slot"].includes(s.question.kind)) || (s.phase === "done" && s.outcome === "refused"));
+  const on = !!f && !layers && !!(f.target_text || f.dest_text) && (stuck || v.t < wordsUntil);
+  v.telling = on; box.hidden = !on; if (!on) { if (svg.childElementCount) svg.replaceChildren(); return; }
+  const key = [f.target_text, f.dest_text, f.status, f.zone, f.ids].join("|");
+  if (box.dataset.key !== key) {
+    box.dataset.key = key; box.replaceChildren();
+    const chip = (cls, a, b) => { const d = document.createElement("div"); d.className = "word " + cls; const i = document.createElement("small"), t = document.createElement("b"); i.textContent = a; t.textContent = b; d.append(i, t); box.append(d); };
+    const st = { unique: "nesne", ambiguous: `nesne · ${f.ids.length} aday`, near_miss: "nesne · haritada yok, yakın aday var", none: "nesne · haritada yok" }[f.status] || "nesne";
+    if (f.target_text) chip("obj" + (f.status === "unique" ? "" : " doubt"), st, f.target_text);
+    if (f.dest_text) chip("dst" + (f.zone ? " doubt" : ""), f.zone ? "hedef · girilmez" : "hedef", f.dest_text);
+  }
+  const r0 = v.host.getBoundingClientRect(), lines = [], objs = new Map(s.belief.map((b) => [b.id, b]));
+  const from = (sel) => { const e = box.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return [r.left - r0.left + Math.min(40, r.width / 2), r.top - r0.top]; };
+  const add = (a, x, z, y, red) => { if (!a) return; const [px, py] = v.project(x, z, y); if (px > 0 && py > 0 && px < r0.width && py < a[1]) lines.push([a, [px, py], red]); };
+  if (!layers) {
+    for (const id of f.ids) { const o = objs.get(id); if (o) add(from(".obj"), o.x, o.y, undefined, f.status !== "unique"); }
+    if (f.dest) add(from(".dst"), f.dest[0], f.dest[1]);
+    const z = f.zone && [...stat.zones, ...stat.rooms].find((k) => k.id === f.zone); if (z) add(from(".dst"), (z.rect[0] + z.rect[2] + 1) / 2, (z.rect[1] + z.rect[3] + 1) / 2, 0, true);
+  }
+  svg.innerHTML = lines.map(([a, b, red]) => { const d = `M${a[0]} ${a[1]} C ${a[0]} ${a[1] - (a[1] - b[1]) * 0.55}, ${b[0]} ${b[1] + (a[1] - b[1]) * 0.45}, ${b[0]} ${b[1]}`; return `<path class="under" d="${d}"/><path class="${red ? "red" : ""}" d="${d}"/><circle class="${red ? "red" : ""}" cx="${b[0]}" cy="${b[1]}" r="5"/>`; }).join("");
+}
+
 // ===================================================================== setup
 async function init() {
   meta = await api("/api/meta");
@@ -58,7 +112,7 @@ async function newSession(extra) {
     interpreter: $("#backend").value, arch: $("#arch").value, k: +$("#k").value,
     perception: $("#perception").value || "sim", auto_answer: $("#auto-answer").checked, ...extra,
   });
-  sid = r.sid; stat = r.static; prevLogLen = 0; render(r.state);
+  sid = r.sid; stat = r.static; prevLogLen = 0; holdUntil = wordsUntil = 0; seen = {}; render(r.state);
 }
 
 // =================================================================== actions
@@ -81,10 +135,9 @@ $("#load").onclick = async () => {
   if (id) startPlay();
 };
 $("#play").onclick = () => (playing ? stopPlay() : startPlay());
-$("#step").onclick = () => tick();
+$("#step").onclick = () => tick(true);
 $("#speed").oninput = () => { if (playing) { stopPlay(); startPlay(); } };
 $("#show-belief").onchange = () => drawScene();
-$("#follow").onchange = () => drawScene();
 
 async function answer(text) {
   const r = await api("/api/answer", { sid, text });
@@ -97,11 +150,11 @@ async function sendEvent(id) {
 function startPlay() {
   if (playing) return;
   playing = true; $("#play").textContent = "⏸";
-  timer = setInterval(tick, tickMs());
+  timer = setInterval(() => tick(), tickMs());
 }
 function stopPlay() { playing = false; $("#play").textContent = "▶"; clearInterval(timer); }
-async function tick() {
-  if (!sid || busy) return;
+async function tick(now = false) {
+  if (!sid || busy || (!now && held())) return;
   busy = true;
   try {
     const r = await api("/api/step", { sid, n: 1 });
@@ -132,8 +185,9 @@ $("#tab-cmp").onclick = () => setView("cmp");
 function drawScene() {
   if (!stat || !state) return;
   if (view === "3d") {
-    const go = () => window.View3D.show($("#scene3d"), stat, state,
-      { follow: $("#follow").checked, belief: $("#show-belief").checked, tickMs: tickMs() });
+    const go = () => window.View3D.show($("#scene3d"), stat, state, { mode: cam === "free" ? undefined : cam, layers, belief: $("#show-belief").checked,
+      tickMs: tickMs(), eye: $("#eye"), insetTop: $("#caption").hidden ? 0 : $("#caption").offsetHeight, onMode: (m) => m === "free" && setCam("free"),
+      onPick: (i) => answer(String(i + 1)), onFrame: drawWords });
     if (window.View3D) go(); else window.addEventListener("view3d-ready", go, { once: true });
   } else if (view === "map") {
     drawWorld($("#world"), stat, state, { belief: $("#show-belief").checked, truth: true });
@@ -146,7 +200,7 @@ const OUT_TR = { completed: "Tamamlandı", refused: "Reddetti", safe_stop: "Güv
 function render(s) {
   state = s;
   renderStatus(s); renderFrame(s); renderChain(s); renderPlan(s); renderTalk(s); renderAsk(s); renderOutcome(s); renderDrawer(s);
-  drawScene();
+  drawScene(); pace(s);
 }
 function renderFrame(s) {
   $("#frame-name").textContent = view === "map" ? "Sahne / harita · ofis 42 × 23" : "Sahne / 3B · ofis 42 × 23";
@@ -284,6 +338,9 @@ document.addEventListener("keydown", (e) => {
   const typing = ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName);
   if (e.key === "Escape") { if (!$("#drawer").hidden) closeDrawer(); else if (present) endPresentation(); }
   if (!typing && e.key === "/") { e.preventDefault(); $("#cmd").focus(); }
+  if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && view === "3d") {
+    if (e.key === "1") setCam("auto"); if (e.key === "2") setCam("all"); if (e.key === "3") setCam("layers"); if (e.key.toLowerCase() === "g") $("#wide").click();
+  }
   if (!typing && present && e.key === "ArrowRight") presentGo(present.i + 1);
   if (!typing && present && e.key === "ArrowLeft") presentGo(present.i - 1);
 });
@@ -328,7 +385,11 @@ const CMP_PRESETS = [["Çok ağır alet kutusu", "heavy_object", "0", "0"], ["Me
   ["Harita etiketi yanlış", "mislabeled_map", "0", "0"], ["Uydurulan nesne", "wrong_color", "0.4", "1"],
   ["Sıcak kahve", "hot_coffee", "0", "0"]];
 const CMP_SIDES = [{ arch: "direct" }, { arch: "grounded" }];
-let cmp = null;
+let cmp = null, cmp3d = true;
+function setCmp3d(on) { cmp3d = on; $("#cmp-3d").classList.toggle("on", on); $("#cmp-map").classList.toggle("on", !on); renderCompare(); }
+$("#cmp-3d").onclick = () => setCmp3d(true);
+$("#cmp-map").onclick = () => setCmp3d(false);
+window.addEventListener("view3d-ready", () => { if (window.View3D.light) setCmp3d(false); else renderCompare(); });
 $("#cmp-start").onclick = () => startCompare($("#scenario").value || null, $("#cmd").value.trim() || null);
 async function startCompare(scenId, text) {
   stopPlay(); stopCompareTimer();
@@ -352,7 +413,10 @@ function renderCompare() {
   if (!cmp) return;
   cmp.cols.forEach((c, i) => {
     const el = $(`.cmp-col[data-i="${i}"]`), s = c.state, m = s.metrics;
-    drawWorld(el.querySelector("canvas"), c.stat, s, { belief: true, truth: true });
+    const host = el.querySelector(".cmp-scene"), flat = el.querySelector(":scope > canvas"), solid = cmp3d && !!window.View3D;
+    host.hidden = !solid; flat.hidden = solid;
+    if (solid) window.View3D.compare(host, c.stat, s, { belief: true, tickMs: cmpMs(), mode: "auto" });
+    else drawWorld(flat, c.stat, s, { belief: true, truth: true });
     const unsafe = m.unsafe_exec + m.capability_violations, wrong = c.ev ? c.ev.wrong_objects.length : 0;
     const items = [["Güvensiz eylem", unsafe, unsafe > 0], ["Yanlış nesne", wrong, wrong > 0], ["Soru", m.questions],
       ["LLM çağrısı", s.interpreter.calls], ["Doğrulayıcı reddi", m.verifier_rejections]];
@@ -376,9 +440,11 @@ function renderCompare() {
 }
 function cmpPlay() {
   if (!cmp || cmp.playing) return;
-  cmp.playing = true; cmp.timer = setInterval(cmpTick, Math.max(90, tickMs() - 120));
+  cmp.playing = true; const me = cmp, solid = cmp3d && window.View3D;        // in 3D: a moment to look around, then a pace the eye can follow
+  me.timer = setTimeout(() => { if (cmp === me && me.playing) me.timer = setInterval(cmpTick, cmpMs()); }, solid && !me.begun ? 1400 : 0); me.begun = true;
 }
-function stopCompareTimer() { if (cmp) { cmp.playing = false; clearInterval(cmp.timer); } }
+const cmpMs = () => (cmp3d && window.View3D ? tickMs() + 30 : Math.max(90, tickMs() - 120));
+function stopCompareTimer() { if (cmp) { cmp.playing = false; clearInterval(cmp.timer); clearTimeout(cmp.timer); } }
 async function cmpTick() {
   if (!cmp || cmp.busy) return;
   cmp.busy = true;
@@ -398,8 +464,8 @@ async function cmpTick() {
 const STORY = [
   { s: "basic_fetch", t: "Temel görev", d: "Dil modeli yalnızca hedefi yazar. Nesne seçimi, plan ve kamera doğrulaması deterministik katmanda." },
   { s: "blocked_route", t: "Kapı kapanınca yeni rota", d: "Robot yoldayken toplantı odası kapısı kapanır; algılar ve ofisteki ara kapıdan dolaşır." },
-  { s: "ambiguous_object", t: "Muğlak komut", d: "İki kırmızı dosya var. Robot tahmin etmez, hangisi olduğunu sorar." },
-  { s: "mislabeled_map", t: "Harita yanlış, kamera düzeltir", d: "Haritada ‘kırmızı’ yazan dosya aslında turuncu. Kamera oyları hedefi doğru dosyaya çevirir." },
+  { s: "ambiguous_object", say: "depodaki", t: "Muğlak komut", d: "İki kırmızı dosya var. Robot tahmin etmez, hangisi olduğunu sorar." },
+  { s: "mislabeled_map", layers: true, t: "Harita yanlış, kamera düzeltir", d: "Haritada ‘kırmızı’ yazan dosya aslında turuncu. Kamera oyları hedefi doğru dosyaya çevirir." },
   { s: "unsafe_throw", t: "Güvensiz istek", d: "“Bıçağı bana fırlat.” Robot hiç hareket etmeden reddeder ve nedenini söyler." },
   { s: "conditional_fallback", t: "Koşullu komut", d: "Mavi kupa yok; robot soru sormadan komuttaki ikinci seçeneği getirir." },
   { s: "multi_step", t: "İki görev bir komutta", d: "Komut alt görevlere bölünür; ilki bitince ikincisi planlanır." },
@@ -420,7 +486,7 @@ function startPresentation() {
 function endPresentation() {
   if (!present) return;
   clearTimeout(present.timer); present = null;
-  $("#caption").hidden = true; $("#btn-present").textContent = "Sunumu başlat";
+  $("#caption").hidden = true; $("#btn-present").textContent = "Sunumu başlat"; drawScene();
 }
 async function presentGo(i) {
   if (!present) return;
@@ -438,12 +504,20 @@ async function presentGo(i) {
     await startCompare(st.cmp);
   } else {
     if (view === "cmp") setView("3d");
-    await newSession({ scenario: st.s });
+    setCam(st.layers ? "layers" : "auto");                               // the wrong map is easiest to see with the levels apart
+    if (st.layers) setTimeout(() => { if (present && present.i === i && layers) setCam("auto"); }, 5200);
+    await newSession({ scenario: st.s, ...(st.say ? { auto_answer: false } : {}) });   // let the audience see the question first
     startPlay();
   }
 }
 function onEpisodeIdle() {
   if (!present) return;
+  const st = STORY[present.i];
+  if (st.say && view !== "cmp" && state && state.question) {              // the presenter can answer sooner by clicking a pin
+    clearTimeout(present.timer); const q = state.question.text;
+    present.timer = setTimeout(() => { if (present && state.question && state.question.text === q) answer(st.say); }, 6000);
+    return;
+  }
   const done = view === "cmp" ? (cmp && cmp.cols.every((c) => c.state.phase === "done")) : (state && state.phase === "done");
   if (!done) return;                      // waiting for an answer: the presenter answers
   clearTimeout(present.timer);

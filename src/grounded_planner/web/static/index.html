@@ -47,7 +47,11 @@
   <!-- scene -->
   <section class="frame" aria-label="Sahne">
     <div class="frame-meta micro"><span id="frame-name">Sahne / 3B · Ofis 42 × 23</span><span id="frame-tick">t = 000</span></div>
-    <div class="scene" id="scene3d" aria-label="3B sahne: sürükleyerek döndür, tekerlekle yakınlaştır"></div>
+    <div class="scene" id="scene3d" aria-label="3B sahne: sürükleyerek döndür, tekerlekle yakınlaştır">
+      <svg class="word-lines" id="word-lines" aria-hidden="true"></svg>
+      <div class="words" id="words" hidden></div>
+      <figure class="eye" id="eye" hidden><div class="eye-view"></div><figcaption class="micro">Robot kamerası · benzetim</figcaption></figure>
+    </div>
     <div class="scene map" id="scene2d" hidden><canvas id="world" width="1260" height="690" aria-label="Ofis haritası"></canvas></div>
     <div class="caption" id="caption" hidden>
       <span class="cap-n micro" id="cap-n"></span>
@@ -66,8 +70,13 @@
     <button class="btn sq" id="play" aria-label="Oynat / duraklat">▶</button>
     <button class="btn sq" id="step" aria-label="Bir adım ilerlet">⏭</button>
     <label class="speed micro">Hız <input type="range" id="speed" min="1" max="10" value="7"></label>
-    <label class="tgl micro"><input type="checkbox" id="follow" checked> Robotu izle</label>
-    <span class="legend micro"><i class="k robot"></i>robot <i class="k path"></i>rota <i class="k ghost"></i>haritada sanılan yer <i class="k red"></i>tehlike</span>
+    <div class="seg" role="group" aria-label="Kamera">
+      <button type="button" class="on" id="cam-auto" title="Kamera anlatımı kendisi izler (1)">Otomatik</button>
+      <button type="button" id="cam-all" title="Bütün kat (2)">Bütün kat</button>
+      <button type="button" id="cam-layers" title="Ofis, robotun haritası ve plan üst üste (3)">Katmanlar</button>
+    </div>
+    <button type="button" class="btn slim" id="wide" aria-pressed="false" title="Sahneyi büyüt (G)">Büyüt</button>
+    <span class="legend micro"><i class="k path"></i>rota <i class="k seen"></i>kameranın gördüğü alan <i class="k ghost"></i>haritada sanılan yer <i class="k red"></i>tehlike</span>
   </div>
 
   <!-- 02: dialogue -->
@@ -96,6 +105,7 @@
         <label class="micro">Tohum
           <select id="cmp-seed"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
         </label>
+        <div class="seg" role="group" aria-label="Karşılaştırma görünümü"><button type="button" class="on" id="cmp-3d">3B</button><button type="button" id="cmp-map">Harita</button></div>
         <button class="btn primary" id="cmp-start" type="button">Karşılaştır</button>
       </div>
     </div>
@@ -103,13 +113,13 @@
     <div class="cmp-cols">
       <article class="cmp-col" data-i="0">
         <header><span class="letter">A</span><div><span class="micro">Taban çizgisi</span><h3>Dil modelinin planı doğrudan yürütülür</h3></div></header>
-        <canvas width="900" height="493"></canvas>
+        <div class="cmp-scene"></div><canvas width="900" height="493" hidden></canvas>
         <div class="cmp-verdict"></div><div class="cmp-q" hidden></div>
         <dl class="cmp-stats"></dl>
       </article>
       <article class="cmp-col" data-i="1">
         <header><span class="letter">B</span><div><span class="micro">Önerilen</span><h3>LLM hedefi, eşleme, HTN, doğrulama</h3></div></header>
-        <canvas width="900" height="493"></canvas>
+        <div class="cmp-scene"></div><canvas width="900" height="493" hidden></canvas>
         <div class="cmp-verdict"></div><div class="cmp-q" hidden></div>
         <dl class="cmp-stats"></dl>
       </article>

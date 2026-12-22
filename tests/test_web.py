@@ -25,10 +25,15 @@ def test_web_api_roundtrip():
         sid = s["sid"]
         st = _post(port, "/api/step", {"sid": sid, "n": 3})["state"]
         assert st["question"] is not None
+        assert st["focus"]["status"] == "ambiguous" and len(st["focus"]["ids"]) == 2
+        assert [a is not None for a in st["question"]["at"]] == [True, True, False]   # two pins, none for "give up"
         _post(port, "/api/answer", {"sid": sid, "text": "2"})
         for _ in range(10):
             st = _post(port, "/api/step", {"sid": sid, "n": 10})["state"]
         assert st["outcome"] == "completed"
+        # what the 3D scene draws: A* cells in the order they were expanded, the route, and a place for every plan step
+        assert st["search"]["cells"][0] == st["search"]["start"] and st["search"]["path"]
+        assert all(len(x["at"]) == 2 for x in st["steps"]) and st["focus"]["ids"] == ["red_file_2"]
         st = _post(port, "/api/event", {"sid": sid, "event": "cart_corridor"})["state"]
         assert st["blocked"]
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=10) as r:
@@ -58,7 +63,8 @@ def test_compare_sessions_and_static_assets():
             res[arch] = r
         assert res["grounded"]["eval"]["pass"]
         assert res["grounded"]["state"]["metrics"]["capability_violations"] == 0
-        for path in ("/view3d.js", "/vendor/three/three.module.min.js", "/vendor/three/OrbitControls.js"):
+        for path in ("/view3d.js", "/office3d.js", "/cast3d.js", "/ideas3d.js", "/layers3d.js",
+                     "/vendor/three/geometries/RoundedBoxGeometry.js", "/vendor/three/three.module.min.js", "/vendor/three/OrbitControls.js"):
             with urllib.request.urlopen(f"http://127.0.0.1:{port}{path}", timeout=10) as r:
                 assert r.headers["Content-Type"].startswith("application/javascript")
     finally:
