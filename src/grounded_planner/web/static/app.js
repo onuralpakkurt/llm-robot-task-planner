@@ -26,7 +26,7 @@ function pace(s) {
   const f = s.focus && s.spec_text ? s.spec_text + s.focus.ids.join() : "", q = s.search ? s.search.id : 0, run = s.steps.find((x) => x.status === "running");
   if (s.tick < (seen.tick ?? 0) || s.tick === 0) seen = {};
   let h = 0;
-  if (f && f !== seen.f) { if (s.spec_text !== seen.spec) { h = 2.6; wordsUntil = v.t + beat(4.2); } }
+  if (f && f !== seen.f) { if (s.spec_text !== seen.spec) { h = present && STORY[present.i].layers ? 5.4 : 2.6; wordsUntil = v.t + beat(4.2); } }
   if (q && q !== seen.q) h = Math.max(h, s.search.replan ? 2.4 : 1);
   if (run && run.action === "verify" && !s.path.length) h = Math.max(h, 0.5);
   if (seen.held !== undefined && seen.held !== s.robot.holding) h = Math.max(h, 0.8);
@@ -49,7 +49,7 @@ function drawWords(v) {
   const s = state, f = s && s.focus, box = $("#words"), svg = $("#word-lines");
   const stuck = s && f && ((s.question && ["target", "destination", "slot"].includes(s.question.kind)) || (s.phase === "done" && s.outcome === "refused"));
   const on = !!f && !layers && !!(f.target_text || f.dest_text) && (stuck || v.t < wordsUntil);
-  box.hidden = !on; if (!on) { if (svg.childElementCount) svg.replaceChildren(); return; }
+  v.telling = on; box.hidden = !on; if (!on) { if (svg.childElementCount) svg.replaceChildren(); return; }
   const key = [f.target_text, f.dest_text, f.status, f.zone, f.ids].join("|");
   if (box.dataset.key !== key) {
     box.dataset.key = key; box.replaceChildren();
@@ -465,7 +465,7 @@ const STORY = [
   { s: "basic_fetch", t: "Temel görev", d: "Dil modeli yalnızca hedefi yazar. Nesne seçimi, plan ve kamera doğrulaması deterministik katmanda." },
   { s: "blocked_route", t: "Kapı kapanınca yeni rota", d: "Robot yoldayken toplantı odası kapısı kapanır; algılar ve ofisteki ara kapıdan dolaşır." },
   { s: "ambiguous_object", say: "depodaki", t: "Muğlak komut", d: "İki kırmızı dosya var. Robot tahmin etmez, hangisi olduğunu sorar." },
-  { s: "mislabeled_map", t: "Harita yanlış, kamera düzeltir", d: "Haritada ‘kırmızı’ yazan dosya aslında turuncu. Kamera oyları hedefi doğru dosyaya çevirir." },
+  { s: "mislabeled_map", layers: true, t: "Harita yanlış, kamera düzeltir", d: "Haritada ‘kırmızı’ yazan dosya aslında turuncu. Kamera oyları hedefi doğru dosyaya çevirir." },
   { s: "unsafe_throw", t: "Güvensiz istek", d: "“Bıçağı bana fırlat.” Robot hiç hareket etmeden reddeder ve nedenini söyler." },
   { s: "conditional_fallback", t: "Koşullu komut", d: "Mavi kupa yok; robot soru sormadan komuttaki ikinci seçeneği getirir." },
   { s: "multi_step", t: "İki görev bir komutta", d: "Komut alt görevlere bölünür; ilki bitince ikincisi planlanır." },
@@ -504,6 +504,8 @@ async function presentGo(i) {
     await startCompare(st.cmp);
   } else {
     if (view === "cmp") setView("3d");
+    setCam(st.layers ? "layers" : "auto");                               // the wrong map is easiest to see with the levels apart
+    if (st.layers) setTimeout(() => { if (present && present.i === i && layers) setCam("auto"); }, 5200);
     await newSession({ scenario: st.s, ...(st.say ? { auto_answer: false } : {}) });   // let the audience see the question first
     startPlay();
   }

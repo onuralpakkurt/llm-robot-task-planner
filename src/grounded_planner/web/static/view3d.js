@@ -52,7 +52,7 @@ function printed(text, h, color, alpha, font = '"Archivo Black", sans-serif', sp
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, H), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: alpha, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }));
   m.rotation.x = -Math.PI / 2; m.userData.keep = true; m.userData.w = w; m.userData.H = H; return m;
 }
-const NAME_AT = { storage: [0.5, 1.6], server_room: [2.6, 1.55], lobby: [7.6, 1.7], corridor: [16, 0.95], meeting_room: [4.2, 6.9], office: [1.6, 6.4], kitchen: [5, 5.4] };   // free floor, from the lower left corner of the room
+const NAME_AT = { storage: [0.5, 1.6], server_room: [2.6, 1.55], lobby: [7.6, 1.7], corridor: [16, 1.5], meeting_room: [4.2, 6.9], office: [1.6, 6.4], kitchen: [5, 5.4] };   // free floor, from the lower left corner of the room
 
 class OfficeView {
   constructor(container, { compare = false } = {}) {
@@ -177,7 +177,7 @@ class OfficeView {
   setMode(m, byUser) { if (this.mode === m) return; this.mode = m; if (byUser && this.opts.onMode) this.opts.onMode(m); }
   shot() {                                                  // what the camera should frame now, and from where
     const s = this.state, st = this.stat, W = st.width, H = st.height, P = (x, z, y = 0) => new THREE.Vector3(x, y, z);
-    if (this.layersOn) return { pts: [P(0, 0), P(W, 0), P(0, H), P(W, H), P(0, 0, 18), P(W, 0, 18), P(0, H, 18), P(W, H, 18), P(2, H + 3, -1.5), ...[0, 9.5, 18].map((y) => P(-9, H, y))], az: -0.5, pol: 1.08, k: 0.97, rate: 1.6 };
+    if (this.layersOn) return { pts: [P(0, 0), P(W, 0), P(0, H), P(W, H), P(0, 0, 18), P(W, 0, 18), P(0, H, 18), P(W, H, 18), ...[0, 9.5, 18].map((y) => P(-11.5, H, y))], az: -0.5, pol: 1.08, k: 0.97, rate: 1.6 };
     const all = { pts: [P(0, 0), P(W, 0), P(0, H + 1.6), P(W, H + 1.6), P(0, 0, 1.4), P(W, 0, 1.4)], az: -0.27, pol: 0.62, k: 0.97, rate: 1.5 };
     if (this.mode === "all" || !s || !s.tick && s.phase !== "ask" || s.phase === "idle") return all;
     const me = this.motion.pos, around = (p, r, h = 1.6) => [P(p.x - r, p.z - r), P(p.x + r, p.z - r), P(p.x - r, p.z + r), P(p.x + r, p.z + r), P(p.x, p.z, h)];
@@ -185,7 +185,12 @@ class OfficeView {
     if (s.question && (s.question.at || []).some(Boolean)) return { pts: [...s.question.at.filter(Boolean).flatMap((a) => around(P(a[0], a[1]), 1.6, 3.6)), ...around(me, 1)], az: -0.3, pol: 0.78, k: 0.86, rate: 1.6 };
     if (this.spot) { const c = this.spot.clone().add(me).multiplyScalar(0.5); return { pts: around(c, 2.7, 2.9), az: this.closeAz(), pol: 0.98, k: 0.95, rate: 1.9 }; }
     if (s.phase === "done") return { pts: around(me, 5, 2.4), az: -0.36, pol: 0.86, k: 0.95, rate: 1.2 };
+    if (this.telling && s.focus && s.phase === "execute") {   // the words of the command are pointing at the object and the destination
+      const at = [...s.belief.filter((b) => s.focus.ids.includes(b.id)).map((b) => [b.x, b.y]), ...(s.focus.dest ? [s.focus.dest] : [])];
+      if (at.length) return { pts: [...around(me, 1.6, 2), ...at.flatMap((a) => around(P(a[0], a[1]), 1.5, 3))], az: -0.3, pol: 0.8, k: 0.9, rate: 1.8 };
+    }
     const path = s.path, far = path.filter((_, i) => i < 13).map(([x, y]) => P(x + 0.5, y + 0.5));
+    const go = this.running && this.running.at; if (go && Math.hypot(go[0] - me.x, go[1] - me.z) < 13) far.push(P(go[0], go[1], 2.8));
     if (this.ideas.busy()) for (const [x, y] of path) far.push(P(x + 0.5, y + 0.5));
     return { pts: [...around(me, 3.6, 2.2), ...far], az: -0.36, pol: 0.86, k: 0.9, rate: 1.5 };
   }
@@ -223,7 +228,9 @@ class OfficeView {
     // head: look at the object being checked, otherwise ahead and a little down; sweep while searching
     const run = this.running; let hy = 0, hp = -0.1; const at = this.spot;
     if (at) { const p = R.g.worldToLocal(at.clone()); hy = Math.atan2(-p.z, p.x + 0.08); hp = Math.atan2(p.y + 0.1 - 1.27, Math.hypot(p.x + 0.08, p.z)); }
-    else if (run && run.action === "search") hy = Math.sin(this.t * 1.7) * 0.8;
+    else if (this.state && this.state.path.length > 1 && !(run && run.action === "search")) {   // look where the route goes next
+      const c = this.state.path[Math.min(3, this.state.path.length - 1)], p = R.g.worldToLocal(new THREE.Vector3(c[0] + 0.5, 0, c[1] + 0.5)); hy = THREE.MathUtils.clamp(Math.atan2(-p.z, p.x), -1.3, 1.3);
+    } else if (run && run.action === "search") hy = Math.sin(this.t * 1.7) * 0.8;
     R.head.rotation.order = "YZX"; R.head.rotation.y += (THREE.MathUtils.clamp(hy, -1.9, 1.9) - R.head.rotation.y) * ease(7); R.head.rotation.z += (THREE.MathUtils.clamp(hp, -0.9, 0.4) - R.head.rotation.z) * ease(7);
     const flying = [...this.objects.values()].some((g) => g.userData.fly), reach = this.working || flying ? 1 : 0; this.armK += (reach - this.armK) * ease(7);
     if (this.spot) this.armY = this.spot.y + 0.02;

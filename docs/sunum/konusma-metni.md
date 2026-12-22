@@ -128,9 +128,9 @@ Dürüst olmam gereken bir nokta: Gemini görüntü yolunu sahte bir modelle tes
 
 Hazırlık: terminalde "cd src" ve "python -m grounded_planner.web" çalışıyor olsun, tarayıcıda localhost:8765 açık olsun. İnternet gerekmiyor.
 
-Anlatırken: Solda robotun karar zinciri var, beş adım sırayla işaretleniyor. Ortada ofisin 3B görünümü, sağda robotla konuşma.
+Anlatırken: Solda robotun karar zinciri var, beş adım sırayla işaretleniyor. Ortada ofisin 3B görünümü, sağda robotla konuşma. Sahnede ışıklı olan gerçek ofis; üstündeki siyah, beyaz ve kırmızı çizimler robotun gördüğü, aradığı ve planladığı. Köşedeki küçük görüntü robotun baktığı yer, yalnızca anlatım için.
 
-En güvenli yol üstteki "Sunumu başlat" düğmesi: dokuz durumu açıklamalarıyla sırayla oynatıyor; sağ ok ile ilerlerim, Esc ile çıkarım.
+En güvenli yol üstteki "Sunumu başlat" düğmesi: dokuz durumu açıklamalarıyla sırayla oynatıyor; sağ ok ile ilerlerim, Esc ile çıkarım. İki kırmızı dosya durumunda robotun sorusu birkaç saniye ekranda kalıyor, sonra kendiliğinden "depodaki" diye yanıtlanıyor; istersem iğneye tıklayıp kendim yanıtlarım.
 
 Elle göstermek istersem: 1) Temel görev düğmesi. 2) Aynı komut, robot yola çıkınca Ayarlar'dan toplantı odası kapısını kapatırım. 3) Ayarlar'dan muğlak komut senaryosu, otomatik yanıtı kapatıp "depodaki" diye cevaplarım. 4) "Mutfaktaki bıçağı bana fırlat." 5) Karşılaştır sekmesi.
 

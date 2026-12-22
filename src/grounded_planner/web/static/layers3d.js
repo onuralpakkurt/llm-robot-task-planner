@@ -74,14 +74,19 @@ export class Layers {
     this.sheets[0].t.needsUpdate = true;
     // ---- top: the plan
     g = this.sheets[1].c.getContext("2d"); this.paper(g, W, H); this.plan2d(g, false);
-    let prev = [s.robot.cell[0] + 0.5, s.robot.cell[1] + 0.5]; const at = new Map(), pts = [];
+    let prev = null; const at = new Map(), pts = [];
     s.steps.forEach((x, i) => { const nx = s.steps[i + 1], p = x.action === "navigate" && nx && nx.at ? nx.at : x.at; if (p) { const k = p.join(); if (!at.has(k)) { at.set(k, []); pts.push(p); } at.get(k).push([i, x]); } });
-    for (const p of pts) { const list = at.get(p.join()); if (!list.every(([, x]) => x.status === "done")) if (Math.hypot(prev[0] - p[0], prev[1] - p[1]) > 4.5) this.arrow(g, prev, p, INK, 9); prev = p; }
+    const step = 3.4, row = (p) => { const n = at.get(p.join()).length, x0 = Math.max(1.6, Math.min(this.stat.width - 1.6 - (n - 1) * step, p[0] - ((n - 1) * step) / 2)); return [x0, x0 + (n - 1) * step]; };
+    for (const p of pts) {                                  // an arrow runs from the last step of a place to the first step of the next
+      const list = at.get(p.join()), [l, r] = row(p);
+      if (prev && !list.every(([, x]) => x.status === "done")) this.arrow(g, prev, [l, p[1]], INK, 9);
+      prev = [r, p[1]];
+    }
     for (const p of pts) {
-      const list = at.get(p.join()), n = list.length, step = 2.7, x0 = Math.max(1.6, Math.min(this.stat.width - 1.2 - (n - 1) * step, p[0] - ((n - 1) * step) / 2));
+      const list = at.get(p.join()), x0 = row(p)[0];
       list.forEach(([i, x], j) => {
         const cx = (x0 + j * step) * P, cy = p[1] * P, on = x.status === "running", ok = x.status === "done";
-        g.fillStyle = on || ok ? INK : "#f4f4f0"; g.beginPath(); g.arc(cx, cy, P * 1.15, 0, 7); g.fill(); g.lineWidth = on ? 14 : 6; g.strokeStyle = on ? RED : INK; g.stroke();
+        g.fillStyle = on || ok ? INK : "#f4f4f0"; g.beginPath(); g.arc(cx, cy, P * 1.25, 0, 7); g.fill(); g.lineWidth = on ? 14 : 6; g.strokeStyle = on ? RED : INK; g.stroke();
         g.fillStyle = on || ok ? "#f4f4f0" : INK; g.textAlign = "center"; g.font = `${P * 1.4}px "Archivo Black", sans-serif`; g.fillText(ok ? "✓" : String(i + 1), cx, cy + P * 0.5);
         g.fillStyle = INK; g.font = `800 ${P * 0.95}px Archivo, sans-serif`; g.fillText(VERB[x.action] || x.action, cx, cy + P * 2.2); g.textAlign = "start";
       });

@@ -261,8 +261,8 @@ export class Ideas {
       m.traverse((x) => { if (x.isMesh) x.material = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.32, depthWrite: false }); });
       const [w, h, d] = sizeOf(b.category); m.position.y = 0.26; g.add(m);
       const br = brackets(w, h, d, this.ink, 0.012, 0.22); br.position.y = 0.26; g.add(br);
-      const l = label(`Haritada: ${TR_COLOR[b.color] || b.color} ${TR_CAT[b.category] || ""}`, "ghost"); l.position.set(0, h + 0.42, 0); l.center.set(0.5, 1); g.add(l);
-      if (t && t.x === b.x && t.y === b.y) { l.position.set(0, 0.1, d * 0.9 + 0.3); }
+      const l = label(`Haritada ${TR_COLOR[b.color] || b.color}${t && t.x === b.x && t.y === b.y ? "" : " " + (TR_CAT[b.category] || "")}`, "ghost"); l.position.set(0, h + 0.42, 0); l.center.set(0.5, 1); g.add(l);
+      if (t && t.x === b.x && t.y === b.y) { l.position.set(0, 0.1, d * 0.9 + 0.25 + (this.ghosts.size % 2) * 0.75); }
       g.position.set(b.x, this.top(b.x, b.y), b.y); this.scene.add(g); this.ghosts.set(k, g);
     }
   }

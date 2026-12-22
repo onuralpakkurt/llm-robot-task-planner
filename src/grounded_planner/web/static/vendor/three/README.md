@@ -7,7 +7,8 @@ https://github.com/mrdoob/three.js (MIT licence, see `LICENSE`):
 - `OrbitControls.js` from `examples/jsm/controls/`
 - `CSS2DRenderer.js` from `examples/jsm/renderers/`
 - `RoomEnvironment.js` from `examples/jsm/environments/`
-- `postprocessing/` (EffectComposer, RenderPass, ShaderPass, MaskPass, Pass, GTAOPass, OutputPass), `shaders/` (GTAOShader,
+- `RoundedBoxGeometry.js` from `examples/jsm/geometries/`
+- `postprocessing/` (Pass, GTAOPass, OutputPass), `shaders/` (GTAOShader,
   PoissonDenoiseShader, CopyShader, OutputShader), `math/SimplexNoise.js` and `utils/BufferGeometryUtils.js`, from the same
   folders under `examples/jsm/`
 
