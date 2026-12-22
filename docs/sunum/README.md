@@ -21,7 +21,7 @@ yaklaşık 17 dakika sürer. Süre daha kısaysa 7. ve 12. slaytlar atlanabilir;
 
 1. Depoyu son hâline çek, `pip install -r requirements.txt`.
 2. Bir terminalde `cd src` ve `python -m grounded_planner.web`; tarayıcıda http://localhost:8765 açılır.
-3. "Sunumu başlat" düğmesini bir kez baştan sona dene. Dokuz durum yaklaşık iki dakika sürer.
+3. "Sunumu başlat" düğmesini bir kez baştan sona dene. Dokuz durum yaklaşık iki buçuk dakika sürer.
 4. Gemini ile göstermek istersen `.env` içine `GEMINI_API_KEY` yaz ve sunucuyu yeniden başlat; Ayarlar'da dil modeli
    ve kamera algılama olarak Gemini seç. İnternet yoksa kural tabanlı mod aynı demoyu çevrimdışı oynatır.
 5. Sesli komut için Chrome ya da Edge kullan; mikrofon iznini önceden ver.
@@ -31,7 +31,7 @@ yaklaşık 17 dakika sürer. Süre daha kısaysa 7. ve 12. slaytlar atlanabilir;
 - En güvenlisi **Sunumu başlat**: dokuz durumu açıklamalarıyla oynatır (← → ileri geri, Esc çıkış).
 - Elle anlatmak istersen sıra [demo.md](../demo.md#önerilen-sunum-sırası-6-dakika) içinde.
 - Bilgisayar ya da tarayıcı sorun çıkarırsa [demo_yedek.mp4](demo_yedek.mp4) aynı dokuz durumun kaydıdır
-  (1 dakika 41 saniye, sessiz).
+  (2 dakika 29 saniye, sessiz).
 
 ## Dosyalar
 
