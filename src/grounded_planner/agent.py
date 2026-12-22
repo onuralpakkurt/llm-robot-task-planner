@@ -113,6 +113,7 @@ class Agent:
         self._on_answer = None
         self.origin: dict[str, tuple[str, str]] = {}
         self.nav_path: list = []
+        self.nav_search: dict | None = None   # last A* run (expanded cells, path), only for drawing it
         self.active_label = ""
         self.repairs_left = self.cfg.repair_rounds
         self.feedback: list[str] = []
@@ -785,7 +786,11 @@ class NavigateLeaf(Leaf):
             else (lambda c: ag.belief.passable(c))
         path = ag.nav_path
         if not path or any(not passable(c) for c in path) or path[-1] not in goals:
-            new = astar(w.robot.cell, goals, passable)
+            trace: list = []
+            new = astar(w.robot.cell, goals, passable, trace)
+            if new:
+                ag.nav_search = {"id": (ag.nav_search["id"] + 1 if ag.nav_search else 1), "start": w.robot.cell,
+                                 "cells": trace, "path": new, "replan": bool(self.had_path and path)}
             if new is None:
                 if self.waited < ag.cfg.wait_ticks_blocked and (w.people or w.dynamic_blocked):
                     self.waited += 1

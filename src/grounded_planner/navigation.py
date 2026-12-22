@@ -7,11 +7,13 @@ from typing import Callable
 from .world import Cell
 
 
-def astar(start: Cell, goals: list[Cell], passable: Callable[[Cell], bool]) -> list[Cell] | None:
+def astar(start: Cell, goals: list[Cell], passable: Callable[[Cell], bool],
+          trace: list[Cell] | None = None) -> list[Cell] | None:
     """Shortest path from ``start`` to the nearest of ``goals``.
 
     Returns the list of cells *after* ``start`` (empty if already at a goal),
-    or ``None`` if no goal is reachable.
+    or ``None`` if no goal is reachable. If ``trace`` is a list, every expanded
+    cell is appended to it in order (the interface draws the search with it).
     """
     goal_set = set(goals)
     if not goal_set:
@@ -27,6 +29,8 @@ def astar(start: Cell, goals: list[Cell], passable: Callable[[Cell], bool]) -> l
     cost = {start: 0}
     while open_heap:
         _, g, cur = heapq.heappop(open_heap)
+        if trace is not None and g <= cost.get(cur, 1 << 30):
+            trace.append(cur)
         if cur in goal_set:
             path = [cur]
             while path[-1] in came and came[path[-1]] != start:

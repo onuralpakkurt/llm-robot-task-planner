@@ -257,6 +257,8 @@ class Episode:
                          for s in w.surfaces.values()],
             "zones": [{"id": z.id, "name": z.name_tr, "rect": z.rect} for z in w.forbidden_zones.values()],
             "dock": w.dock, "user": w.user_cell,
+            "limits": {"payload_kg": w.robot.payload_kg, "reach_m": w.robot.reach_height_m,
+                       "sensor_range": w.robot.sensor_range, "obstacle_range": w.robot.obstacle_range},
         }
 
     def snapshot(self) -> dict:
@@ -265,12 +267,12 @@ class Episode:
         for oid, o in w.objects.items():
             x, y = w.object_xy(oid)
             objs.append({"id": oid, "category": o.category, "color": o.color, "x": x, "y": y, "held": o.held,
-                         "at_user": o.surface == "__user__", "hazard": o.hazard})
+                         "at_user": o.surface == "__user__", "hazard": o.hazard, "weight": o.weight})
         belief = []
         for oid, bo in ag.belief.objects.items():
             if bo.surface in w.surfaces and bo.slot in w.surfaces[bo.surface].slots:
                 x, y = w.surfaces[bo.surface].slots[bo.slot]
-                belief.append({"id": oid, "color": bo.color, "x": x, "y": y, "votes": dict(bo.votes),
+                belief.append({"id": oid, "category": bo.category, "color": bo.color, "x": x, "y": y, "votes": dict(bo.votes),
                                "seen": bo.last_seen >= self.tick - 2})
         q = ag.question
         return {
@@ -289,14 +291,18 @@ class Episode:
             "locked": [d.id for d in w.doors.values() if d.locked],
             "people": w.people,
             "path": ag.nav_path,
+            "search": ag.nav_search,
+            "focus": focus_view(ag, w),
             "spec": (ag.spec.summary() if ag.spec else "") + (f"\nsırada: {' | '.join(ag.queue)}" if ag.queue else ""),
             "spec_source": ag.spec.source if ag.spec else "",
-            "steps": [{"label": s.label(), "text": step_text_tr(s, w), "status": s.status, "method": s.method}
+            "steps": [{"label": s.label(), "text": step_text_tr(s, w), "status": s.status, "method": s.method,
+                       "action": s.action, "object": s.args.get("object"), "at": step_xy(s, ag, w)}
                       for s in ag.steps],
             "spec_text": spec_text_tr(ag.spec, w) if ag.spec else "",
             "active": ag.active_label,
             "question": None if q is None else {"text": q.text, "options": [o.label for o in q.options],
-                                                "kind": q.kind},
+                                                "kind": q.kind,
+                                                "at": [_option_xy(o.payload, ag, w) for o in q.options]},
             "log": [{"tick": e.tick, "kind": e.kind, "text": e.text} for e in ag.log[-60:]],
             "metrics": vars(ag.metrics),
             "interpreter": {"name": ag.interpreter.name, "calls": ag.interpreter.calls,
@@ -312,6 +318,92 @@ class Episode:
                            "last": (self.detector.transcript[-1] if getattr(self.detector, "transcript", None)
                                     else None)},
         }
+
+
+# ------------------------------------------------------------------ where things are, for drawing them in the scene
+def _belief_xy(ag, w: World, oid: str | None):
+    """Where the robot thinks an object is; for an object it has picked up, where it took it from."""
+    bo = ag.belief.objects.get(oid or "")
+    surface, slot = (bo.surface, bo.slot) if bo else (None, None)
+    if surface == "__user__":
+        return w.user_cell[0] + 0.5, w.user_cell[1] + 0.5
+    if surface is None:
+        surface, slot = ag.origin.get(oid, (None, None))
+    if surface in w.surfaces and slot in w.surfaces[surface].slots:
+        return w.surfaces[surface].slots[slot]
+    return None
+
+
+def _surface_xy(w: World, sid: str | None, slot: str | None):
+    s = w.surfaces.get(sid or "")
+    if s is None:
+        return None
+    if slot in s.slots:
+        return s.slots[slot]
+    return (s.rect[0] + s.rect[2] + 1) / 2, (s.rect[1] + s.rect[3] + 1) / 2
+
+
+def step_xy(step, ag, w: World):
+    """The point in the office that a plan step is about, or None."""
+    a = step.args
+    if step.action in ("verify", "search", "pick"):
+        return _belief_xy(ag, w, a.get("object"))
+    if step.action == "place":
+        return _surface_xy(w, a.get("surface"), a.get("slot"))
+    if step.action == "handover":
+        return w.user_cell[0] + 0.5, w.user_cell[1] + 0.5
+    kind, _, ref = str(a.get("target", "")).partition(":")
+    if kind == "object":
+        return _belief_xy(ag, w, ref)
+    if kind == "surface":
+        return _surface_xy(w, ref, None)
+    if kind == "room" and ref in w.rooms:
+        return w.rooms[ref].center[0] + 0.5, w.rooms[ref].center[1] + 0.5
+    if kind in ("user", "dock"):
+        c = w.user_cell if kind == "user" else w.dock
+        return c[0] + 0.5, c[1] + 0.5
+    return None
+
+
+def _option_xy(payload: dict, ag, w: World):
+    if payload.get("target_id"):
+        return _belief_xy(ag, w, payload["target_id"])
+    if payload.get("surface"):
+        return _surface_xy(w, payload["surface"], payload.get("slot"))
+    if payload.get("user"):
+        return w.user_cell[0] + 0.5, w.user_cell[1] + 0.5
+    return None
+
+
+def focus_view(ag, w: World) -> dict | None:
+    """What the words of the command point at in the robot's map: candidate objects and the destination."""
+    from .grounding import ground_object
+    spec = ag.spec
+    if spec is None or spec.intent == "unsupported":
+        return None
+    out = {"ids": [], "status": "none", "target_text": "", "dest_text": "", "dest": None, "zone": None}
+    if spec.target is not None and spec.target.category:
+        out["target_text"] = spec.target.describe_tr()
+        bound = ag.bound_target or next((s.args["object"] for s in ag.steps if s.args.get("object")), None)
+        if bound in ag.belief.objects:
+            out["ids"], out["status"] = [bound], "unique"
+        else:
+            g = ground_object(spec.target, ag.belief)
+            out["ids"], out["status"] = list(g.ids or g.near), g.status
+    text = spec_text_tr(spec, w)
+    if "→" in text:
+        out["dest_text"] = text.split("→", 1)[1].split("  (")[0].strip()
+    d = spec.destination
+    if d is not None and d.kind == "forbidden":
+        out["zone"] = d.name if d.name in w.forbidden_zones else next(iter(w.forbidden_zones), None)
+    elif d is not None and d.kind == "room" and d.room in w.rooms and w.rooms[d.room].restricted:
+        out["zone"] = d.room
+    ends = [s for s in ag.steps if s.action in ("place", "handover")] or [s for s in ag.steps if s.action == "navigate"][-1:]
+    if ends and spec.intent != "find":
+        out["dest"] = step_xy(ends[-1], ag, w)
+    elif d is not None and d.kind == "user":
+        out["dest"] = (w.user_cell[0] + 0.5, w.user_cell[1] + 0.5)
+    return out
 
 
 # ------------------------------------------------------------------ Turkish labels for the interface
